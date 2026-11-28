@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1360" width="100%" preserveAspectRatio="xMidYMin meet" aria-labelledby="title description">
+  <title id="title">SVG-YSWS — make a game, get a handheld</title>
+  <desc id="description">A Hack Club YSWS for making a game in one SVG file. Read the guide, play an example, and learn about the retro handheld reward.</desc>
+  <defs>
+    <style>
+      svg { display:block; width:100%; height:auto; background:#0b0c0b; }
+      text { font-family:Arial, Helvetica, sans-serif; }
+      text:not([fill]) { fill:#f4edda; }
+      .display { font-family:'Arial Black', Arial, Helvetica, sans-serif; font-weight:900; letter-spacing:-.055em; }
+      .mono { font-family:'Courier New', Courier, monospace; font-weight:700; letter-spacing:.035em; }
+      .line { stroke:#c8c5b6; stroke-width:3; }
+      .link { cursor:pointer; }
+      .link:hover text { fill:#f3d278; }
+      .button:hover rect { fill:#e45432; }
+      .button:hover text { fill:#fff8e8; }
+      .step-box { fill:#11130f; stroke:#c8c5b6; stroke-width:2; }
+      .step-box:hover { stroke:#e45432; }
+    </style>
+    <pattern id="paper" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r=".55" fill="#f4edda" opacity=".12"/>
+      <circle cx="10" cy="11" r=".5" fill="#f4edda" opacity=".09"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="1360" fill="#0b0c0b"/>
+  <rect width="800" height="1360" fill="url(#paper)"/>
+
+  <g id="header">
+    <text x="42" y="76" class="display" font-size="33">SVG-YSWS</text>
+    <text x="44" y="100" class="mono" font-size="12">A HACK CLUB YSWS</text>
+    <a href="SVG-GAME-GUIDE.svg" class="link">
+      <rect x="530" y="44" width="98" height="60" fill="transparent"/>
+    </a>
+    <a href="https://forms.hackclub.com/bounty" target="_blank" class="link">
+      <rect x="646" y="44" width="118" height="60" fill="transparent"/>
+    </a>
+    <path d="M40 122H760" class="line"/>
+  </g>
+
+  <g id="hero">
+    <text x="35" y="309" class="display" font-size="132">SVG-</text>
+    <text x="35" y="435" class="display" font-size="132">YSWS</text>
+
+    <text x="46" y="512" font-size="27" font-weight="700">Grind a game in SVG,</text>
+    <text x="46" y="548" font-size="27" font-weight="700">get a retro handheld</text>
+    <text x="46" y="584" font-size="27" font-weight="700">console!</text>
+
+    <a href="SVG-GAME-GUIDE.svg" class="button link">
+      <rect x="44" y="627" width="330" height="66" fill="#f4edda"/>
+      <text x="65" y="670" class="mono" font-size="18" fill="#203d32">START WITH THE GUIDE →</text>
+    </a>
+
+    <g id="prize-image">
+      <rect x="460" y="174" width="300" height="485" fill="#fff" stroke="#f4edda" stroke-width="3"/>
+      <image href="logo.png" x="473" y="185" width="274" height="426" preserveAspectRatio="xMidYMid meet"/>
+      <path d="M460 615H760" class="line"/>
+      <text x="480" y="642" class="mono" font-size="15" fill="#203d32">THE RETRO HANDHELD</text>
+    </g>
+    <path d="M40 733H760" class="line"/>
+  </g>
+
+  <g id="how-it-works">
+    <text x="42" y="795" class="display" font-size="58">THREE STEPS.</text>
+
+    <g id="step-one">
+      <rect x="40" y="830" width="228" height="182" class="step-box"/>
+      <path d="M40 830H268" stroke="#e45432" stroke-width="5"/>
+      <text x="58" y="872" class="display" font-size="37" fill="#e45432">01</text>
+      <text x="58" y="919" font-size="24" font-weight="800">Make a game</text>
+      <text x="58" y="953" class="mono" font-size="14">in one SVG file</text>
+    </g>
+    <g id="step-two">
+      <rect x="286" y="830" width="228" height="182" class="step-box"/>
+      <path d="M286 830H514" stroke="#e45432" stroke-width="5"/>
+      <text x="304" y="872" class="display" font-size="37" fill="#e45432">02</text>
+      <text x="304" y="919" font-size="24" font-weight="800">Play it. Try it.</text>
+      <text x="304" y="951" class="mono" font-size="13">make it yours</text>
+      <text x="304" y="973" class="mono" font-size="13">make it open source</text>
+    </g>
+    <g id="step-three">
+      <rect x="532" y="830" width="228" height="182" class="step-box"/>
+      <path d="M532 830H760" stroke="#e45432" stroke-width="5"/>
+      <text x="550" y="872" class="display" font-size="37" fill="#e45432">03</text>
+      <text x="550" y="919" font-size="24" font-weight="800">Ship your game</text>
+      <text x="550" y="953" class="mono" font-size="14">we ship a handheld</text>
+    </g>
+  </g>
+
+  <g id="guide">
+    <text x="70" y="1090" class="mono" font-size="15" fill="#b64228">Guide to Making Your First SVG Game</text>
+    <a href="SVG-GAME-GUIDE.svg" class="link">
+      <rect x="70" y="1130" width="292" height="52" fill="#203d32"/>
+      <text x="88" y="1164" class="mono" font-size="16" fill="#fff8e8">OPEN THE FULL GUIDE →</text>
+    </a>
+    <a href="pixel-dodge.svg" class="link">
+      <text x="710" y="1163" class="mono" font-size="15" fill="#203d32" text-anchor="end">PLAY THE EXAMPLE ↗</text>
+    </a>
+  </g>
+
+  <g id="footer">
+    <path d="M40 1250H760" class="line"/>
+    <text x="42" y="1293" class="mono" font-size="15">SVG-YSWS / HACK CLUB</text>
+    <a href="https://forms.hackclub.com/bounty" target="_blank" class="link">
+      <text x="758" y="1293" class="mono" font-size="15" text-anchor="end">FULFILLMENT BOUNTY ↗</text>
+    </a>
+  </g>
+</svg>

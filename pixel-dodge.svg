@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="game" viewBox="0 0 480 640" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;touch-action:none;background:#0b0c0b" aria-labelledby="title description">
+  <title id="title">Pixel Dodge — SVG game example</title>
+  <desc id="description">Move with arrow keys, A and D, or touch and mouse to dodge falling blocks. Restart after a hit.</desc>
+  <style>
+    text { font-family:'Courier New', Courier, monospace; font-weight:700; }
+    text:not([fill]) { fill:#f4edda; }
+    .link, #restart { cursor:pointer; }
+    .link:hover text { fill:#e45432; }
+  </style>
+
+  <rect width="480" height="640" fill="#0b0c0b"/>
+  <rect x="12" y="12" width="456" height="616" fill="none" stroke="#c8c5b6" stroke-width="4"/>
+  <text x="28" y="48" font-size="27">PIXEL DODGE</text>
+  <a href="SVG-GAME-GUIDE.svg" class="link">
+    <text x="451" y="45" font-size="14" text-anchor="end">GUIDE ↗</text>
+  </a>
+  <text x="28" y="77" font-size="14">ARROWS / A D / DRAG TO MOVE</text>
+  <path d="M14 96H466" stroke="#c8c5b6" stroke-width="3"/>
+  <rect x="28" y="109" width="424" height="469" fill="#b9c9a2" stroke="#c8c5b6" stroke-width="4"/>
+  <rect x="42" y="123" width="396" height="441" fill="#c8d6b5"/>
+  <path d="M42 542H438" stroke="#203d32" stroke-width="3" opacity=".35"/>
+
+  <g id="objects"></g>
+  <rect id="player" x="216" y="518" width="48" height="24" fill="#203d32"/>
+  <text id="score" x="50" y="151" font-size="20" fill="#203d32">SCORE 0000</text>
+
+  <g id="over" visibility="hidden">
+    <rect x="74" y="225" width="332" height="215" fill="#f4edda" stroke="#203d32" stroke-width="5"/>
+    <text x="240" y="280" font-size="31" text-anchor="middle" fill="#e45432">GAME OVER</text>
+    <text id="final" x="240" y="320" font-size="20" fill="#203d32" text-anchor="middle">SCORE 0000</text>
+    <g id="restart">
+      <rect x="146" y="345" width="188" height="54" fill="#203d32"/>
+      <text x="240" y="380" font-size="19" text-anchor="middle" fill="#fff8e8">RESTART →</text>
+    </g>
+  </g>
+
+  <text x="28" y="606" font-size="14">ONE SVG FILE. ALL GAME.</text>
+  <script><![CDATA[
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.getElementById('game');
+    const player = document.getElementById('player');
+    const objects = document.getElementById('objects');
+    const scoreEl = document.getElementById('score');
+    const finalEl = document.getElementById('final');
+    const over = document.getElementById('over');
+    const keys = { left:false, right:false };
+    const field = { left:42, right:438, top:123, bottom:564 };
+    const playerY = 518, playerW = 48, playerH = 24;
+    let px, items, tick, score, alive, speed;
+
+    function reset() {
+      px = 216;
+      items = [];
+      tick = 0;
+      score = 0;
+      speed = 2.8;
+      alive = true;
+      over.setAttribute('visibility', 'hidden');
+      draw();
+    }
+
+    function spawn() {
+      const w = 25 + Math.floor(Math.random() * 36);
+      items.push({
+        x: field.left + Math.random() * (field.right - field.left - w),
+        y: field.top - 30,
+        w: w,
+        v: speed + Math.random() * 1.3
+      });
+    }
+
+    function update() {
+      if (!alive) return;
+      if (keys.left) px -= 6;
+      if (keys.right) px += 6;
+      px = Math.max(field.left, Math.min(field.right - playerW, px));
+      tick++;
+      if (tick % 42 === 0) spawn();
+      if (tick % 600 === 0) speed += 0.5;
+      score = Math.floor(tick / 6);
+      for (const o of items) {
+        o.y += o.v;
+        const hitY = o.y + 24 > playerY && o.y < playerY + playerH;
+        const hitX = o.x + o.w > px && o.x < px + playerW;
+        if (hitY && hitX) {
+          alive = false;
+          finalEl.textContent = 'SCORE ' + String(score).padStart(4, '0');
+          over.setAttribute('visibility', 'visible');
+          break;
+        }
+      }
+      items = items.filter(o => o.y < field.bottom + 30);
+    }
+
+    function draw() {
+      player.setAttribute('x', px);
+      scoreEl.textContent = 'SCORE ' + String(score).padStart(4, '0');
+      objects.textContent = '';
+      for (const o of items) {
+        const block = document.createElementNS(NS, 'rect');
+        block.setAttribute('x', o.x);
+        block.setAttribute('y', o.y);
+        block.setAttribute('width', o.w);
+        block.setAttribute('height', 24);
+        block.setAttribute('fill', '#e45432');
+        objects.appendChild(block);
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('keydown', e => {
+      const key = e.key.toLowerCase();
+      if (key === 'arrowleft' || key === 'a') keys.left = true;
+      if (key === 'arrowright' || key === 'd') keys.right = true;
+      if (!alive && (key === 'r' || key === 'enter')) reset();
+      if (key.startsWith('arrow')) e.preventDefault();
+    });
+    window.addEventListener('keyup', e => {
+      const key = e.key.toLowerCase();
+      if (key === 'arrowleft' || key === 'a') keys.left = false;
+      if (key === 'arrowright' || key === 'd') keys.right = false;
+    });
+
+    function moveToPointer(e) {
+      if (!alive) return;
+      const point = svg.createSVGPoint();
+      point.x = e.clientX;
+      point.y = e.clientY;
+      const local = point.matrixTransform(svg.getScreenCTM().inverse());
+      px = Math.max(field.left, Math.min(field.right - playerW, local.x - playerW / 2));
+    }
+    svg.addEventListener('pointerdown', moveToPointer);
+    svg.addEventListener('pointermove', moveToPointer);
+    document.getElementById('restart').addEventListener('click', reset);
+
+    reset();
+    loop();
+  ]]></script>
+</svg>
