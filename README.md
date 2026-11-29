@@ -7,6 +7,7 @@ A small retro-gaming site and beginner guide for building playable games with SV
 ## Files
 
 - `index.svg`: the home page. Home, Mission (three tabs), Learn, Rewards and Join.
+- `shop.svg`: a separate reward shop page with the one-hour sticker and handheld tiers.
 - `games.svg`: the Games page. Playable Pong, plus links to Pixel Dodge and ideas for more games.
 - `SVG-GAME-GUIDE.svg`: the beginner guide, in six tabs, one per part.
 - `examples/pixel-dodge.svg`: a finished, playable example game.
@@ -19,8 +20,9 @@ A small retro-gaming site and beginner guide for building playable games with SV
 1. Keep the whole folder together. The pages link to each other with relative paths.
 2. Double-click `index.svg` to open the site in your browser.
 3. Click the top navigation buttons. Games opens `games.svg`.
-4. On the Games page, move the mouse over the green Pong box to play.
-5. Open `SVG-GAME-GUIDE.svg` and switch between the six tabs.
+4. Click Shop in the home-page header to open `shop.svg`.
+5. On the Games page, move the mouse over the green Pong box to play.
+6. Open `SVG-GAME-GUIDE.svg` and switch between the six tabs.
 
 Works in Chrome, Firefox and Edge.
 
