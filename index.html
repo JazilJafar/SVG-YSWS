@@ -1,16 +1,188 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SVG YSWS</title>
-  <link rel="icon" href="favicon.png" type="image/png">
   <style>
-    html, body { margin: 0; height: 100%; background: #efe6cf; overflow: hidden; }
-    iframe { border: 0; width: 100%; height: 100%; display: block; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #ffffff;
+      color: #1F2D3D;
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+    }
+
+    .page {
+      min-height: 100vh;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 7%;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .flag {
+      width: 125px;
+    }
+
+    .tag {
+      font-size: 13px;
+      color: #777;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      max-width: 1100px;
+      width: 100%;
+      margin: auto;
+    }
+
+    .content {
+      max-width: 540px;
+    }
+
+    .label {
+      color: #ec3750;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(55px, 8vw, 88px);
+      letter-spacing: -5px;
+      line-height: .95;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: #ec3750;
+    }
+
+    .description {
+      color: #666;
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 410px;
+      margin-bottom: 30px;
+    }
+
+    .rsvp {
+      display: inline-block;
+      background: #ec3750;
+      color: white;
+      text-decoration: none;
+      padding: 14px 27px;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 15px;
+      transition: .2s;
+    }
+
+    .rsvp:hover {
+      background: #d92742;
+      transform: translateY(-2px);
+    }
+
+    .handheld {
+      width: min(330px, 38vw);
+      flex-shrink: 0;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      color: #999;
+      font-size: 12px;
+      padding-top: 20px;
+    }
+
+    @media(max-width: 650px) {
+      .page {
+        padding: 22px;
+      }
+
+      main {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 35px;
+      }
+
+      h1 {
+        font-size: 65px;
+      }
+
+      .handheld {
+        width: 190px;
+        align-self: center;
+      }
+
+      footer {
+        font-size: 11px;
+      }
+    }
+
+    @media(max-height: 650px) and (min-width: 651px) {
+      h1 { font-size: 65px; }
+      .handheld { width: 230px; }
+    }
   </style>
 </head>
+
 <body>
-  <iframe src="index.svg" title="SVG YSWS"></iframe>
+  <div class="page">
+
+    <header>
+      <a href="https://hackclub.com/">
+        <img class="flag"
+          src="https://assets.hackclub.com/flag-orpheus-top.svg"
+          alt="Hack Club">
+      </a>
+      <div class="tag">A Hack Club YSWS</div>
+    </header>
+
+    <main>
+      <div class="content">
+
+        <h1>SVG<br><span>YSWS</span></h1>
+
+        <p class="description">
+          Make anything in SVG. Create Websites , Games Etc
+          Make cool stuff. Get cool stuff.
+        </p>
+
+        <a class="rsvp" href="https://rsvp.soon.it/svg">
+          RSVP →
+        </a>
+      </div>
+
+      <div class="handheld">
+        <img src="./favicon.png"/>
+      </div>
+    </main>
+         <a href="./guide.html" target="_blank" style="text-decoration: none;margin-left: 60px;margin-bottom: 50px;"><button style="background: #636c7c; color: white; border: none; padding: 14px 27px; border-radius: 7px; font-weight: bold; font-size: 15px; transition: .2s;">View SVG Game Guide</button></a>
+    <footer>
+      <span>HACK CLUB</span>
+      <span><a href="https://forms.hackclub.com/bounty" style="color: black; text-decoration: none;">Fulfillment Bounty</a></span>
+    </footer>
+
+  </div>
 </body>
 </html>
