@@ -2,140 +2,166 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Field Guide — SVG YSWS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a Portfolio in SVG — Step-by-Step Guide</title>
   <link rel="stylesheet" href="guide.css">
 </head>
 <body>
+  <header>
+    <h1>Make a Portfolio Website in SVG</h1>
+    <p>A beginner guide you can finish in about 1 hour.</p>
+  </header>
 
-  <!-- Official Hack Club Flag -->
-  <a href="https://hackclub.com">
-    <img class="flag" src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club">
-  </a>
+  <main>
+    <section class="intro">
+      <h2>What you will build</h2>
+      <p>A single SVG file that works as a one-page portfolio: header, about, projects, and contact. No HTML, no frameworks, just SVG plus a little CSS.</p>
+      <p class="tip">Tip: open this guide in one tab and your SVG file in another. Edit, save, refresh.</p>
+    </section>
 
-  <div class="container">
+    <section class="steps">
 
-    <!-- Header -->
-    <header class="guide-header">
-      <a href="index.html" class="back-link">← BACK TO HOME</a>
-      <div class="eyebrow">PIXEL DODGE / 01</div>
-      <h1>FIELD GUIDE.</h1>
-      <p class="subtitle">Six steps and a complete game you can open and edit.</p>
-      <a href="#working-game" class="btn">PLAY THE EXAMPLE →</a>
-    </header>
-
-    <!-- Step 01 -->
-    <section class="step-card">
-      <div class="step-num">01</div>
-      <h2>START WITH SHAPES</h2>
-      <p>SVG is a picture made from text: <code>rect</code>, <code>circle</code> and <code>path</code>. At <code>(0,0)</code>, <code>x</code> goes right and <code>y</code> goes down.</p>
-      <div class="code-label">SAVE AS my-game.svg</div>
-      <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg"
-     width="480" height="640" viewBox="0 0 480 640"&gt;
-  &lt;rect width="480" height="640" fill="#203d32"/&gt;
-  &lt;text x="240" y="320" text-anchor="middle"
-        font-size="24" fill="#fff8e8"&gt;Hello, game!&lt;/text&gt;
+      <article class="step">
+        <h3>1. Create the file</h3>
+        <p>Create a file named <code>portfolio.svg</code>. Start with the SVG root element and a background rectangle.</p>
+        <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400"&gt;
+  &lt;rect width="100%" height="100%" fill="#0f172a"/&gt;
 &lt;/svg&gt;</code></pre>
-      <p class="note">Open the file in a browser. You should see “Hello, game!”</p>
+        <p>The <code>viewBox</code> sets your canvas size. Everything you draw lives inside.</p>
+      </article>
+
+      <article class="step">
+        <h3>2. Add a profile image</h3>
+        <p>Place an image next to your name using <code>&lt;image&gt;</code>.</p>
+        <pre><code>&lt;image href="photo.jpg" x="60" y="60" width="80" height="80" clip-path="url(#circle)"/&gt;</code></pre>
+        <p>Use a <code>clipPath</code> to make it round.</p>
+      </article>
+
+      <article class="step">
+        <h3>3. Add a title</h3>
+        <p>Use <code>&lt;text&gt;</code> for headings. Position with <code>x</code> and <code>y</code>.</p>
+        <pre><code>&lt;text x="60" y="120" font-size="48" fill="#fff" font-weight="bold"&gt;Your Name&lt;/text&gt;
+&lt;text x="60" y="170" font-size="22" fill="#94a3b8"&gt;Frontend Developer&lt;/text&gt;</code></pre>
+      </article>
+
+      <article class="step">
+        <h3>4. Add an About section</h3>
+        <p>Draw a rounded rectangle as a card, then place text inside.</p>
+        <pre><code>&lt;rect x="60" y="240" width="880" height="200" rx="16" fill="#1e293b"/&gt;
+&lt;text x="90" y="290" font-size="26" fill="#fff" font-weight="bold"&gt;About&lt;/text&gt;
+&lt;text x="90" y="330" font-size="18" fill="#cbd5e1"&gt;I build clean, fast websites with SVG and JavaScript.&lt;/text&gt;</code></pre>
+      </article>
+
+      <article class="step">
+        <h3>5. Add project cards</h3>
+        <p>Repeat a card block for each project. Use <code>&lt;g&gt;</code> to group elements.</p>
+        <pre><code>&lt;g transform="translate(60,500)"&gt;
+  &lt;rect width="420" height="220" rx="16" fill="#1e293b"/&gt;
+  &lt;text x="24" y="48" font-size="22" fill="#fff" font-weight="bold"&gt;Project One&lt;/text&gt;
+  &lt;text x="24" y="84" font-size="16" fill="#94a3b8"&gt;A short description of the project.&lt;/text&gt;
+&lt;/g&gt;</code></pre>
+        <p>Copy and shift with <code>transform="translate(...)"</code> for the next card.</p>
+      </article>
+
+      <article class="step">
+        <h3>6. Add contact links</h3>
+        <p>Use <code>&lt;a&gt;</code> with <code>href</code> to make clickable links.</p>
+        <pre><code>&lt;a href="mailto:you@example.com"&gt;
+  &lt;text x="60" y="1300" font-size="20" fill="#38bdf8"&gt;Email me&lt;/text&gt;
+&lt;/a&gt;</code></pre>
+      </article>
+
+      <article class="step">
+        <h3>7. Style with CSS</h3>
+        <p>Embed a <code>&lt;style&gt;</code> block inside the SVG for fonts and hover effects.</p>
+        <pre><code>&lt;style&gt;
+  text { font-family: Arial, sans-serif; }
+  rect { transition: fill 0.2s; }
+  rect:hover { fill: #334155; }
+&lt;/style&gt;</code></pre>
+      </article>
+
+      <article class="step">
+        <h3>8. Run and check</h3>
+        <p>Open the file in your browser. Adjust colors, fonts, and sizes until it looks right.</p>
+      </article>
+
     </section>
 
-    <!-- Step 02 -->
-    <section class="step-card">
-      <div class="step-num">02</div>
-      <h2>MOVE THE PLAYER</h2>
-      <p>Add a player before the closing <code>svg</code> tag.</p>
-      <pre><code>&lt;rect id="player" x="216" y="518" width="48" height="24"/&gt;</code></pre>
-      <p>Add a script after the player. Wrap its code in <code>CDATA</code>.</p>
-      <pre><code>const player = document.getElementById('player');
-let px = 216;
-window.addEventListener('keydown', e =&gt; {
-  if (e.key === 'ArrowLeft') px -= 8;
-  if (e.key === 'ArrowRight') px += 8;
-  px = Math.max(42, Math.min(390, px));
-  player.setAttribute('x', px);
-});</code></pre>
-      <p class="note"><code>390</code> = playfield right edge <code>438</code> minus player width <code>48</code>.</p>
-    </section>
-
-    <!-- Step 03 -->
-    <section class="step-card">
-      <div class="step-num">03</div>
-      <h2>DROP ENEMIES</h2>
-      <p>Give each falling block an <code>x</code>, <code>y</code> and <code>width</code>. Place <code>&lt;g id="objects"/&gt;</code> after the player.</p>
-      <pre><code>let items = [], tick = 0;
-function spawn() {
-  items.push({ x: 42 + Math.random()*356, y: 93, w: 40 });
-}
-function update() {
-  tick++;
-  if (tick % 50 === 0) spawn();
-  for (const o of items) o.y += 3;
-  items = items.filter(o =&gt; o.y &lt; 594);
-}</code></pre>
-      <p class="note">Each frame: update, draw blocks in <code>#objects</code>, repeat.</p>
-      <a href="#complete-loop" class="text-link">SEE THE COMPLETE LOOP →</a>
-    </section>
-
-    <!-- Step 04 -->
-    <section class="step-card">
-      <div class="step-num">04</div>
-      <h2>CHECK FOR HITS</h2>
-      <p>Two boxes touch when they overlap on <code>x</code> and <code>y</code>.</p>
-      <pre><code>for (const o of items) {
-  const hitY = o.y + 24 &gt; 518 &amp;&amp; o.y &lt; 542;
-  const hitX = o.x + o.w &gt; px &amp;&amp; o.x &lt; px + 48;
-  if (hitY &amp;&amp; hitX) alive = false;
-}</code></pre>
-      <p class="note">When <code>alive</code> is false, stop moving blocks and show game over.</p>
-    </section>
-
-    <!-- Step 05 -->
-    <section class="step-card">
-      <div class="step-num">05</div>
-      <h2>SCORE + RESTART</h2>
-      <p>Score grows while you survive. Restart clears the game.</p>
-      <pre><code>let score = 0, alive = true;
-score = Math.floor(tick / 6);
-if (!alive) over.setAttribute('visibility','visible');
-function reset() {
-  px = 216; items = []; tick = 0; score = 0;
-  alive = true;
-  over.setAttribute('visibility','hidden');
-}</code></pre>
-      <p class="note">Connect <code>reset()</code> to a button click. The example does this.</p>
-    </section>
-
-    <!-- Step 06 -->
-    <section class="step-card">
-      <div class="step-num">06</div>
-      <h2>TEST + SHIP</h2>
-      <p>Open your SVG directly in Chrome, Firefox and Edge. Press <code>F12</code>. Red Console text usually points to a bug.</p>
-      
-      <div class="troubleshoot-grid">
-        <div class="trouble-box">
-          <h3>NOTHING SHOWS?</h3>
-          <p>Check <code>viewBox</code>, closing tags, quotes and missing <code>&gt;</code> marks.</p>
-        </div>
-        <div class="trouble-box">
-          <h3>GETELEMENTBYID RETURNS NULL?</h3>
-          <p>The <code>id</code> must match exactly. Put the script after the shapes.</p>
-        </div>
-        <div class="trouble-box">
-          <h3>TOO FAST OR SLOW?</h3>
-          <p>Change movement, falling speed or spawn interval.</p>
-        </div>
+    <section class="demo">
+      <h2>Your website will be like this</h2>
+      <div class="demo-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" class="demo-svg">
+          <rect width="100%" height="100%" fill="#0f172a"/>
+          <image href="https://i.pravatar.cc/120" x="60" y="60" width="80" height="80"/>
+          <text x="160" y="120" font-size="48" fill="#fff" font-weight="bold">Your Name</text>
+          <text x="160" y="170" font-size="22" fill="#94a3b8">Frontend Developer</text>
+          <rect x="60" y="240" width="880" height="120" rx="16" fill="#1e293b"/>
+          <text x="90" y="290" font-size="26" fill="#fff" font-weight="bold">About</text>
+          <text x="90" y="330" font-size="18" fill="#cbd5e1">I build clean, fast websites with SVG.</text>
+          <g transform="translate(60,400)">
+            <rect width="420" height="160" rx="16" fill="#1e293b"/>
+            <text x="24" y="48" font-size="22" fill="#fff" font-weight="bold">Project One</text>
+            <text x="24" y="84" font-size="16" fill="#94a3b8">A short description.</text>
+          </g>
+          <g transform="translate(520,400)">
+            <rect width="420" height="160" rx="16" fill="#1e293b"/>
+            <text x="24" y="48" font-size="22" fill="#fff" font-weight="bold">Project Two</text>
+            <text x="24" y="84" font-size="16" fill="#94a3b8">Another project.</text>
+          </g>
+        </svg>
       </div>
-
-      <p class="note" style="margin-top: 20px;">Then make it yours: try <strong>Snake</strong>, <strong>Pong</strong> or <strong>Breakout</strong>.</p>
-      <a href="#working-game" id="working-game" class="btn">OPEN THE WORKING GAME →</a>
     </section>
 
-    <!-- Footer -->
-    <footer>
-      <span>SVG-YSWS / HACK CLUB</span>
-    </footer>
 
-  </div>
+    <section class="checklist">
+      <h2>Done checklist</h2>
+      <ul>
+        <li>File opens in browser</li>
+        <li>Title and about visible</li>
+        <li>At least 2 project cards</li>
+        <li>Contact link works</li>
+        <li>Looks good on your screen</li>
+      </ul>
+    </section>
 
+    <section class="closing">
+      <p>"I THINK THIS GUIDE HELPED YOU TO MAKE A LITTLE BIT SITE IN SVG BUT DO NOT STOP HERE TRY GOOGLING AND RESEARCH AND ADD MORE CONTENTS AND MAKE A WONDERFUL .SVG WEBSITE I AM VERY INTERESTED TO SEE IT : ) " - Jazil</p>
+    </section>
+
+  </main>
+  <footer>
+    <p>SVG YSWS — build stuff, get stuff.</p>
+  </footer>
+  <script>
+    const modal = document.getElementById('celebrateModal');
+    const finishBtn = document.getElementById('finishBtn');
+    const closeModal = document.getElementById('closeModal');
+
+    function openModal() {
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+      closeModal.focus();
+    }
+
+    function hideModal() {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+      finishBtn.focus();
+    }
+
+    finishBtn.addEventListener('click', openModal);
+    closeModal.addEventListener('click', hideModal);
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) hideModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.style.display === 'flex') {
+        hideModal();
+      }
+    });
+  </script>
 </body>
 </html>
