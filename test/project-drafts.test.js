@@ -19,7 +19,7 @@ class Element {
   }
 
   click() {
-    this.listeners.click?.({ preventDefault() {} });
+    return this.listeners.click?.({ preventDefault() {} });
   }
 
   setAttribute(name, value) {
@@ -37,7 +37,7 @@ class Element {
   focus() {}
 }
 
-async function createDashboard(eligible = true) {
+async function createDashboard(eligible = true, hackatimeProjects = []) {
   const html = fs.readFileSync('home.html', 'utf8');
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
   assert.ok(script, 'home dashboard script exists');
@@ -75,9 +75,18 @@ async function createDashboard(eligible = true) {
     location: { assign: (url) => locations.push(url) },
   };
 
-  const fetch = async () => eligible
-    ? { status: 200, ok: true, json: async () => ({ eligible: true }) }
-    : { status: 401, ok: false, json: async () => ({ eligible: false }) };
+  const fetch = async (url) => {
+    if (url.startsWith('/api/hackatime/projects?')) {
+      return {
+        status: 200,
+        ok: true,
+        json: async () => ({ projects: hackatimeProjects }),
+      };
+    }
+    return eligible
+      ? { status: 200, ok: true, json: async () => ({ eligible: true }) }
+      : { status: 401, ok: false, json: async () => ({ eligible: false }) };
+  };
   vm.runInNewContext(script, { document, localStorage, window, console, fetch });
   await new Promise((resolve) => setImmediate(resolve));
   return { elements, galleryButton, locations, stored };
@@ -121,6 +130,34 @@ test('project drafts can be created, reopened, edited, and kept separately', asy
     drafts.find((draft) => draft.projectName === 'Second project').description,
     'Second description'
   );
+});
+
+test('Hackatime project hours are optional and saved with a draft', async () => {
+  const { elements, stored } = await createDashboard(true, [
+    { name: 'svg-game', total_seconds: 7200 },
+  ]);
+  elements.get('create-project').click();
+  elements.get('project-name').value = 'SVG game';
+  elements.get('project-description').value = 'A game made with SVG.';
+  elements.get('hackatime-username').value = 'example';
+
+  await elements.get('load-hackatime-projects').click();
+  const projectSelect = elements.get('hackatime-project');
+  assert.equal(projectSelect.disabled, false);
+  projectSelect.value = 'svg-game';
+  projectSelect.listeners.change();
+  assert.match(elements.get('hackatime-status').textContent, /2\.0 hours tracked/);
+
+  elements.get('save-draft').click();
+  const draft = JSON.parse(stored.get('svg-ysws-project-drafts'))[0];
+  assert.equal(draft.hackatimeUsername, 'example');
+  assert.equal(draft.hackatimeProject, 'svg-game');
+  assert.equal(draft.hackatimeSeconds, 7200);
+  assert.match(elements.get('draft-list').children[0].children[2].textContent, /2\.0 hours tracked/);
+
+  elements.get('draft-list').children[0].click();
+  assert.equal(elements.get('hackatime-username').value, 'example');
+  assert.match(elements.get('hackatime-status').textContent, /Saved: 2\.0 hours tracked/);
 });
 
 test('project draft controls stay unavailable until Hack Club eligibility is confirmed', async () => {

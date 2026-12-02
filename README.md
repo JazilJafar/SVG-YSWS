@@ -38,6 +38,8 @@ Set `HACKCLUB_REDIRECT_URI` to `https://svg-ysws.vercel.app/api/auth/callback` a
 
 The public project gallery is available at `/gallery.html` without signing in. The Clubs path shows a guide button and a link to `https://clubs.hackclub.com/` for submissions. The dashboard stores multiple project drafts in browser local storage. Submitting a draft is a demo redirect to Hack Club Forms; the entered project details are not sent there, so submitted projects are not yet published to the gallery. Screenshots must be reselected when reopening a draft.
 
+Project drafts can optionally be linked to a Hackatime username. The dashboard loads project names and tracked time from Hackatime's public project-details endpoint, so that account must have public stats enabled. The selected project and its latest retrieved time are saved with the draft in browser local storage. The shop currently displays a zero stamp balance; stamp earning and redemption are not configured.
+
 ## Notes
 
 - Each page is one SVG file with embedded CSS and JavaScript. There are no external libraries.

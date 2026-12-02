@@ -37,14 +37,16 @@
 
     button,
     input,
-    textarea {
+    textarea,
+    select {
       font: inherit;
     }
 
     button:focus-visible,
     a:focus-visible,
     input:focus-visible,
-    textarea:focus-visible {
+    textarea:focus-visible,
+    select:focus-visible {
       outline: 3px solid #ec8b66;
       outline-offset: 3px;
     }
@@ -272,13 +274,27 @@
     }
 
     .field input,
-    .field textarea {
+    .field textarea,
+    .field select {
       width: 100%;
       border: 1px solid rgba(38, 55, 45, .18);
       border-radius: 11px;
       padding: 12px 14px;
       background: #fff;
       color: var(--ink);
+    }
+
+    .hackatime-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+    }
+
+    .hackatime-status {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
     }
 
     .field textarea {
@@ -433,6 +449,41 @@
       gap: 14px;
     }
 
+    .stamp-balance {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      margin: 0 0 8px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .stamp-balance img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .stamp-balance p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stamp-balance strong {
+      color: var(--ink);
+      font-size: 20px;
+    }
+
+    .stamp-note {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .reward-card {
       min-height: 180px;
       padding: 20px;
@@ -526,6 +577,10 @@
         grid-template-columns: 1fr;
       }
 
+      .hackatime-controls {
+        grid-template-columns: 1fr;
+      }
+
       .field.full,
       .demo-note,
       .editor-actions {
@@ -572,7 +627,7 @@
           <path d="M4 8h16l-1 12H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>
         </svg>
         <strong>Shop</strong>
-        <span>See the rewards and their hour costs.</span>
+        <span>See the rewards </span>
       </button>
       <button class="dashboard-card" type="button" data-view="gallery" aria-controls="gallery-view" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -591,7 +646,7 @@
     <section class="panel" id="projects-view" aria-labelledby="projects-heading" hidden>
       <span class="eyebrow">Show us what you're making</span>
       <h2 id="projects-heading">Projects</h2>
-      <p class="panel-intro">Select a draft any time to edit it.</p>
+      <p class="panel-intro">Do it and ship it.</p>
 
       <div id="project-list-view">
         <div class="draft-toolbar">
@@ -601,7 +656,7 @@
           </button>
         </div>
         <div class="draft-list" id="draft-list"></div>
-        <p class="draft-empty" id="draft-empty">No drafts yet. Create a project to get started.</p>
+        <p class="draft-empty" id="draft-empty">No drafts yet. Create a project to get started. Jazil is waiting</p>
       </div>
 
       <form class="project-form" id="project-form" hidden>
@@ -626,6 +681,18 @@
           <label for="project-demo">Demo URL <span>(optional)</span></label>
           <input id="project-demo" name="demoUrl" type="url" placeholder="https://...">
         </div>
+        <div class="field full">
+          <label for="hackatime-username">Hackatime username <span>(optional; public stats must be enabled)</span></label>
+          <div class="hackatime-controls">
+            <input id="hackatime-username" name="hackatimeUsername" type="text" maxlength="100" autocomplete="off" placeholder="Your Hackatime username">
+            <button class="secondary-button" id="load-hackatime-projects" type="button">Load projects</button>
+          </div>
+          <label for="hackatime-project">Hackatime project</label>
+          <select id="hackatime-project" name="hackatimeProject" disabled>
+            <option value="">Enter a username and load projects</option>
+          </select>
+          <p class="hackatime-status" id="hackatime-status" role="status" aria-live="polite">Optional: select a project to see its tracked hours.</p>
+        </div>
         <div class="editor-actions">
           <button class="submit-button" id="save-draft" type="button">Save draft</button>
           <button class="gallery-submit" type="submit">Submit project</button>
@@ -637,6 +704,11 @@
 
     <section class="panel" id="shop-view" aria-labelledby="shop-heading" hidden>
       <h2 id="shop-heading">The SVG shop</h2>
+      <div class="stamp-balance" role="group" aria-label="Stamp balance">
+        <img src="./logo.png" alt="">
+        <p><strong>0</strong> stamps available</p>
+      </div>
+      <p class="stamp-note">Stamp earning and redemption are not set up yet.</p>
       <div class="reward-grid">
         <article class="reward-card">
           <div class="reward-art"><img src="./blahaj.jpg" alt="Blahaj plush"></div>
@@ -662,7 +734,6 @@
     </section>
 
     <section class="panel" id="gallery-view" aria-labelledby="gallery-heading" hidden>
-      <span class="eyebrow">Club creations</span>
       <h2 id="gallery-heading">Project gallery</h2>
       <div class="empty-gallery">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -725,10 +796,48 @@
       const projectScreenshot = document.getElementById('project-screenshot');
       const projectCode = document.getElementById('project-code');
       const projectDemo = document.getElementById('project-demo');
+      const hackatimeUsername = document.getElementById('hackatime-username');
+      const hackatimeProject = document.getElementById('hackatime-project');
+      const hackatimeStatus = document.getElementById('hackatime-status');
+      const loadHackatimeProjectsButton = document.getElementById('load-hackatime-projects');
       const editorHeading = document.getElementById('editor-heading');
       const storageKey = 'svg-ysws-project-drafts';
       let currentDraftId = null;
       let drafts = [];
+      let availableHackatimeProjects = [];
+      let selectedHackatimeProject = '';
+      let selectedHackatimeSeconds = null;
+
+      function formatHackatimeHours(seconds) {
+        return (seconds / 3600).toFixed(1);
+      }
+
+      function renderHackatimeOptions(projects, selectedName = '') {
+        hackatimeProject.replaceChildren();
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = projects.length
+          ? 'Choose a Hackatime project'
+          : 'Enter a username and load projects';
+        hackatimeProject.append(placeholder);
+
+        projects.forEach((project) => {
+          const option = document.createElement('option');
+          option.value = project.name;
+          option.textContent = `${project.name} · ${formatHackatimeHours(project.total_seconds)} hours`;
+          hackatimeProject.append(option);
+        });
+
+        if (!projects.length && selectedName) {
+          const savedOption = document.createElement('option');
+          savedOption.value = selectedName;
+          savedOption.textContent = selectedName;
+          hackatimeProject.append(savedOption);
+        }
+
+        hackatimeProject.value = selectedName;
+        hackatimeProject.disabled = projects.length === 0;
+      }
 
       try {
         const savedDrafts = JSON.parse(localStorage.getItem(storageKey) || '[]');
@@ -780,6 +889,11 @@
           const summary = document.createElement('span');
           summary.textContent = draft.description.trim() || 'No description yet - click to edit this draft.';
           card.append(title, summary);
+          if (draft.hackatimeProject && Number.isFinite(draft.hackatimeSeconds)) {
+            const trackedTime = document.createElement('span');
+            trackedTime.textContent = `Hackatime: ${draft.hackatimeProject} · ${formatHackatimeHours(draft.hackatimeSeconds)} hours tracked`;
+            card.append(trackedTime);
+          }
           card.addEventListener('click', () => openDraft(draft.id));
           draftList.append(card);
         });
@@ -794,6 +908,18 @@
         projectDescription.value = draft.description;
         projectCode.value = draft.codeUrl || '';
         projectDemo.value = draft.demoUrl || '';
+        hackatimeUsername.value = draft.hackatimeUsername || '';
+        selectedHackatimeProject = draft.hackatimeProject || '';
+        selectedHackatimeSeconds = Number.isFinite(draft.hackatimeSeconds)
+          ? draft.hackatimeSeconds
+          : null;
+        availableHackatimeProjects = [];
+        renderHackatimeOptions([], selectedHackatimeProject);
+        hackatimeStatus.textContent = selectedHackatimeProject
+          ? Number.isFinite(selectedHackatimeSeconds)
+            ? `Saved: ${formatHackatimeHours(selectedHackatimeSeconds)} hours tracked for ${selectedHackatimeProject}. Load projects to refresh.`
+            : `Saved project: ${selectedHackatimeProject}. Load projects to retrieve its tracked hours.`
+          : 'Optional: select a project to see its tracked hours.';
         projectScreenshot.value = '';
         editorHeading.textContent = draft.projectName ? 'Edit project draft' : 'New project draft';
         projectListView.hidden = true;
@@ -812,6 +938,9 @@
           description: '',
           codeUrl: '',
           demoUrl: '',
+          hackatimeUsername: '',
+          hackatimeProject: '',
+          hackatimeSeconds: null,
           createdAt: timestamp,
           updatedAt: timestamp,
         });
@@ -831,6 +960,9 @@
         draft.description = projectDescription.value.trim();
         draft.codeUrl = projectCode.value.trim();
         draft.demoUrl = projectDemo.value.trim();
+        draft.hackatimeUsername = hackatimeUsername.value.trim();
+        draft.hackatimeProject = selectedHackatimeProject;
+        draft.hackatimeSeconds = selectedHackatimeSeconds;
         draft.updatedAt = new Date().toISOString();
         if (!saveDrafts()) return false;
 
@@ -845,6 +977,78 @@
         renderDrafts();
         draftStatus.textContent = message;
       }
+
+      async function loadHackatimeProjects() {
+        const username = hackatimeUsername.value.trim();
+        if (!username) {
+          hackatimeStatus.textContent = 'Enter a Hackatime username first.';
+          return;
+        }
+
+        loadHackatimeProjectsButton.disabled = true;
+        hackatimeStatus.textContent = 'Loading Hackatime projects...';
+        try {
+          const response = await fetch(
+            `/api/hackatime/projects?username=${encodeURIComponent(username)}`,
+            { cache: 'no-store', credentials: 'same-origin' }
+          );
+          const result = await response.json();
+          if (hackatimeUsername.value.trim() !== username) return;
+          if (!response.ok) {
+            throw new Error(result.error || `Hackatime lookup failed (${response.status})`);
+          }
+          if (!Array.isArray(result.projects) || result.projects.some((project) =>
+            !project ||
+            typeof project.name !== 'string' ||
+            !Number.isFinite(project.total_seconds) ||
+            project.total_seconds < 0
+          )) {
+            throw new Error('Hackatime returned an invalid project list.');
+          }
+
+          availableHackatimeProjects = result.projects;
+          const selected = availableHackatimeProjects.find(
+            (project) => project.name === selectedHackatimeProject
+          );
+          selectedHackatimeProject = selected ? selected.name : '';
+          selectedHackatimeSeconds = selected ? selected.total_seconds : null;
+          renderHackatimeOptions(availableHackatimeProjects, selectedHackatimeProject);
+
+          if (selected) {
+            hackatimeStatus.textContent = `${formatHackatimeHours(selected.total_seconds)} hours tracked for ${selected.name}.`;
+          } else if (availableHackatimeProjects.length) {
+            hackatimeStatus.textContent = `${availableHackatimeProjects.length} projects loaded. Choose one to see tracked hours.`;
+          } else {
+            hackatimeStatus.textContent = 'No Hackatime projects were found for this username.';
+          }
+        } catch (error) {
+          console.error('Unable to load Hackatime projects:', error);
+          hackatimeStatus.textContent = error instanceof Error
+            ? error.message
+            : 'Could not load Hackatime projects.';
+        } finally {
+          loadHackatimeProjectsButton.disabled = false;
+        }
+      }
+
+      hackatimeUsername.addEventListener('input', () => {
+        availableHackatimeProjects = [];
+        selectedHackatimeProject = '';
+        selectedHackatimeSeconds = null;
+        renderHackatimeOptions([]);
+        hackatimeStatus.textContent = 'Load projects to choose a Hackatime project.';
+      });
+      loadHackatimeProjectsButton.addEventListener('click', loadHackatimeProjects);
+      hackatimeProject.addEventListener('change', () => {
+        const selected = availableHackatimeProjects.find(
+          (project) => project.name === hackatimeProject.value
+        );
+        selectedHackatimeProject = selected ? selected.name : '';
+        selectedHackatimeSeconds = selected ? selected.total_seconds : null;
+        hackatimeStatus.textContent = selected
+          ? `${formatHackatimeHours(selected.total_seconds)} hours tracked for ${selected.name}.`
+          : 'Optional: select a project to see its tracked hours.';
+      });
 
       dashboardButtons.forEach((button) => {
         button.addEventListener('click', () => showView(button.dataset.view));
