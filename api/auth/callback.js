@@ -53,7 +53,10 @@ module.exports = async function callback(request, response) {
     }
     const claims = await verifyIdToken(tokenSet.id_token, { clientId, nonce: authState.nonce });
 
-    if (claims.ysws_eligible === true) {
+    // Check eligibility - Hack Club may return different claim names
+    const isEligible = claims.ysws_eligible === true || claims.eligible === true || claims['https://hackclub.com/ysws_eligible'] === true;
+    console.log('[auth] claims:', JSON.stringify(claims), 'eligible:', isEligible);
+    if (isEligible) {
       const sessionCookie = [
         `hca_session=${createSessionCookie(clientSecret)}`,
         'HttpOnly',
