@@ -36,7 +36,7 @@ module.exports = async function callback(request, response) {
       console.warn('[auth] provider returned OAuth error:', request.query.error);
       return response.redirect(302, '/?auth=provider');
     }
-    if (typeof request.query.code !== 'string') {
+    if (!request.query.code) {
       console.error('[auth] callback did not include an authorization code');
       return response.redirect(302, '/?auth=error');
     }
