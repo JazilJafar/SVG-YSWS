@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Dashboard | SVG YSWS</title>
+  <link rel="icon" type="image/png" href="./logo.png">
   <style>
     :root {
       color-scheme: light;
@@ -487,15 +488,15 @@
     }
 
     .draft-card {
-      display: block;
-      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
       padding: 17px 19px;
       border: 1px solid var(--line);
       border-radius: 13px;
       background: #fff;
       color: var(--ink);
-      cursor: pointer;
-      text-align: left;
       transition: border-color .2s, transform .2s;
     }
 
@@ -504,20 +505,50 @@
       border-color: rgba(var(--accent-rgb), .55);
     }
 
-    .draft-card strong,
-    .draft-card span {
+    .draft-card-open {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+    }
+
+    .draft-card-open strong,
+    .draft-card-open span {
       display: block;
     }
 
-    .draft-card strong {
+    .draft-card-open strong {
       margin-bottom: 5px;
       font-size: 16px;
     }
 
-    .draft-card span {
+    .draft-card-open span {
       color: var(--muted);
       font-size: 13px;
       line-height: 1.45;
+    }
+
+    .draft-delete-button {
+      flex-shrink: 0;
+      border: 1px solid rgba(139, 62, 57, .22);
+      border-radius: 9px;
+      padding: 8px 11px;
+      background: #fff;
+      color: #8b3e39;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color .2s, background .2s;
+    }
+
+    .draft-delete-button:hover {
+      border-color: rgba(139, 62, 57, .45);
+      background: #fff1ef;
     }
 
     .draft-empty {
@@ -1044,16 +1075,18 @@
         draftList.replaceChildren();
         draftEmpty.hidden = drafts.length > 0;
         drafts.forEach((draft) => {
-          const card = document.createElement('button');
+          const card = document.createElement('article');
           card.className = 'draft-card';
-          card.type = 'button';
-          card.dataset.editDraft = draft.id;
+          const openButton = document.createElement('button');
+          openButton.className = 'draft-card-open';
+          openButton.type = 'button';
+          openButton.dataset.editDraft = draft.id;
 
           const title = document.createElement('strong');
           title.textContent = draft.projectName.trim() || 'Untitled project';
           const summary = document.createElement('span');
           summary.textContent = draft.description.trim() || 'No description yet - click to edit this draft.';
-          card.append(title, summary);
+          openButton.append(title, summary);
           if (draft.hackatimeProject && Number.isFinite(draft.hackatimeSeconds)) {
             const trackedTime = document.createElement('span');
             const languages = Array.isArray(draft.hackatimeLanguages) &&
@@ -1061,11 +1094,41 @@
               ? ` · ${draft.hackatimeLanguages.join(', ')}`
               : '';
             trackedTime.textContent = `Hackatime: ${draft.hackatimeProject} · ${formatHackatimeHours(draft.hackatimeSeconds)} hours tracked${languages}`;
-            card.append(trackedTime);
+            openButton.append(trackedTime);
           }
-          card.addEventListener('click', () => openDraft(draft.id));
+
+          const deleteButton = document.createElement('button');
+          deleteButton.className = 'draft-delete-button';
+          deleteButton.type = 'button';
+          deleteButton.textContent = 'Delete';
+          deleteButton.setAttribute(
+            'aria-label',
+            `Delete ${draft.projectName.trim() || 'Untitled project'}`
+          );
+          openButton.addEventListener('click', () => openDraft(draft.id));
+          deleteButton.addEventListener('click', () => deleteDraft(draft.id));
+          card.append(openButton, deleteButton);
           draftList.append(card);
         });
+      }
+
+      function deleteDraft(id) {
+        const draft = drafts.find((item) => item.id === id);
+        if (!draft) return;
+
+        const projectName = draft.projectName.trim() || 'Untitled project';
+        if (!window.confirm(`Delete "${projectName}"? This cannot be undone.`)) return;
+
+        const previousDrafts = drafts;
+        drafts = drafts.filter((item) => item.id !== id);
+        if (!saveDrafts()) {
+          drafts = previousDrafts;
+          renderDrafts();
+          return;
+        }
+
+        renderDrafts();
+        draftStatus.textContent = `${projectName} was deleted.`;
       }
 
       function openDraft(id) {

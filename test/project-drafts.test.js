@@ -37,7 +37,12 @@ class Element {
   focus() {}
 }
 
-async function createDashboard(eligible = true, hackatimeProjects = [], hackatimeLinked = false) {
+async function createDashboard(
+  eligible = true,
+  hackatimeProjects = [],
+  hackatimeLinked = false,
+  confirmDelete = () => true
+) {
   const html = fs.readFileSync('home.html', 'utf8');
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
   assert.ok(script, 'home dashboard script exists');
@@ -73,6 +78,7 @@ async function createDashboard(eligible = true, hackatimeProjects = [], hackatim
   const window = {
     crypto: { randomUUID: () => `draft-${++id}` },
     location: { assign: (url) => locations.push(url) },
+    confirm: confirmDelete,
   };
 
   const fetch = async (url) => {
@@ -127,9 +133,9 @@ test('project drafts can be created, reopened, edited, and kept separately', asy
   assert.equal(draftList.children.length, 2);
 
   const firstDraft = draftList.children.find(
-    (card) => card.children[0].textContent === 'First project'
+    (card) => card.children[0].children[0].textContent === 'First project'
   );
-  firstDraft.click();
+  firstDraft.children[0].click();
   assert.equal(elements.get('project-description').value, 'First description');
   elements.get('project-description').value = 'Updated first description';
   save.click();
@@ -144,6 +150,37 @@ test('project drafts can be created, reopened, edited, and kept separately', asy
     drafts.find((draft) => draft.projectName === 'Second project').description,
     'Second description'
   );
+});
+
+test('draft deletion requires confirmation and updates saved drafts', async () => {
+  let shouldDelete = false;
+  const confirmations = [];
+  const { elements, stored } = await createDashboard(
+    true,
+    [],
+    false,
+    (message) => {
+      confirmations.push(message);
+      return shouldDelete;
+    }
+  );
+  elements.get('create-project').click();
+  elements.get('project-name').value = 'Temporary draft';
+  elements.get('project-description').value = 'Draft to delete.';
+  elements.get('save-draft').click();
+
+  const draftList = elements.get('draft-list');
+  draftList.children[0].children[1].click();
+  assert.equal(draftList.children.length, 1);
+  assert.equal(JSON.parse(stored.get('svg-ysws-project-drafts')).length, 1);
+  assert.equal(confirmations[0], 'Delete "Temporary draft"? This cannot be undone.');
+
+  shouldDelete = true;
+  draftList.children[0].children[1].click();
+  assert.equal(draftList.children.length, 0);
+  assert.equal(elements.get('draft-empty').hidden, false);
+  assert.deepEqual(JSON.parse(stored.get('svg-ysws-project-drafts')), []);
+  assert.equal(elements.get('draft-status').textContent, 'Temporary draft was deleted.');
 });
 
 test('image picker shows the selected filename and clears it for a new draft', async () => {
@@ -191,9 +228,12 @@ test('linked Hackatime projects show details and save with a draft', async () =>
   assert.equal(draft.hackatimeSeconds, 7200);
   assert.deepEqual(draft.hackatimeLanguages, ['SVG', 'JavaScript']);
   assert.equal(draft.hackatimeRepoUrl, 'https://github.com/example/svg-game');
-  assert.match(elements.get('draft-list').children[0].children[2].textContent, /2\.0 hours tracked/);
+  assert.match(
+    elements.get('draft-list').children[0].children[0].children[2].textContent,
+    /2\.0 hours tracked/
+  );
 
-  elements.get('draft-list').children[0].click();
+  elements.get('draft-list').children[0].children[0].click();
   assert.match(elements.get('hackatime-status').textContent, /Saved: 2\.0 hours tracked/);
 });
 
