@@ -453,6 +453,10 @@
         authMessage.textContent =
           'We could not verify this sign-in return. Start sign-in again from this site and make sure Hack Club redirects to the same site address.';
         authMessage.hidden = false;
+      } else if (authStatus === 'provider') {
+        authMessage.textContent =
+          'Hack Club Auth could not complete sign-in. If you did not cancel, check the OAuth app callback URL and allowed scopes.';
+        authMessage.hidden = false;
       } else if (authStatus === 'ineligible') {
         authMessage.textContent =
           "Hack Club Auth couldn't confirm that this account is eligible. Check your verification status or try another account.";

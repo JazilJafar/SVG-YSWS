@@ -32,7 +32,12 @@ module.exports = async function callback(request, response) {
       console.warn('[auth] callback state validation failed');
       return response.redirect(302, '/?auth=state');
     }
+    if (typeof request.query.error === 'string') {
+      console.warn('[auth] provider returned OAuth error:', request.query.error);
+      return response.redirect(302, '/?auth=provider');
+    }
     if (typeof request.query.code !== 'string') {
+      console.error('[auth] callback did not include an authorization code');
       return response.redirect(302, '/?auth=error');
     }
 
