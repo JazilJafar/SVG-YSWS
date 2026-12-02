@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    {
+      "source": "/home.html",
+      "destination": "/api/home"
+    }
+  ],
+  "functions": {
+    "api/home.js": {
+      "includeFiles": "home.html"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+const {
+  AUTH_ORIGIN,
+  createSessionCookie,
+  getAuthConfig,
+  readCookie,
+  verifyIdToken,
+  verifySignedState,
+} = require('../../lib/hackclub-auth');
+
+module.exports = async function callback(request, response) {
+  if (request.method !== 'GET') {
+    response.setHeader('Allow', 'GET');
+    return response.status(405).send('Method not allowed');
+  }
+
+  const clearStateCookie =
+    'hc_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/api/auth/callback; Max-Age=0';
+  const clearSessionCookie =
+    'hca_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0';
+  response.setHeader('Cache-Control', 'no-store');
+  response.setHeader('Set-Cookie', [clearStateCookie, clearSessionCookie]);
+
+  try {
+    const { clientId, clientSecret, redirectUri } = getAuthConfig();
+    const state = typeof request.query.state === 'string' ? request.query.state : '';
+    const authState = verifySignedState(
+      readCookie(request, 'hc_oauth_state'),
+      state,
+      clientSecret
+    );
+    if (!authState || typeof request.query.code !== 'string') {
+      return response.redirect(302, '/?auth=error');
+    }
+
+    const tokenResponse = await fetch(`${AUTH_ORIGIN}/oauth/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        client_id: clientId,
+        client_secret: clientSecret,
+        redirect_uri: redirectUri,
+        code: request.query.code,
+        grant_type: 'authorization_code',
+      }),
+    });
+    if (!tokenResponse.ok) {
+      throw new Error(`Hack Club Auth token exchange failed (${tokenResponse.status})`);
+    }
+
+    const tokenSet = await tokenResponse.json();
+    if (typeof tokenSet.id_token !== 'string') {
+      throw new Error('Hack Club Auth did not return an ID token');
+    }
+    const claims = await verifyIdToken(tokenSet.id_token, { clientId, nonce: authState.nonce });
+
+    if (claims.ysws_eligible === true) {
+      const sessionCookie = [
+        `hca_session=${createSessionCookie(clientSecret)}`,
+        'HttpOnly',
+        'Secure',
+        'SameSite=Lax',
+        'Path=/',
+        'Max-Age=43200',
+      ].join('; ');
+      response.setHeader('Set-Cookie', [clearStateCookie, sessionCookie]);
+      return response.redirect(
+        302,
+        authState.next === 'home' ? '/home.html' : '/?view=individual'
+      );
+    }
+    return response.redirect(302, '/?auth=error');
+  } catch (error) {
+    console.error('Hack Club Auth callback failed:', error);
+    return response.redirect(302, '/?auth=error');
+  }
+};

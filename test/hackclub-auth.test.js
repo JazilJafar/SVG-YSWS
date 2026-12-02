@@ -1,0 +1,261 @@
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const test = require('node:test');
+const {
+  createSessionCookie,
+  createSignedState,
+  verifyIdToken,
+  verifySessionCookie,
+  verifySignedState,
+} = require('../lib/hackclub-auth');
+const authCallback = require('../api/auth/callback');
+const authSession = require('../api/auth/session');
+const protectedHome = require('../api/home');
+
+test('signed OAuth state is accepted only for its matching state value', () => {
+  const secret = 'test-secret';
+  const authState = createSignedState(secret, 'home');
+
+  assert.equal(
+    verifySignedState(authState.cookie, authState.state, secret).nonce,
+    authState.nonce
+  );
+  assert.equal(verifySignedState(authState.cookie, authState.state, secret).next, 'home');
+  assert.equal(verifySignedState(authState.cookie, 'wrong-state', secret), null);
+  assert.equal(verifySignedState(authState.cookie, authState.state, 'wrong-secret'), null);
+});
+
+test('eligible sessions are signed and expire after twelve hours', () => {
+  const secret = 'session-secret';
+  const startedAt = 1_000_000;
+  const cookie = createSessionCookie(secret, startedAt);
+
+  assert.equal(verifySessionCookie(cookie, secret, startedAt + 43_199_000).eligible, true);
+  assert.equal(verifySessionCookie(cookie, secret, startedAt + 43_200_000), null);
+  assert.equal(verifySessionCookie(cookie, 'wrong-secret', startedAt + 1_000), null);
+});
+
+test('session endpoint only accepts a valid eligibility cookie', (context) => {
+  const originalEnv = {
+    HACKCLUB_CLIENT_ID: process.env.HACKCLUB_CLIENT_ID,
+    HACKCLUB_CLIENT_SECRET: process.env.HACKCLUB_CLIENT_SECRET,
+    HACKCLUB_REDIRECT_URI: process.env.HACKCLUB_REDIRECT_URI,
+  };
+  process.env.HACKCLUB_CLIENT_ID = 'session-client';
+  process.env.HACKCLUB_CLIENT_SECRET = 'session-secret';
+  process.env.HACKCLUB_REDIRECT_URI = 'https://example.test/api/auth/callback';
+  context.after(() => {
+    for (const [name, value] of Object.entries(originalEnv)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  });
+
+  const invoke = (cookie = '') => {
+    const response = {
+      setHeader() {},
+      status(statusCode) {
+        this.statusCode = statusCode;
+        return this;
+      },
+      json(body) {
+        this.body = body;
+        return this;
+      },
+    };
+    authSession({ method: 'GET', headers: { cookie } }, response);
+    return response;
+  };
+
+  assert.equal(invoke().statusCode, 401);
+  const session = createSessionCookie(process.env.HACKCLUB_CLIENT_SECRET);
+  const validResponse = invoke(`hca_session=${session}`);
+  assert.equal(validResponse.statusCode, 200);
+  assert.deepEqual(validResponse.body, { eligible: true });
+});
+
+test('the dashboard route serves static content only with a valid eligibility session', (context) => {
+  const originalEnv = {
+    HACKCLUB_CLIENT_ID: process.env.HACKCLUB_CLIENT_ID,
+    HACKCLUB_CLIENT_SECRET: process.env.HACKCLUB_CLIENT_SECRET,
+    HACKCLUB_REDIRECT_URI: process.env.HACKCLUB_REDIRECT_URI,
+  };
+  process.env.HACKCLUB_CLIENT_ID = 'dashboard-client';
+  process.env.HACKCLUB_CLIENT_SECRET = 'dashboard-secret';
+  process.env.HACKCLUB_REDIRECT_URI = 'https://example.test/api/auth/callback';
+  context.after(() => {
+    for (const [name, value] of Object.entries(originalEnv)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  });
+
+  const invoke = (cookie = '') => {
+    const response = {
+      headers: {},
+      setHeader(name, value) {
+        this.headers[name] = value;
+      },
+      redirect(status, location) {
+        this.statusCode = status;
+        this.location = location;
+        return this;
+      },
+      status(statusCode) {
+        this.statusCode = statusCode;
+        return this;
+      },
+      send(body) {
+        this.body = body;
+        return this;
+      },
+    };
+    protectedHome({ method: 'GET', headers: { cookie } }, response);
+    return response;
+  };
+
+  const blockedResponse = invoke();
+  assert.equal(blockedResponse.statusCode, 302);
+  assert.equal(blockedResponse.location, '/?auth=required');
+  assert.equal(blockedResponse.body, undefined);
+
+  const session = createSessionCookie(process.env.HACKCLUB_CLIENT_SECRET);
+  const allowedResponse = invoke(`hca_session=${session}`);
+  assert.equal(allowedResponse.statusCode, 200);
+  assert.match(allowedResponse.body, /Your club's SVG space/);
+  assert.equal(allowedResponse.headers['Cache-Control'], 'no-store');
+});
+
+test('ID token signature, audience, expiry, and nonce are validated', async (context) => {
+  const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', {
+    modulusLength: 2048,
+  });
+  const jwk = publicKey.export({ format: 'jwk' });
+  jwk.kid = 'test-key';
+  const originalFetch = global.fetch;
+  global.fetch = async (url) => ({
+    ok: true,
+    json: async () => url.endsWith('.well-known/openid-configuration')
+      ? { jwks_uri: 'https://auth.hackclub.com/test-keys' }
+      : { keys: [jwk] },
+  });
+  context.after(() => {
+    global.fetch = originalFetch;
+  });
+
+  const header = Buffer.from(JSON.stringify({ alg: 'RS256', kid: jwk.kid })).toString('base64url');
+  const claims = {
+    iss: 'https://auth.hackclub.com',
+    aud: 'test-client',
+    exp: Math.floor(Date.now() / 1000) + 60,
+    nonce: 'test-nonce',
+    ysws_eligible: true,
+  };
+  const payload = Buffer.from(JSON.stringify(claims)).toString('base64url');
+  const input = `${header}.${payload}`;
+  const signature = crypto.sign('RSA-SHA256', Buffer.from(input), privateKey).toString('base64url');
+  const token = `${input}.${signature}`;
+
+  assert.deepEqual(
+    await verifyIdToken(token, { clientId: 'test-client', nonce: 'test-nonce' }),
+    claims
+  );
+  await assert.rejects(
+    verifyIdToken(token, { clientId: 'other-client', nonce: 'test-nonce' }),
+    /validation failed/
+  );
+  await assert.rejects(
+    verifyIdToken(token, { clientId: 'test-client', nonce: 'wrong-nonce' }),
+    /validation failed/
+  );
+});
+
+test('callback routes eligible users to the individual page and others to a neutral message', async (context) => {
+  const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', {
+    modulusLength: 2048,
+  });
+  const jwk = publicKey.export({ format: 'jwk' });
+  jwk.kid = 'callback-test-key';
+
+  const originalFetch = global.fetch;
+  const originalEnv = {
+    HACKCLUB_CLIENT_ID: process.env.HACKCLUB_CLIENT_ID,
+    HACKCLUB_CLIENT_SECRET: process.env.HACKCLUB_CLIENT_SECRET,
+    HACKCLUB_REDIRECT_URI: process.env.HACKCLUB_REDIRECT_URI,
+  };
+  process.env.HACKCLUB_CLIENT_ID = 'callback-client';
+  process.env.HACKCLUB_CLIENT_SECRET = 'callback-secret';
+  process.env.HACKCLUB_REDIRECT_URI = 'https://example.test/api/auth/callback';
+
+  let eligible = true;
+  global.fetch = async (url) => {
+    if (url.endsWith('/oauth/token')) {
+      const state = currentState;
+      const claims = {
+        iss: 'https://auth.hackclub.com',
+        aud: 'callback-client',
+        exp: Math.floor(Date.now() / 1000) + 60,
+        nonce: state.nonce,
+        ysws_eligible: eligible,
+      };
+      const header = Buffer.from(JSON.stringify({ alg: 'RS256', kid: jwk.kid }))
+        .toString('base64url');
+      const payload = Buffer.from(JSON.stringify(claims)).toString('base64url');
+      const input = `${header}.${payload}`;
+      const signature = crypto.sign('RSA-SHA256', Buffer.from(input), privateKey)
+        .toString('base64url');
+      return { ok: true, json: async () => ({ id_token: `${input}.${signature}` }) };
+    }
+
+    return {
+      ok: true,
+      json: async () => url.endsWith('.well-known/openid-configuration')
+        ? { jwks_uri: 'https://auth.hackclub.com/test-keys' }
+        : { keys: [jwk] },
+    };
+  };
+  context.after(() => {
+    global.fetch = originalFetch;
+    for (const [name, value] of Object.entries(originalEnv)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  });
+
+  let currentState;
+  const invokeCallback = async (next = 'individual') => {
+    currentState = createSignedState(process.env.HACKCLUB_CLIENT_SECRET, next);
+    const response = {
+      headers: {},
+      setHeader(name, value) {
+        this.headers[name] = value;
+      },
+      redirect(status, location) {
+        this.statusCode = status;
+        this.location = location;
+        return this;
+      },
+      status(status) {
+        this.statusCode = status;
+        return this;
+      },
+      send(body) {
+        this.body = body;
+        return this;
+      },
+    };
+    await authCallback({
+      method: 'GET',
+      query: { state: currentState.state, code: 'test-code' },
+      headers: { cookie: `hc_oauth_state=${currentState.cookie}` },
+    }, response);
+    return response;
+  };
+
+  assert.equal((await invokeCallback()).location, '/?view=individual');
+  const homeResponse = await invokeCallback('home');
+  assert.equal(homeResponse.location, '/home.html');
+  assert.ok(homeResponse.headers['Set-Cookie'].some((cookie) => cookie.startsWith('hca_session=')));
+  eligible = false;
+  assert.equal((await invokeCallback()).location, '/?auth=error');
+});

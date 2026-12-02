@@ -12,6 +12,10 @@
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     body {
       background: linear-gradient(135deg, #F4EEDD 0%, #DCE4CF 100%);
       color: #26372D;
@@ -21,7 +25,6 @@
 
     .page {
       min-height: 100vh;
-      height: 100vh;
       display: flex;
       flex-direction: column;
       padding: 24px 7%;
@@ -51,6 +54,120 @@
       max-width: 1100px;
       width: 100%;
       margin: auto;
+    }
+
+    .path-choice,
+    .club-info {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .path-choice h1,
+    .club-info h1 {
+      color: #59393d;
+      font-size: clamp(40px, 7vw, 70px);
+      letter-spacing: -3px;
+      margin: 0 0 12px;
+    }
+
+    .path-choice > div > p,
+    .club-info > p {
+      color: #26372D;
+      font-size: 17px;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 850px;
+      width: 100%;
+    }
+
+    .choice-card {
+      min-height: 190px;
+      border: 1px solid rgba(89, 57, 61, .15);
+      border-radius: 18px;
+      padding: 24px;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: 0 12px 30px rgba(38, 55, 45, .08);
+      color: #26372D;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(38, 55, 45, .14);
+    }
+
+    .choice-icon {
+      width: 34px;
+      height: 34px;
+      color: #D65C43;
+      margin-bottom: 14px;
+    }
+
+    .choice-card strong,
+    .choice-card span {
+      display: block;
+    }
+
+    .choice-card strong {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .choice-card span {
+      color: #5d675f;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .auth-message {
+      color: #7b2c26 !important;
+      font-size: 14px !important;
+      margin-top: 14px;
+    }
+
+    .auth-message a {
+      color: #7b2c26;
+      font-weight: bold;
+    }
+
+    .club-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .club-submit {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 9px;
+      background: #D65C43;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back-button {
+      border: 0;
+      padding: 12px 16px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .7);
+      color: #59393d;
+      cursor: pointer;
+      font: inherit;
+      font-weight: bold;
     }
 
     .content {
@@ -88,20 +205,45 @@
       border-radius: 6px;
     }
 
-    .rsvp {
-      display: inline-block;
-      background: #D65C43;
-      color: white;
-      text-decoration: none;
-      padding: 14px 27px;
-      border-radius: 7px;
-      font-weight: bold;
-      font-size: 15px;
-      box-shadow: 0 6px 18px rgba(214,92,67,0.35);
+    .individual-note {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto 24px;
+      padding: 16px 20px;
+      border-left: 4px solid #D65C43;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .55);
+      line-height: 1.6;
     }
 
-    .rsvp:hover {
-      background: #c94a33;
+    .individual-note a {
+      color: #a63d30;
+      font-weight: bold;
+    }
+
+    .guide-callout {
+      margin-top: 18px;
+    }
+
+    .guide-callout p {
+      margin-bottom: 12px;
+      color: #45554a;
+      font-size: 14px;
+    }
+
+    .guide-button {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 9px;
+      background: #c7ac85;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+
+    .guide-button:hover {
+      background: #af9066;
       transform: translateY(-2px);
     }
 
@@ -130,6 +272,19 @@
         gap: 35px;
       }
 
+      .path-choice,
+      .club-info {
+        gap: 20px;
+      }
+
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .choice-card {
+        min-height: 0;
+      }
+
       h1 {
         font-size: 65px;
       }
@@ -140,6 +295,8 @@
       }
 
       footer {
+        flex-wrap: wrap;
+        gap: 12px;
         font-size: 11px;
       }
     }
@@ -163,32 +320,118 @@
       <div class="tag">A Hack Club YSWS</div>
     </header>
 
-    <main>
+    <main class="path-choice" id="path-choice">
+      <div>
+        <h1>How are you<br><span>joining us?</span></h1>
+        <p>Choose the path that fits you. Clubs can find their submission page, or individuals can sign in to explore SVG YSWS.</p>
+        <p class="auth-message" id="auth-message" role="status" hidden>
+          We couldn't verify access. Choose a path and sign in with Hack Club to check eligibility.
+        </p>
+      </div>
+      <div class="choice-grid">
+        <button class="choice-card" id="choose-clubs" type="button">
+          <svg class="choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M20 8v6m3-3h-6"/>
+          </svg>
+          <strong>Clubs</strong>
+          <span>See where to submit club projects and open the SVG guide.</span>
+        </button>
+        <a class="choice-card" href="/api/auth/login">
+          <svg class="choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
+            <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+          </svg>
+          <strong>Individual</strong>
+          <span>Sign in with Hack Club, then explore the homepage and guide.</span>
+        </a>
+      </div>
+    </main>
+
+    <main class="club-info" id="clubs-page" hidden>
+      <div>
+        <p class="label">FOR HACK CLUBS</p>
+        <h1>Building with a club?</h1>
+        <p>Submit club projects through Hack Club Clubs, or sign in with Hack Club Auth to open the project drafts dashboard. You can also use the SVG guide to get started.</p>
+      </div>
+      <div class="club-actions">
+        <a class="club-submit" href="/api/auth/login?next=home">Sign in to open project drafts</a>
+        <a class="club-submit" href="https://clubs.hackclub.com/" target="_blank" rel="noopener noreferrer">Go to Clubs and submit</a>
+        <a class="guide-button" href="./guide.html">Open the SVG guide</a>
+        <button class="back-button" id="back-from-clubs" type="button">Back</button>
+      </div>
+    </main>
+
+    <main id="individual-page" hidden>
       <div class="content">
 
         <h1>SVG<br><span>YSWS</span></h1>
 
         <p class="description">
-          Make anything in an <a href="https://en.wikipedia.org/wiki/SVG" target="_blank" rel="noopener noreferrer" style="color: black;">SVG file</a>. Create websites, games, etc
-          Make cool stuff. Get cool stuff.
+          Make anything in an <a href="https://en.wikipedia.org/wiki/SVG" target="_blank" rel="noopener noreferrer" style="color: black;">SVG file</a> - websites, games, art, and more. Make cool stuff and learn as you go.
         </p>
-
-        <a class="rsvp" href="https://rsvp.soon.it/svg">
-          RSVP →
-        </a>
       </div>
 
       <div class="handheld">
         <img src="./logo.png"/>
       </div>
     </main>
-         <a href="./guide.html" target="_blank" style="text-decoration: none;margin-left: 60px;margin-bottom: 50px;"><button style="background: #c7ac85; color: white; border: none; padding: 14px 27px; border-radius: 7px; font-weight: bold; font-size: 15px; transition: .2s;">View SVG Game Guide</button></a>
+
+    <section class="individual-note" id="individual-note" hidden>
+      <strong>Building on your own?</strong>
+      <span>Start with the guide below, then ship your project through
+        <a href="https://clubs.hackclub.com/" target="_blank" rel="noopener noreferrer">clubs.hackclub.com</a>.
+      </span>
+      <div class="guide-callout">
+        <p>New to SVG? Follow the step-by-step guide to make your first project.</p>
+        <a class="guide-button" href="./guide.html">Open the helpful SVG guide</a>
+      </div>
+    </section>
+    <button class="back-button" id="back-from-individual" type="button" hidden>Back to choices</button>
+
     <footer>
       <span>HACK CLUB</span>
+      <span>By Jazil and Pianoman - Run by Jared</span>
       <span><a href="https://forms.hackclub.com/bounty" target="_blank" rel="noopener noreferrer" style="color: black; text-decoration: none;">Fulfillment Bounty</a></span>
     </footer>
 
     <script>
+      const pathChoice = document.getElementById('path-choice');
+      const clubsPage = document.getElementById('clubs-page');
+      const individualPage = document.getElementById('individual-page');
+      const individualNote = document.getElementById('individual-note');
+      const backFromIndividual = document.getElementById('back-from-individual');
+
+      function showChoice() {
+        pathChoice.hidden = false;
+        clubsPage.hidden = true;
+        individualPage.hidden = true;
+        individualNote.hidden = true;
+        backFromIndividual.hidden = true;
+      }
+
+      document.getElementById('choose-clubs').addEventListener('click', () => {
+        pathChoice.hidden = true;
+        clubsPage.hidden = false;
+      });
+
+      document.getElementById('back-from-clubs').addEventListener('click', showChoice);
+      backFromIndividual.addEventListener('click', showChoice);
+
+      const query = new URLSearchParams(window.location.search);
+      if (query.get('view') === 'individual') {
+        pathChoice.hidden = true;
+        individualPage.hidden = false;
+        individualNote.hidden = false;
+        backFromIndividual.hidden = false;
+      } else {
+        individualPage.hidden = true;
+      }
+      if (query.has('auth')) {
+        document.getElementById('auth-message').hidden = false;
+      }
+
       // Subtle parallax on the handheld image
       const hand = document.querySelector('.handheld');
       document.addEventListener('mousemove', (e) => {
@@ -197,4 +440,6 @@
         if (hand) hand.style.transform = `translate(${x}px, ${y}px)`;
       });
     </script>
+  </div>
+</body>
 </html>

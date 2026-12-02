@@ -1,0 +1,135 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const test = require('node:test');
+const vm = require('node:vm');
+
+class Element {
+  constructor() {
+    this.hidden = false;
+    this.value = '';
+    this.textContent = '';
+    this.dataset = {};
+    this.children = [];
+    this.listeners = {};
+    this.attributes = {};
+  }
+
+  addEventListener(type, listener) {
+    this.listeners[type] = listener;
+  }
+
+  click() {
+    this.listeners.click?.({ preventDefault() {} });
+  }
+
+  setAttribute(name, value) {
+    this.attributes[name] = value;
+  }
+
+  append(...children) {
+    this.children.push(...children);
+  }
+
+  replaceChildren(...children) {
+    this.children = children;
+  }
+
+  focus() {}
+}
+
+async function createDashboard(eligible = true) {
+  const html = fs.readFileSync('home.html', 'utf8');
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
+  assert.ok(script, 'home dashboard script exists');
+
+  const elements = new Map();
+  for (const [, , attributes] of html.matchAll(/<([a-z][\w-]*)\b([^>]*)>/gi)) {
+    const id = attributes.match(/\bid="([^"]+)"/)?.[1];
+    if (!id) continue;
+    const element = new Element();
+    element.hidden = /\bhidden(?:\s|=|$)/.test(attributes);
+    elements.set(id, element);
+  }
+
+  const viewButtons = ['projects', 'shop', 'gallery'].map((view) => {
+    const button = new Element();
+    button.dataset.view = view;
+    return button;
+  });
+  const galleryButton = new Element();
+  const stored = new Map();
+  const locations = [];
+  let id = 0;
+  const document = {
+    getElementById: (name) => elements.get(name),
+    querySelectorAll: () => viewButtons,
+    querySelector: () => galleryButton,
+    createElement: () => new Element(),
+  };
+  const localStorage = {
+    getItem: (key) => stored.get(key) || null,
+    setItem: (key, value) => stored.set(key, value),
+  };
+  const window = {
+    crypto: { randomUUID: () => `draft-${++id}` },
+    location: { assign: (url) => locations.push(url) },
+  };
+
+  const fetch = async () => eligible
+    ? { status: 200, ok: true, json: async () => ({ eligible: true }) }
+    : { status: 401, ok: false, json: async () => ({ eligible: false }) };
+  vm.runInNewContext(script, { document, localStorage, window, console, fetch });
+  await new Promise((resolve) => setImmediate(resolve));
+  return { elements, galleryButton, locations, stored };
+}
+
+test('project drafts can be created, reopened, edited, and kept separately', async () => {
+  const { elements, stored } = await createDashboard();
+  const create = elements.get('create-project');
+  const save = elements.get('save-draft');
+  const form = elements.get('project-form');
+  const draftList = elements.get('draft-list');
+
+  create.click();
+  assert.equal(form.hidden, false);
+  elements.get('project-name').value = 'First project';
+  elements.get('project-description').value = 'First description';
+  save.click();
+  assert.equal(draftList.children.length, 1);
+
+  create.click();
+  elements.get('project-name').value = 'Second project';
+  elements.get('project-description').value = 'Second description';
+  save.click();
+  assert.equal(draftList.children.length, 2);
+
+  const firstDraft = draftList.children.find(
+    (card) => card.children[0].textContent === 'First project'
+  );
+  firstDraft.click();
+  assert.equal(elements.get('project-description').value, 'First description');
+  elements.get('project-description').value = 'Updated first description';
+  save.click();
+
+  const drafts = JSON.parse(stored.get('svg-ysws-project-drafts'));
+  assert.equal(drafts.length, 2);
+  assert.equal(
+    drafts.find((draft) => draft.projectName === 'First project').description,
+    'Updated first description'
+  );
+  assert.equal(
+    drafts.find((draft) => draft.projectName === 'Second project').description,
+    'Second description'
+  );
+});
+
+test('project draft controls stay unavailable until Hack Club eligibility is confirmed', async () => {
+  const { elements } = await createDashboard(false);
+
+  assert.equal(elements.get('dashboard-app').hidden, true);
+  assert.equal(elements.get('auth-gate').hidden, false);
+  assert.match(
+    elements.get('auth-gate-message').textContent,
+    /Sign in with Hack Club Auth/
+  );
+});

@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Dashboard | SVG YSWS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #26372d;
+      --muted: #64736a;
+      --paper: #fffdf7;
+      --coral: #d65c43;
+      --plum: #59393d;
+      --line: rgba(38, 55, 45, .1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 85% 4%, rgba(245, 180, 118, .45), transparent 30rem),
+        radial-gradient(ellipse at 5% 45%, rgba(173, 203, 163, .5), transparent 32rem),
+        linear-gradient(145deg, #f8f1df, #dce8d8 58%, #f7e7d4);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #ec8b66;
+      outline-offset: 3px;
+    }
+
+    .topbar,
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .auth-gate {
+      max-width: 560px;
+      margin: min(15vh, 120px) auto;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 253, 247, .92);
+      box-shadow: 0 18px 48px rgba(38, 55, 45, .1);
+    }
+
+    .auth-gate h1 {
+      margin: 10px 0;
+      color: var(--plum);
+      font-size: clamp(26px, 5vw, 38px);
+    }
+
+    .auth-gate p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .auth-gate .back-link {
+      margin-left: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .club-badge,
+    .eyebrow {
+      color: #8c4a3c;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .club-badge {
+      padding: 9px 13px;
+      border: 1px solid rgba(89, 57, 61, .16);
+      border-radius: 999px;
+      background: rgba(255, 253, 247, .65);
+      letter-spacing: .08em;
+    }
+
+    .container {
+      padding: 42px 0 64px;
+    }
+
+    .hero {
+      max-width: 720px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 12px 0;
+      color: var(--plum);
+      font-size: clamp(38px, 7vw, 68px);
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: #a63d30;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .dashboard-card {
+      position: relative;
+      min-height: 170px;
+      padding: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 253, 247, .86);
+      box-shadow: 0 12px 34px rgba(38, 55, 45, .08);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+
+    .dashboard-card:hover,
+    .dashboard-card[aria-pressed="true"] {
+      transform: translateY(-4px);
+      border-color: rgba(214, 92, 67, .42);
+      box-shadow: 0 18px 38px rgba(38, 55, 45, .14);
+    }
+
+    .dashboard-card::after {
+      position: absolute;
+      right: -25px;
+      bottom: -50px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(236, 139, 102, .11);
+      content: "";
+    }
+
+    .dashboard-card svg {
+      display: block;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 18px;
+      color: var(--coral);
+    }
+
+    .dashboard-card strong,
+    .dashboard-card span {
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dashboard-card strong {
+      margin-bottom: 6px;
+      font-size: 20px;
+    }
+
+    .dashboard-card span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .panel {
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 253, 247, .9);
+      box-shadow: 0 18px 48px rgba(38, 55, 45, .1);
+    }
+
+    .panel h2 {
+      margin: 8px 0 10px;
+      color: var(--plum);
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -.035em;
+    }
+
+    .panel-intro {
+      margin: 0 0 24px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .project-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .field label span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(38, 55, 45, .18);
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .field input[type="file"] {
+      padding: 10px;
+    }
+
+    .submit-button,
+    .gallery-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: fit-content;
+      border: 0;
+      border-radius: 11px;
+      padding: 13px 20px;
+      background: var(--coral);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+
+    .submit-button:hover,
+    .gallery-submit:hover {
+      transform: translateY(-2px);
+      background: #bb4935;
+    }
+
+    .demo-note {
+      grid-column: 1 / -1;
+      margin: -4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .draft-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .draft-toolbar h3 {
+      margin: 0;
+      color: var(--plum);
+      font-size: 18px;
+    }
+
+    .create-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 15px;
+      background: var(--coral);
+      color: white;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .draft-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .draft-card {
+      display: block;
+      width: 100%;
+      padding: 17px 19px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .draft-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(214, 92, 67, .55);
+    }
+
+    .draft-card strong,
+    .draft-card span {
+      display: block;
+    }
+
+    .draft-card strong {
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .draft-card span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .draft-empty {
+      padding: 22px;
+      border: 1px dashed rgba(89, 57, 61, .24);
+      border-radius: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      grid-column: 1 / -1;
+      gap: 10px;
+    }
+
+    .secondary-button {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 13px 18px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .secondary-button:hover {
+      background: #f7f1e7;
+    }
+
+    .project-form h3 {
+      margin: 0;
+      color: var(--plum);
+      font-size: 23px;
+    }
+
+    #draft-status {
+      margin-top: 14px;
+    }
+
+    .reward-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .reward-card {
+      min-height: 180px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #fff;
+    }
+
+    .reward-art {
+      display: grid;
+      width: 56px;
+      height: 56px;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 15px;
+      background: #f9eee2;
+      color: #bd563e;
+    }
+
+    .reward-art svg {
+      width: 31px;
+      height: 31px;
+    }
+
+    .reward-art img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .reward-card h3 {
+      margin: 0 0 7px;
+      font-size: 16px;
+    }
+
+    .reward-card p {
+      margin: 0;
+      color: #a63d30;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .empty-gallery {
+      display: grid;
+      justify-items: center;
+      padding: 34px 18px;
+      border: 1px dashed rgba(89, 57, 61, .26);
+      border-radius: 17px;
+      background: rgba(248, 241, 223, .65);
+      text-align: center;
+    }
+
+    .empty-gallery svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 12px;
+      color: #bd725b;
+    }
+
+    .empty-gallery h3 {
+      margin: 0 0 8px;
+      color: var(--plum);
+      font-size: 22px;
+    }
+
+    .empty-gallery p {
+      max-width: 460px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding-top: 24px;
+      }
+
+      .dashboard-grid,
+      .reward-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-card {
+        min-height: 135px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar,
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .project-form {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full,
+      .demo-note,
+      .editor-actions {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-gate" id="auth-gate">
+    <span class="eyebrow">Hack Club Auth</span>
+    <h1>Check project access</h1>
+    <p id="auth-gate-message" role="status" aria-live="polite">Checking your eligibility...</p>
+    <a class="submit-button" href="/api/auth/login?next=home">Sign in with HC</a>
+    <a class="back-link" href="./index.html">Back</a>
+  </main>
+
+  <div id="dashboard-app" hidden>
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <img src="./logo.png" alt="">
+      <span>SVG YSWS</span>
+    </a>
+    <span class="club-badge">Club dashboard</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Make something that moves</span>
+      <h1>Your club's SVG space</h1>
+      <p>Share what you're building, check out the rewards, and help grow the project gallery.</p>
+      <a class="back-link" href="./index.html">Back to the main page</a>
+    </section>
+
+    <nav class="dashboard-grid" aria-label="Club dashboard">
+      <button class="dashboard-card" type="button" data-view="projects" aria-controls="projects-view" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h8"/>
+        </svg>
+        <strong>Projects</strong>
+        <span>Create and edit multiple project drafts.</span>
+      </button>
+      <button class="dashboard-card" type="button" data-view="shop" aria-controls="shop-view" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 8h16l-1 12H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+        </svg>
+        <strong>Shop</strong>
+        <span>See the rewards and their hour costs.</span>
+      </button>
+      <button class="dashboard-card" type="button" data-view="gallery" aria-controls="gallery-view" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/>
+          <path d="m21 15-5-5L5 20"/>
+        </svg>
+        <strong>Gallery</strong>
+        <span>Get inspired and make the first post.</span>
+      </button>
+    </nav>
+
+    <section class="panel" id="dashboard-welcome">
+      <span class="eyebrow">Ready when you are</span>
+      <h2>Pick your next step</h2>
+      <p class="panel-intro">Create project drafts, browse the shop, or see what's happening in the gallery.</p>
+    </section>
+
+    <section class="panel" id="projects-view" aria-labelledby="projects-heading" hidden>
+      <span class="eyebrow">Show us what you're making</span>
+      <h2 id="projects-heading">Projects</h2>
+      <p class="panel-intro">Create as many project drafts as you need. Select a draft any time to edit it.</p>
+
+      <div id="project-list-view">
+        <div class="draft-toolbar">
+          <h3>Your drafts</h3>
+          <button class="create-button" id="create-project" type="button">
+            <span aria-hidden="true">+</span> Create project
+          </button>
+        </div>
+        <div class="draft-list" id="draft-list"></div>
+        <p class="draft-empty" id="draft-empty">No drafts yet. Create a project to get started.</p>
+      </div>
+
+      <form class="project-form" id="project-form" hidden>
+        <h3 class="field full" id="editor-heading">New project draft</h3>
+        <div class="field full">
+          <label for="project-name">Project name</label>
+          <input id="project-name" name="projectName" type="text" maxlength="100" required>
+        </div>
+        <div class="field full">
+          <label for="project-description">Description</label>
+          <textarea id="project-description" name="description" maxlength="1000" required></textarea>
+        </div>
+        <div class="field">
+          <label for="project-screenshot">Screenshot <span>(optional)</span></label>
+          <input id="project-screenshot" name="screenshot" type="file" accept="image/*">
+        </div>
+        <div class="field">
+          <label for="project-code">Code URL <span>(optional)</span></label>
+          <input id="project-code" name="codeUrl" type="url" placeholder="https://...">
+        </div>
+        <div class="field full">
+          <label for="project-demo">Demo URL <span>(optional)</span></label>
+          <input id="project-demo" name="demoUrl" type="url" placeholder="https://...">
+        </div>
+        <div class="editor-actions">
+          <button class="submit-button" id="save-draft" type="button">Save draft</button>
+          <button class="gallery-submit" type="submit">Submit project</button>
+          <button class="secondary-button" id="cancel-edit" type="button">Back to drafts</button>
+        </div>
+        <p class="demo-note">Draft text and links are saved in this browser. Re-select the screenshot when you return to a draft. Submit is a demo redirect to Hack Club Forms; this page does not send your project details.</p>
+      </form>
+      <p class="demo-note" id="draft-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="shop-view" aria-labelledby="shop-heading" hidden>
+      <span class="eyebrow">Rewards</span>
+      <h2 id="shop-heading">The SVG shop</h2>
+      <p class="panel-intro">A quick look at the rewards and the hours listed for each one.</p>
+      <div class="reward-grid">
+        <article class="reward-card">
+          <div class="reward-art"><img src="./logo.png" alt=""></div>
+          <h3>Small SVG YSWS logo</h3>
+          <p>1 hour</p>
+        </article>
+        <article class="reward-card">
+          <div class="reward-art" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="currentColor">
+              <path d="m5 25 9-7 9-2 8-7 1 8 10 5-10 5-1 8-8-7-9-2-9-1 6-4-6-4Zm13-5 5 4-5 4 9 2 7-6-7-6-9 2Z"/>
+              <circle cx="15" cy="23" r="1.3" fill="#fffdf7"/>
+            </svg>
+          </div>
+          <h3>Blahaj</h3>
+          <p>4 hours</p>
+        </article>
+        <article class="reward-card">
+          <div class="reward-art" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="currentColor">
+              <path d="m5 25 9-7 9-2 8-7 1 8 10 5-10 5-1 8-8-7-9-2-9-1 6-4-6-4Zm13-5 5 4-5 4 9 2 7-6-7-6-9 2Z"/>
+              <path d="m33 9 2-5 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+            </svg>
+          </div>
+          <h3>Solhaj</h3>
+          <p>2 hours</p>
+        </article>
+        <article class="reward-card">
+          <div class="reward-art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18m0-18a14 14 0 0 0 0 18"/>
+            </svg>
+          </div>
+          <h3>$10 hosting/domain grant</h3>
+          <p>2 hours</p>
+        </article>
+        <article class="reward-card">
+          <div class="reward-art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="m12 3 2.5 5.2L20 9l-4 4 .9 5.7-4.9-2.7-4.9 2.7L8 13l-4-4 5.5-.8L12 3Z"/>
+              <path d="m19 16 .8 1.7 1.7.3-1.2 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.2-1.2 1.7-.3L19 16Z"/>
+            </svg>
+          </div>
+          <h3>Sticker sheet</h3>
+          <p>1 hour</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="gallery-view" aria-labelledby="gallery-heading" hidden>
+      <span class="eyebrow">Club creations</span>
+      <h2 id="gallery-heading">Project gallery</h2>
+      <div class="empty-gallery">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="8" y="11" width="48" height="42" rx="7"/>
+          <circle cx="23" cy="25" r="5"/>
+          <path d="m10 46 15-14 10 9 7-7 12 13"/>
+          <path d="M45 10v-5m-5 5h10"/>
+        </svg>
+        <h3>No projects here yet!</h3>
+        <p>Ship a project and help fill this place with cool things your club has made.</p>
+        <button class="gallery-submit" type="button" data-open-projects>Create a project draft</button>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <script>
+    async function checkDashboardAccess() {
+      const gateMessage = document.getElementById('auth-gate-message');
+      try {
+        const response = await fetch('/api/auth/session', {
+          cache: 'no-store',
+          credentials: 'same-origin',
+        });
+        if (response.status === 401) {
+          gateMessage.textContent = 'Sign in with Hack Club Auth to check eligibility and open your project drafts.';
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(`Eligibility check failed (${response.status})`);
+        }
+
+        const session = await response.json();
+        if (session.eligible !== true) {
+          gateMessage.textContent = 'Sign in with Hack Club Auth to check eligibility and open your project drafts.';
+          return;
+        }
+
+        document.getElementById('auth-gate').hidden = true;
+        document.getElementById('dashboard-app').hidden = false;
+        initializeDashboard();
+      } catch (error) {
+        console.error('Could not verify project dashboard access:', error);
+        gateMessage.textContent = 'We could not check access right now. Please try again.';
+      }
+    }
+
+    function initializeDashboard() {
+      const dashboardButtons = document.querySelectorAll('[data-view]');
+      const dashboardWelcome = document.getElementById('dashboard-welcome');
+      const dashboardViews = ['projects-view', 'shop-view', 'gallery-view']
+        .map((id) => document.getElementById(id));
+      const projectForm = document.getElementById('project-form');
+      const projectListView = document.getElementById('project-list-view');
+      const draftList = document.getElementById('draft-list');
+      const draftEmpty = document.getElementById('draft-empty');
+      const draftStatus = document.getElementById('draft-status');
+      const projectName = document.getElementById('project-name');
+      const projectDescription = document.getElementById('project-description');
+      const projectScreenshot = document.getElementById('project-screenshot');
+      const projectCode = document.getElementById('project-code');
+      const projectDemo = document.getElementById('project-demo');
+      const editorHeading = document.getElementById('editor-heading');
+      const storageKey = 'svg-ysws-project-drafts';
+      let currentDraftId = null;
+      let drafts = [];
+
+      try {
+        const savedDrafts = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        if (!Array.isArray(savedDrafts)) throw new Error('Saved drafts are not a list');
+        drafts = savedDrafts.filter((draft) =>
+          draft &&
+          typeof draft.id === 'string' &&
+          typeof draft.projectName === 'string' &&
+          typeof draft.description === 'string'
+        );
+      } catch (error) {
+        console.error('Unable to load project drafts:', error);
+        draftStatus.textContent = 'Saved drafts could not be loaded in this browser.';
+      }
+
+      function showView(name) {
+        dashboardWelcome.hidden = true;
+        dashboardViews.forEach((view) => {
+          view.hidden = view.id !== `${name}-view`;
+        });
+        dashboardButtons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.view === name));
+        });
+      }
+
+      function saveDrafts() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(drafts));
+          draftStatus.textContent = 'Draft saved in this browser.';
+          return true;
+        } catch (error) {
+          console.error('Unable to save project drafts:', error);
+          draftStatus.textContent = 'Draft could not be saved. Check this browser’s storage and try again.';
+          return false;
+        }
+      }
+
+      function renderDrafts() {
+        draftList.replaceChildren();
+        draftEmpty.hidden = drafts.length > 0;
+        drafts.forEach((draft) => {
+          const card = document.createElement('button');
+          card.className = 'draft-card';
+          card.type = 'button';
+          card.dataset.editDraft = draft.id;
+
+          const title = document.createElement('strong');
+          title.textContent = draft.projectName.trim() || 'Untitled project';
+          const summary = document.createElement('span');
+          summary.textContent = draft.description.trim() || 'No description yet - click to edit this draft.';
+          card.append(title, summary);
+          card.addEventListener('click', () => openDraft(draft.id));
+          draftList.append(card);
+        });
+      }
+
+      function openDraft(id) {
+        const draft = drafts.find((item) => item.id === id);
+        if (!draft) return;
+
+        currentDraftId = id;
+        projectName.value = draft.projectName;
+        projectDescription.value = draft.description;
+        projectCode.value = draft.codeUrl || '';
+        projectDemo.value = draft.demoUrl || '';
+        projectScreenshot.value = '';
+        editorHeading.textContent = draft.projectName ? 'Edit project draft' : 'New project draft';
+        projectListView.hidden = true;
+        projectForm.hidden = false;
+        projectName.focus();
+      }
+
+      function createProjectDraft() {
+        const id = window.crypto && typeof window.crypto.randomUUID === 'function'
+          ? window.crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        const timestamp = new Date().toISOString();
+        drafts.unshift({
+          id,
+          projectName: '',
+          description: '',
+          codeUrl: '',
+          demoUrl: '',
+          createdAt: timestamp,
+          updatedAt: timestamp,
+        });
+        saveDrafts();
+        renderDrafts();
+        openDraft(id);
+      }
+
+      function saveCurrentDraft() {
+        const draft = drafts.find((item) => item.id === currentDraftId);
+        if (!draft) {
+          draftStatus.textContent = 'This draft could not be found. Return to the draft list and try again.';
+          return false;
+        }
+
+        draft.projectName = projectName.value.trim();
+        draft.description = projectDescription.value.trim();
+        draft.codeUrl = projectCode.value.trim();
+        draft.demoUrl = projectDemo.value.trim();
+        draft.updatedAt = new Date().toISOString();
+        if (!saveDrafts()) return false;
+
+        renderDrafts();
+        return true;
+      }
+
+      function showDraftList(message = '') {
+        projectForm.hidden = true;
+        projectListView.hidden = false;
+        currentDraftId = null;
+        renderDrafts();
+        draftStatus.textContent = message;
+      }
+
+      dashboardButtons.forEach((button) => {
+        button.addEventListener('click', () => showView(button.dataset.view));
+      });
+
+      document.getElementById('create-project').addEventListener('click', createProjectDraft);
+      document.getElementById('save-draft').addEventListener('click', () => {
+        if (saveCurrentDraft()) showDraftList('Draft saved in this browser.');
+      });
+      document.getElementById('cancel-edit').addEventListener('click', () => {
+        showDraftList('Unsaved edits were discarded.');
+      });
+
+      document.querySelector('[data-open-projects]').addEventListener('click', () => {
+        showView('projects');
+        createProjectDraft();
+      });
+
+      projectForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!saveCurrentDraft()) return;
+        window.location.assign('https://forms.hackclub.com/');
+      });
+
+      renderDrafts();
+    }
+
+    checkDashboardAccess();
+  </script>
+</body>
+</html>
