@@ -188,8 +188,10 @@ test('callback routes eligible users to the individual page and others to a neut
   process.env.HACKCLUB_REDIRECT_URI = 'https://example.test/api/auth/callback';
 
   let eligible = true;
-  global.fetch = async (url) => {
+  let tokenRequest;
+  global.fetch = async (url, options) => {
     if (url.endsWith('/oauth/token')) {
+      tokenRequest = options;
       const state = currentState;
       const claims = {
         iss: 'https://auth.hackclub.com',
@@ -263,6 +265,14 @@ test('callback routes eligible users to the individual page and others to a neut
   assert.equal((await invokeCallback('home', false)).location, '/?auth=state');
   assert.equal((await invokeCallback('home', true, 'invalid_scope')).location, '/?auth=provider');
   assert.equal((await invokeCallback()).location, '/?view=individual');
+  assert.equal(tokenRequest.headers['Content-Type'], 'application/x-www-form-urlencoded');
+  assert.deepEqual(Object.fromEntries(new URLSearchParams(tokenRequest.body)), {
+    client_id: 'callback-client',
+    client_secret: 'callback-secret',
+    redirect_uri: 'https://example.test/api/auth/callback',
+    code: 'test-code',
+    grant_type: 'authorization_code',
+  });
   const homeResponse = await invokeCallback('home');
   assert.equal(homeResponse.location, '/home.html');
   assert.ok(homeResponse.headers['Set-Cookie'].some((cookie) => cookie.startsWith('hca_session=')));

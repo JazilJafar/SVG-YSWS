@@ -43,14 +43,14 @@ module.exports = async function callback(request, response) {
 
     const tokenResponse = await fetch(`${AUTH_ORIGIN}/oauth/token`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
         client_id: clientId,
         client_secret: clientSecret,
         redirect_uri: redirectUri,
         code: request.query.code,
         grant_type: 'authorization_code',
-      }),
+      }).toString(),
     });
     console.log('[auth] token response status:', tokenResponse.status);
     if (!tokenResponse.ok) {
