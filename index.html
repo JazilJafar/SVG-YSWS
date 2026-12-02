@@ -447,8 +447,24 @@
       } else {
         individualPage.hidden = true;
       }
-      if (query.has('auth')) {
-        document.getElementById('auth-message').hidden = false;
+      const authMessage = document.getElementById('auth-message');
+      const authStatus = query.get('auth');
+      if (authStatus === 'state') {
+        authMessage.textContent =
+          'We could not verify this sign-in return. Start sign-in again from this site and make sure Hack Club redirects to the same site address.';
+        authMessage.hidden = false;
+      } else if (authStatus === 'ineligible') {
+        authMessage.textContent =
+          "Hack Club Auth couldn't confirm that this account is eligible. Check your verification status or try another account.";
+        authMessage.hidden = false;
+      } else if (authStatus === 'error') {
+        authMessage.textContent =
+          "Sign-in couldn't be completed. Please try again. If the problem continues, contact the project team.";
+        authMessage.hidden = false;
+      } else if (authStatus === 'required') {
+        authMessage.textContent =
+          'Sign in with Hack Club Auth to verify eligibility and access this page.';
+        authMessage.hidden = false;
       }
 
       // Subtle parallax on the handheld image

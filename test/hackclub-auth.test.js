@@ -223,7 +223,7 @@ test('callback routes eligible users to the individual page and others to a neut
   });
 
   let currentState;
-  const invokeCallback = async (next = 'individual') => {
+  const invokeCallback = async (next = 'individual', stateMatches = true) => {
     currentState = createSignedState(process.env.HACKCLUB_CLIENT_SECRET, next);
     const response = {
       headers: {},
@@ -246,16 +246,17 @@ test('callback routes eligible users to the individual page and others to a neut
     };
     await authCallback({
       method: 'GET',
-      query: { state: currentState.state, code: 'test-code' },
+      query: { state: stateMatches ? currentState.state : 'wrong-state', code: 'test-code' },
       headers: { cookie: `hc_oauth_state=${currentState.cookie}` },
     }, response);
     return response;
   };
 
+  assert.equal((await invokeCallback('home', false)).location, '/?auth=state');
   assert.equal((await invokeCallback()).location, '/?view=individual');
   const homeResponse = await invokeCallback('home');
   assert.equal(homeResponse.location, '/home.html');
   assert.ok(homeResponse.headers['Set-Cookie'].some((cookie) => cookie.startsWith('hca_session=')));
   eligible = false;
-  assert.equal((await invokeCallback()).location, '/?auth=error');
+  assert.equal((await invokeCallback()).location, '/?auth=ineligible');
 });

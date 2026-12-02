@@ -28,7 +28,11 @@ module.exports = async function callback(request, response) {
       state,
       clientSecret
     );
-    if (!authState || typeof request.query.code !== 'string') {
+    if (!authState) {
+      console.warn('[auth] callback state validation failed');
+      return response.redirect(302, '/?auth=state');
+    }
+    if (typeof request.query.code !== 'string') {
       return response.redirect(302, '/?auth=error');
     }
 
@@ -43,11 +47,15 @@ module.exports = async function callback(request, response) {
         grant_type: 'authorization_code',
       }),
     });
+    console.log('[auth] token response status:', tokenResponse.status);
     if (!tokenResponse.ok) {
+      const errText = await tokenResponse.text();
+      console.error('[auth] token exchange failed:', errText);
       throw new Error(`Hack Club Auth token exchange failed (${tokenResponse.status})`);
     }
 
     const tokenSet = await tokenResponse.json();
+    console.log('[auth] token set keys:', Object.keys(tokenSet));
     if (typeof tokenSet.id_token !== 'string') {
       throw new Error('Hack Club Auth did not return an ID token');
     }
@@ -55,7 +63,6 @@ module.exports = async function callback(request, response) {
 
     // Check eligibility - Hack Club may return different claim names
     const isEligible = claims.ysws_eligible === true || claims.eligible === true || claims['https://hackclub.com/ysws_eligible'] === true;
-    console.log('[auth] claims:', JSON.stringify(claims), 'eligible:', isEligible);
     if (isEligible) {
       const sessionCookie = [
         `hca_session=${createSessionCookie(clientSecret)}`,
@@ -71,7 +78,7 @@ module.exports = async function callback(request, response) {
         authState.next === 'home' ? '/home.html' : '/?view=individual'
       );
     }
-    return response.redirect(302, '/?auth=error');
+    return response.redirect(302, '/?auth=ineligible');
   } catch (error) {
     console.error('Hack Club Auth callback failed:', error);
     return response.redirect(302, '/?auth=error');
