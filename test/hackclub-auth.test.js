@@ -122,7 +122,12 @@ test('the dashboard route serves static content only with a valid eligibility se
   const session = createSessionCookie(process.env.HACKCLUB_CLIENT_SECRET);
   const allowedResponse = invoke(`hca_session=${session}`);
   assert.equal(allowedResponse.statusCode, 200);
-  assert.match(allowedResponse.body, /Your club's SVG space/);
+  assert.match(allowedResponse.body, /Your SVG project space/);
+  assert.doesNotMatch(allowedResponse.body, /Club dashboard|Your club's SVG space|Small SVG YSWS logo/);
+  assert.match(allowedResponse.body, /src="\.\/blahaj\.jpg"/);
+  assert.match(allowedResponse.body, /src="\.\/smolhaj\.jpg"/);
+  assert.match(allowedResponse.body, /src="\.\/hosting\.jpg"/);
+  assert.match(allowedResponse.body, /src="\.\/stickers\.webp"/);
   assert.equal(allowedResponse.headers['Cache-Control'], 'no-store');
 });
 
