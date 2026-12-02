@@ -3,8 +3,13 @@ const {
   readCookie,
   verifySessionCookie,
 } = require('../../lib/hackclub-auth');
-
-const HACKATIME_ORIGIN = 'https://hackatime.hackclub.com';
+const {
+  HACKATIME_ORIGIN,
+  HACKATIME_TOKEN_COOKIE,
+  clearHackatimeTokenCookie,
+  decryptHackatimeToken,
+  getHackatimeConfig,
+} = require('../../lib/hackatime-oauth');
 
 module.exports = async function hackatimeProjects(request, response) {
   if (request.method !== 'GET') {
@@ -13,37 +18,50 @@ module.exports = async function hackatimeProjects(request, response) {
   }
 
   response.setHeader('Cache-Control', 'no-store');
-  let clientSecret;
+  let hackClubSecret;
   try {
-    ({ clientSecret } = getAuthConfig());
+    ({ clientSecret: hackClubSecret } = getAuthConfig());
   } catch (error) {
     console.error('Hack Club Auth is unavailable for Hackatime lookup:', error);
     return response.status(503).json({ error: 'auth_unavailable' });
   }
 
-  const sessionCookie = readCookie(request, 'hca_session');
-  if (!verifySessionCookie(sessionCookie, clientSecret)) {
+  if (!verifySessionCookie(readCookie(request, 'hca_session'), hackClubSecret)) {
     return response.status(401).json({ error: 'auth_required' });
   }
 
-  const username = typeof request.query?.username === 'string'
-    ? request.query.username.trim()
-    : '';
-  if (!/^[A-Za-z0-9_-]{1,100}$/.test(username)) {
-    return response.status(400).json({ error: 'invalid_username' });
+  let config;
+  try {
+    config = getHackatimeConfig();
+  } catch (error) {
+    if (error.code === 'HACKATIME_NOT_CONFIGURED') {
+      return response.status(503).json({ error: 'hackatime_not_configured' });
+    }
+    console.error('Hackatime OAuth is unavailable:', error);
+    return response.status(503).json({ error: 'hackatime_unavailable' });
+  }
+
+  const accessToken = decryptHackatimeToken(
+    readCookie(request, HACKATIME_TOKEN_COOKIE),
+    config.clientSecret
+  );
+  if (!accessToken) {
+    return response.status(401).json({ error: 'hackatime_link_required' });
   }
 
   try {
     const upstream = await fetch(
-      `${HACKATIME_ORIGIN}/api/v1/users/${encodeURIComponent(username)}/projects/details`
+      `${HACKATIME_ORIGIN}/api/v1/authenticated/projects?include_archived=false`,
+      {
+        headers: {
+          Accept: 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
     );
-    if (upstream.status === 403) {
-      return response.status(403).json({
-        error: 'Hackatime public stats are disabled for this account.',
-      });
-    }
-    if (upstream.status === 404) {
-      return response.status(404).json({ error: 'Hackatime user was not found.' });
+    if (upstream.status === 401 || upstream.status === 403) {
+      response.setHeader('Set-Cookie', clearHackatimeTokenCookie());
+      return response.status(401).json({ error: 'hackatime_reconnect_required' });
     }
     if (!upstream.ok) {
       console.error('Hackatime project lookup failed with status:', upstream.status);
@@ -59,11 +77,23 @@ module.exports = async function hackatimeProjects(request, response) {
         !project ||
         typeof project.name !== 'string' ||
         !Number.isFinite(project.total_seconds) ||
-        project.total_seconds < 0
+        project.total_seconds < 0 ||
+        (project.languages !== undefined &&
+          (!Array.isArray(project.languages) ||
+            project.languages.some((language) => typeof language !== 'string')))
       ) {
         throw new Error('Hackatime returned invalid project details.');
       }
-      return { name: project.name, total_seconds: project.total_seconds };
+      return {
+        name: project.name,
+        total_seconds: project.total_seconds,
+        languages: project.languages || [],
+        archived: project.archived === true,
+        most_recent_heartbeat: typeof project.most_recent_heartbeat === 'string'
+          ? project.most_recent_heartbeat
+          : null,
+        repo_url: typeof project.repo_url === 'string' ? project.repo_url : null,
+      };
     });
 
     return response.status(200).json({ projects });

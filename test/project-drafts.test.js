@@ -37,7 +37,7 @@ class Element {
   focus() {}
 }
 
-async function createDashboard(eligible = true, hackatimeProjects = []) {
+async function createDashboard(eligible = true, hackatimeProjects = [], hackatimeLinked = false) {
   const html = fs.readFileSync('home.html', 'utf8');
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
   assert.ok(script, 'home dashboard script exists');
@@ -76,7 +76,14 @@ async function createDashboard(eligible = true, hackatimeProjects = []) {
   };
 
   const fetch = async (url) => {
-    if (url.startsWith('/api/hackatime/projects?')) {
+    if (url === '/api/hackatime/status') {
+      return {
+        status: 200,
+        ok: true,
+        json: async () => ({ configured: true, linked: hackatimeLinked }),
+      };
+    }
+    if (url === '/api/hackatime/projects') {
       return {
         status: 200,
         ok: true,
@@ -87,7 +94,14 @@ async function createDashboard(eligible = true, hackatimeProjects = []) {
       ? { status: 200, ok: true, json: async () => ({ eligible: true }) }
       : { status: 401, ok: false, json: async () => ({ eligible: false }) };
   };
-  vm.runInNewContext(script, { document, localStorage, window, console, fetch });
+  vm.runInNewContext(script, {
+    document,
+    localStorage,
+    window,
+    console,
+    fetch,
+    URLSearchParams,
+  });
   await new Promise((resolve) => setImmediate(resolve));
   return { elements, galleryButton, locations, stored };
 }
@@ -132,32 +146,54 @@ test('project drafts can be created, reopened, edited, and kept separately', asy
   );
 });
 
-test('Hackatime project hours are optional and saved with a draft', async () => {
+test('linked Hackatime projects show details and save with a draft', async () => {
   const { elements, stored } = await createDashboard(true, [
-    { name: 'svg-game', total_seconds: 7200 },
-  ]);
+    {
+      name: 'svg-game',
+      total_seconds: 7200,
+      languages: ['SVG', 'JavaScript'],
+      archived: false,
+      most_recent_heartbeat: '2026-12-01T10:00:00Z',
+      repo_url: 'https://github.com/example/svg-game',
+    },
+  ], true);
   elements.get('create-project').click();
-  elements.get('project-name').value = 'SVG game';
   elements.get('project-description').value = 'A game made with SVG.';
-  elements.get('hackatime-username').value = 'example';
 
-  await elements.get('load-hackatime-projects').click();
   const projectSelect = elements.get('hackatime-project');
   assert.equal(projectSelect.disabled, false);
   projectSelect.value = 'svg-game';
   projectSelect.listeners.change();
   assert.match(elements.get('hackatime-status').textContent, /2\.0 hours tracked/);
+  assert.match(elements.get('hackatime-status').textContent, /SVG, JavaScript/);
+  assert.equal(elements.get('project-name').value, 'svg-game');
+  assert.equal(elements.get('project-code').value, 'https://github.com/example/svg-game');
 
+  elements.get('project-description').value = 'A game made with SVG.';
   elements.get('save-draft').click();
   const draft = JSON.parse(stored.get('svg-ysws-project-drafts'))[0];
-  assert.equal(draft.hackatimeUsername, 'example');
   assert.equal(draft.hackatimeProject, 'svg-game');
   assert.equal(draft.hackatimeSeconds, 7200);
+  assert.deepEqual(draft.hackatimeLanguages, ['SVG', 'JavaScript']);
+  assert.equal(draft.hackatimeRepoUrl, 'https://github.com/example/svg-game');
   assert.match(elements.get('draft-list').children[0].children[2].textContent, /2\.0 hours tracked/);
 
   elements.get('draft-list').children[0].click();
-  assert.equal(elements.get('hackatime-username').value, 'example');
   assert.match(elements.get('hackatime-status').textContent, /Saved: 2\.0 hours tracked/);
+});
+
+test('individual dashboard offers an optional Hackatime link', async () => {
+  const { elements, locations, stored } = await createDashboard(true);
+  assert.equal(elements.get('link-hackatime').hidden, false);
+  elements.get('create-project').click();
+  elements.get('project-name').value = 'My draft';
+  elements.get('project-description').value = 'Draft before linking.';
+  elements.get('link-hackatime-form').click();
+
+  assert.equal(locations[0], '/api/hackatime/connect?draft=draft-1');
+  const draft = JSON.parse(stored.get('svg-ysws-project-drafts'))[0];
+  assert.equal(draft.projectName, 'My draft');
+  assert.equal(draft.description, 'Draft before linking.');
 });
 
 test('project draft controls stay unavailable until Hack Club eligibility is confirmed', async () => {

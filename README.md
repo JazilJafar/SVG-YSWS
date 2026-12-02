@@ -38,7 +38,18 @@ Set `HACKCLUB_REDIRECT_URI` to `https://svg-ysws.vercel.app/api/auth/callback` a
 
 The public project gallery is available at `/gallery.html` without signing in. The Clubs path shows a guide button and a link to `https://clubs.hackclub.com/` for submissions. The dashboard stores multiple project drafts in browser local storage. Submitting a draft is a demo redirect to Hack Club Forms; the entered project details are not sent there, so submitted projects are not yet published to the gallery. Screenshots must be reselected when reopening a draft.
 
-Project drafts can optionally be linked to a Hackatime username. The dashboard loads project names and tracked time from Hackatime's public project-details endpoint, so that account must have public stats enabled. The selected project and its latest retrieved time are saved with the draft in browser local storage. The shop currently displays a zero stamp balance; stamp earning and redemption are not configured.
+Individual dashboard users can optionally link Hackatime with OAuth. After linking, the project form lists projects from the authenticated account and can add the project's tracked hours, languages, and repository URL when Hackatime provides one. The selected details are saved with the draft in browser local storage. The app requests only the `read` scope; it does not search by username or require public Hackatime stats.
+
+To enable Hackatime linking:
+
+1. Create an OAuth application in Hackatime and register `https://svg-ysws.vercel.app/api/hackatime/callback` as its exact redirect URI.
+2. Add these environment variables to the Vercel project. Keep the client secret server-side.
+   - `HACKATIME_CLIENT_ID`
+   - `HACKATIME_CLIENT_SECRET`
+   - `HACKATIME_REDIRECT_URI=https://svg-ysws.vercel.app/api/hackatime/callback`
+3. Redeploy the Vercel project. The dashboard shows the link prompt once the OAuth configuration is available.
+
+The shop currently displays a zero stamp balance; stamp earning and redemption are not configured.
 
 ## Notes
 

@@ -290,6 +290,10 @@
       gap: 10px;
     }
 
+    .hackatime-controls select {
+      grid-column: 1 / -1;
+    }
+
     .hackatime-status {
       margin: 0;
       color: var(--muted);
@@ -641,6 +645,9 @@
 
     <section class="panel" id="dashboard-welcome">
       <h2>Made something cool</h2>
+      <p class="panel-intro">Link Hackatime to choose from your tracked projects and hours. You can skip this and link later.</p>
+      <p class="hackatime-status" id="hackatime-welcome-status" role="status" aria-live="polite">Checking Hackatime connection...</p>
+      <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
     </section>
 
     <section class="panel" id="projects-view" aria-labelledby="projects-heading" hidden>
@@ -682,16 +689,15 @@
           <input id="project-demo" name="demoUrl" type="url" placeholder="https://...">
         </div>
         <div class="field full">
-          <label for="hackatime-username">Hackatime username <span>(optional; public stats must be enabled)</span></label>
+          <label for="hackatime-project">Hackatime project <span>(optional)</span></label>
           <div class="hackatime-controls">
-            <input id="hackatime-username" name="hackatimeUsername" type="text" maxlength="100" autocomplete="off" placeholder="Your Hackatime username">
-            <button class="secondary-button" id="load-hackatime-projects" type="button">Load projects</button>
+            <select id="hackatime-project" name="hackatimeProject" disabled>
+              <option value="">Link Hackatime to load your projects</option>
+            </select>
+            <button class="secondary-button" id="link-hackatime-form" type="button" hidden>Link Hackatime</button>
+            <button class="secondary-button" id="refresh-hackatime-projects" type="button" hidden>Refresh projects</button>
           </div>
-          <label for="hackatime-project">Hackatime project</label>
-          <select id="hackatime-project" name="hackatimeProject" disabled>
-            <option value="">Enter a username and load projects</option>
-          </select>
-          <p class="hackatime-status" id="hackatime-status" role="status" aria-live="polite">Optional: select a project to see its tracked hours.</p>
+          <p class="hackatime-status" id="hackatime-status" role="status" aria-live="polite">Link Hackatime to import your projects and tracked hours.</p>
         </div>
         <div class="editor-actions">
           <button class="submit-button" id="save-draft" type="button">Save draft</button>
@@ -796,20 +802,50 @@
       const projectScreenshot = document.getElementById('project-screenshot');
       const projectCode = document.getElementById('project-code');
       const projectDemo = document.getElementById('project-demo');
-      const hackatimeUsername = document.getElementById('hackatime-username');
       const hackatimeProject = document.getElementById('hackatime-project');
       const hackatimeStatus = document.getElementById('hackatime-status');
-      const loadHackatimeProjectsButton = document.getElementById('load-hackatime-projects');
+      const hackatimeWelcomeStatus = document.getElementById('hackatime-welcome-status');
+      const linkHackatimeButtons = [
+        document.getElementById('link-hackatime'),
+        document.getElementById('link-hackatime-form'),
+      ];
+      const refreshHackatimeProjectsButton =
+        document.getElementById('refresh-hackatime-projects');
       const editorHeading = document.getElementById('editor-heading');
       const storageKey = 'svg-ysws-project-drafts';
+      const callbackParams = new URLSearchParams(window.location.search || '');
       let currentDraftId = null;
       let drafts = [];
+      let hackatimeConfigured = false;
+      let hackatimeLinked = false;
       let availableHackatimeProjects = [];
       let selectedHackatimeProject = '';
       let selectedHackatimeSeconds = null;
+      let selectedHackatimeLanguages = [];
+      let selectedHackatimeRepoUrl = '';
 
       function formatHackatimeHours(seconds) {
         return (seconds / 3600).toFixed(1);
+      }
+
+      function setHackatimeMessage(message) {
+        hackatimeWelcomeStatus.textContent = message;
+        hackatimeStatus.textContent = message;
+      }
+
+      function updateHackatimeControls() {
+        linkHackatimeButtons.forEach((button) => {
+          button.hidden = !hackatimeConfigured || hackatimeLinked;
+        });
+        refreshHackatimeProjectsButton.hidden = !hackatimeLinked;
+      }
+
+      function hackatimeProjectSummary(project) {
+        const languages = project.languages.length
+          ? ` Languages: ${project.languages.join(', ')}.`
+          : '';
+        const repo = project.repo_url ? ` Repository: ${project.repo_url}.` : '';
+        return `${formatHackatimeHours(project.total_seconds)} hours tracked for ${project.name}.${languages}${repo}`;
       }
 
       function renderHackatimeOptions(projects, selectedName = '') {
@@ -818,13 +854,18 @@
         placeholder.value = '';
         placeholder.textContent = projects.length
           ? 'Choose a Hackatime project'
-          : 'Enter a username and load projects';
+          : hackatimeLinked
+            ? 'No active Hackatime projects found'
+            : 'Link Hackatime to load your projects';
         hackatimeProject.append(placeholder);
 
         projects.forEach((project) => {
           const option = document.createElement('option');
           option.value = project.name;
-          option.textContent = `${project.name} · ${formatHackatimeHours(project.total_seconds)} hours`;
+          const languages = project.languages.length
+            ? ` · ${project.languages.slice(0, 3).join(', ')}`
+            : '';
+          option.textContent = `${project.name} · ${formatHackatimeHours(project.total_seconds)} hours${languages}`;
           hackatimeProject.append(option);
         });
 
@@ -836,7 +877,7 @@
         }
 
         hackatimeProject.value = selectedName;
-        hackatimeProject.disabled = projects.length === 0;
+        hackatimeProject.disabled = !hackatimeLinked || projects.length === 0;
       }
 
       try {
@@ -891,7 +932,11 @@
           card.append(title, summary);
           if (draft.hackatimeProject && Number.isFinite(draft.hackatimeSeconds)) {
             const trackedTime = document.createElement('span');
-            trackedTime.textContent = `Hackatime: ${draft.hackatimeProject} · ${formatHackatimeHours(draft.hackatimeSeconds)} hours tracked`;
+            const languages = Array.isArray(draft.hackatimeLanguages) &&
+              draft.hackatimeLanguages.length
+              ? ` · ${draft.hackatimeLanguages.join(', ')}`
+              : '';
+            trackedTime.textContent = `Hackatime: ${draft.hackatimeProject} · ${formatHackatimeHours(draft.hackatimeSeconds)} hours tracked${languages}`;
             card.append(trackedTime);
           }
           card.addEventListener('click', () => openDraft(draft.id));
@@ -908,18 +953,22 @@
         projectDescription.value = draft.description;
         projectCode.value = draft.codeUrl || '';
         projectDemo.value = draft.demoUrl || '';
-        hackatimeUsername.value = draft.hackatimeUsername || '';
         selectedHackatimeProject = draft.hackatimeProject || '';
         selectedHackatimeSeconds = Number.isFinite(draft.hackatimeSeconds)
           ? draft.hackatimeSeconds
           : null;
-        availableHackatimeProjects = [];
-        renderHackatimeOptions([], selectedHackatimeProject);
+        selectedHackatimeLanguages = Array.isArray(draft.hackatimeLanguages)
+          ? draft.hackatimeLanguages
+          : [];
+        selectedHackatimeRepoUrl = draft.hackatimeRepoUrl || '';
+        renderHackatimeOptions(availableHackatimeProjects, selectedHackatimeProject);
         hackatimeStatus.textContent = selectedHackatimeProject
           ? Number.isFinite(selectedHackatimeSeconds)
-            ? `Saved: ${formatHackatimeHours(selectedHackatimeSeconds)} hours tracked for ${selectedHackatimeProject}. Load projects to refresh.`
+            ? `Saved: ${formatHackatimeHours(selectedHackatimeSeconds)} hours tracked for ${selectedHackatimeProject}.`
             : `Saved project: ${selectedHackatimeProject}. Load projects to retrieve its tracked hours.`
-          : 'Optional: select a project to see its tracked hours.';
+          : hackatimeLinked
+            ? 'Select a Hackatime project to add its tracked hours.'
+            : 'Link Hackatime to import your projects and tracked hours.';
         projectScreenshot.value = '';
         editorHeading.textContent = draft.projectName ? 'Edit project draft' : 'New project draft';
         projectListView.hidden = true;
@@ -938,9 +987,10 @@
           description: '',
           codeUrl: '',
           demoUrl: '',
-          hackatimeUsername: '',
           hackatimeProject: '',
           hackatimeSeconds: null,
+          hackatimeLanguages: [],
+          hackatimeRepoUrl: '',
           createdAt: timestamp,
           updatedAt: timestamp,
         });
@@ -960,9 +1010,10 @@
         draft.description = projectDescription.value.trim();
         draft.codeUrl = projectCode.value.trim();
         draft.demoUrl = projectDemo.value.trim();
-        draft.hackatimeUsername = hackatimeUsername.value.trim();
         draft.hackatimeProject = selectedHackatimeProject;
         draft.hackatimeSeconds = selectedHackatimeSeconds;
+        draft.hackatimeLanguages = selectedHackatimeLanguages;
+        draft.hackatimeRepoUrl = selectedHackatimeRepoUrl;
         draft.updatedAt = new Date().toISOString();
         if (!saveDrafts()) return false;
 
@@ -979,21 +1030,31 @@
       }
 
       async function loadHackatimeProjects() {
-        const username = hackatimeUsername.value.trim();
-        if (!username) {
-          hackatimeStatus.textContent = 'Enter a Hackatime username first.';
+        if (!hackatimeConfigured) {
+          setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.');
+          return;
+        }
+        if (!hackatimeLinked) {
+          setHackatimeMessage('Link your Hackatime account first to choose a project.');
           return;
         }
 
-        loadHackatimeProjectsButton.disabled = true;
+        refreshHackatimeProjectsButton.disabled = true;
         hackatimeStatus.textContent = 'Loading Hackatime projects...';
         try {
-          const response = await fetch(
-            `/api/hackatime/projects?username=${encodeURIComponent(username)}`,
-            { cache: 'no-store', credentials: 'same-origin' }
-          );
+          const response = await fetch('/api/hackatime/projects', {
+            cache: 'no-store',
+            credentials: 'same-origin',
+          });
           const result = await response.json();
-          if (hackatimeUsername.value.trim() !== username) return;
+          if (response.status === 401) {
+            hackatimeLinked = false;
+            availableHackatimeProjects = [];
+            updateHackatimeControls();
+            renderHackatimeOptions([]);
+            setHackatimeMessage('Your Hackatime link expired. Link the account again to load projects.');
+            return;
+          }
           if (!response.ok) {
             throw new Error(result.error || `Hackatime lookup failed (${response.status})`);
           }
@@ -1001,7 +1062,10 @@
             !project ||
             typeof project.name !== 'string' ||
             !Number.isFinite(project.total_seconds) ||
-            project.total_seconds < 0
+            project.total_seconds < 0 ||
+            !Array.isArray(project.languages) ||
+            project.languages.some((language) => typeof language !== 'string') ||
+            (project.repo_url !== null && typeof project.repo_url !== 'string')
           )) {
             throw new Error('Hackatime returned an invalid project list.');
           }
@@ -1012,43 +1076,104 @@
           );
           selectedHackatimeProject = selected ? selected.name : '';
           selectedHackatimeSeconds = selected ? selected.total_seconds : null;
+          selectedHackatimeLanguages = selected ? selected.languages : [];
+          selectedHackatimeRepoUrl = selected ? selected.repo_url || '' : '';
           renderHackatimeOptions(availableHackatimeProjects, selectedHackatimeProject);
 
           if (selected) {
-            hackatimeStatus.textContent = `${formatHackatimeHours(selected.total_seconds)} hours tracked for ${selected.name}.`;
+            hackatimeStatus.textContent = hackatimeProjectSummary(selected);
           } else if (availableHackatimeProjects.length) {
             hackatimeStatus.textContent = `${availableHackatimeProjects.length} projects loaded. Choose one to see tracked hours.`;
           } else {
-            hackatimeStatus.textContent = 'No Hackatime projects were found for this username.';
+            hackatimeStatus.textContent = 'No active Hackatime projects were found.';
           }
+          hackatimeWelcomeStatus.textContent = 'Hackatime is linked. Select a project while creating a draft to add its hours and language details.';
         } catch (error) {
           console.error('Unable to load Hackatime projects:', error);
           hackatimeStatus.textContent = error instanceof Error
             ? error.message
             : 'Could not load Hackatime projects.';
         } finally {
-          loadHackatimeProjectsButton.disabled = false;
+          refreshHackatimeProjectsButton.disabled = false;
         }
       }
 
-      hackatimeUsername.addEventListener('input', () => {
-        availableHackatimeProjects = [];
-        selectedHackatimeProject = '';
-        selectedHackatimeSeconds = null;
-        renderHackatimeOptions([]);
-        hackatimeStatus.textContent = 'Load projects to choose a Hackatime project.';
-      });
-      loadHackatimeProjectsButton.addEventListener('click', loadHackatimeProjects);
+      async function checkHackatimeStatus() {
+        try {
+          const response = await fetch('/api/hackatime/status', {
+            cache: 'no-store',
+            credentials: 'same-origin',
+          });
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(result.error || `Hackatime status failed (${response.status})`);
+          }
+
+          hackatimeConfigured = result.configured === true;
+          hackatimeLinked = result.linked === true;
+          updateHackatimeControls();
+          if (!hackatimeConfigured) {
+            setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.');
+            return;
+          }
+          if (!hackatimeLinked) {
+            const resultCode = callbackParams.get('hackatime');
+            const message = resultCode === 'denied'
+              ? 'Hackatime was not linked. You can connect it any time.'
+              : resultCode === 'state' || resultCode === 'error'
+                ? 'Hackatime could not be linked. Please try again.'
+                : 'Link Hackatime to choose from your tracked projects. You can skip this for now.';
+            setHackatimeMessage(message);
+            return;
+          }
+
+          setHackatimeMessage(callbackParams.get('hackatime') === 'linked'
+            ? 'Hackatime linked successfully. Loading your projects...'
+            : 'Hackatime is linked. Select a project while creating a draft.');
+          await loadHackatimeProjects();
+        } catch (error) {
+          console.error('Unable to check Hackatime connection:', error);
+          setHackatimeMessage('Hackatime connection could not be checked. Try again later.');
+        }
+      }
+
+      function connectHackatime() {
+        if (!hackatimeConfigured) {
+          setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.');
+          return;
+        }
+
+        const draftId = currentDraftId;
+        if (draftId && !saveCurrentDraft()) return;
+        const query = draftId ? `?draft=${encodeURIComponent(draftId)}` : '';
+        window.location.assign(`/api/hackatime/connect${query}`);
+      }
+
       hackatimeProject.addEventListener('change', () => {
         const selected = availableHackatimeProjects.find(
           (project) => project.name === hackatimeProject.value
         );
         selectedHackatimeProject = selected ? selected.name : '';
         selectedHackatimeSeconds = selected ? selected.total_seconds : null;
+        selectedHackatimeLanguages = selected ? selected.languages : [];
+        selectedHackatimeRepoUrl = selected ? selected.repo_url || '' : '';
+        if (selected && !projectName.value.trim()) projectName.value = selected.name;
+        if (
+          selected &&
+          !projectCode.value.trim() &&
+          typeof selected.repo_url === 'string' &&
+          /^https:\/\//i.test(selected.repo_url)
+        ) {
+          projectCode.value = selected.repo_url;
+        }
         hackatimeStatus.textContent = selected
-          ? `${formatHackatimeHours(selected.total_seconds)} hours tracked for ${selected.name}.`
-          : 'Optional: select a project to see its tracked hours.';
+          ? hackatimeProjectSummary(selected)
+          : 'Optional: select a Hackatime project to add its tracked hours.';
       });
+      linkHackatimeButtons.forEach((button) => {
+        button.addEventListener('click', connectHackatime);
+      });
+      refreshHackatimeProjectsButton.addEventListener('click', loadHackatimeProjects);
 
       dashboardButtons.forEach((button) => {
         button.addEventListener('click', () => showView(button.dataset.view));
@@ -1074,6 +1199,9 @@
       });
 
       renderDrafts();
+      const requestedDraft = callbackParams.get('draft');
+      if (requestedDraft) openDraft(requestedDraft);
+      checkHackatimeStatus();
     }
 
     checkDashboardAccess();
