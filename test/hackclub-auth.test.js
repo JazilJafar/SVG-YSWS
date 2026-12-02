@@ -8,6 +8,7 @@ const {
   verifySessionCookie,
   verifySignedState,
 } = require('../lib/hackclub-auth');
+const authLogin = require('../api/auth/login');
 const authCallback = require('../api/auth/callback');
 const authSession = require('../api/auth/session');
 const protectedHome = require('../api/home');
@@ -15,14 +16,57 @@ const protectedHome = require('../api/home');
 test('signed OAuth state is accepted only for its matching state value', () => {
   const secret = 'test-secret';
   const authState = createSignedState(secret, 'home');
+  const projectState = createSignedState(secret, 'projects');
 
   assert.equal(
     verifySignedState(authState.cookie, authState.state, secret).nonce,
     authState.nonce
   );
   assert.equal(verifySignedState(authState.cookie, authState.state, secret).next, 'home');
+  assert.equal(verifySignedState(projectState.cookie, projectState.state, secret).next, 'projects');
   assert.equal(verifySignedState(authState.cookie, 'wrong-state', secret), null);
   assert.equal(verifySignedState(authState.cookie, authState.state, 'wrong-secret'), null);
+});
+
+test('login signs the requested project-section destination', (context) => {
+  const originalEnv = {
+    HACKCLUB_CLIENT_ID: process.env.HACKCLUB_CLIENT_ID,
+    HACKCLUB_CLIENT_SECRET: process.env.HACKCLUB_CLIENT_SECRET,
+    HACKCLUB_REDIRECT_URI: process.env.HACKCLUB_REDIRECT_URI,
+  };
+  process.env.HACKCLUB_CLIENT_ID = 'login-client';
+  process.env.HACKCLUB_CLIENT_SECRET = 'login-secret';
+  process.env.HACKCLUB_REDIRECT_URI = 'https://example.test/api/auth/callback';
+  context.after(() => {
+    for (const [name, value] of Object.entries(originalEnv)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  });
+
+  const response = {
+    headers: {},
+    setHeader(name, value) {
+      this.headers[name] = value;
+    },
+    redirect(status, location) {
+      this.statusCode = status;
+      this.location = location;
+      return this;
+    },
+  };
+  authLogin({ method: 'GET', query: { next: 'projects' } }, response);
+
+  const authorizationUrl = new URL(response.location);
+  const cookie = response.headers['Set-Cookie'].split(';')[0]
+    .slice('hc_oauth_state='.length);
+  const state = verifySignedState(
+    cookie,
+    authorizationUrl.searchParams.get('state'),
+    process.env.HACKCLUB_CLIENT_SECRET
+  );
+  assert.equal(response.statusCode, 302);
+  assert.equal(state.next, 'projects');
 });
 
 test('eligible sessions are signed and expire after twelve hours', () => {
@@ -175,7 +219,7 @@ test('ID token signature, audience, expiry, and nonce are validated', async (con
   );
 });
 
-test('callback routes eligible users to the individual page and others to a neutral message', async (context) => {
+test('callback routes eligible users to the requested page and others to a neutral message', async (context) => {
   const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', {
     modulusLength: 2048,
   });
@@ -281,6 +325,7 @@ test('callback routes eligible users to the individual page and others to a neut
   const homeResponse = await invokeCallback('home');
   assert.equal(homeResponse.location, '/home.html');
   assert.ok(homeResponse.headers['Set-Cookie'].some((cookie) => cookie.startsWith('hca_session=')));
+  assert.equal((await invokeCallback('projects')).location, '/home.html?view=projects');
   eligible = false;
   assert.equal((await invokeCallback()).location, '/?auth=ineligible');
 });

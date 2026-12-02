@@ -23,7 +23,7 @@
       <p class="tip">Tip: open this guide in one tab and your SVG file in another. Edit, save, refresh.</p>
     </section>
 
-    <section class="steps">
+    <section class="steps" id="guide-steps">
 
       <article class="step">
         <h3>1. Create the file</h3>
@@ -90,6 +90,15 @@
         <p>Open the file in your browser. Adjust colors, fonts, and sizes until it looks right.</p>
       </article>
 
+      <nav class="step-navigation" id="step-navigation" aria-label="Guide steps" hidden>
+        <button class="step-nav-button" id="previous-step" type="button" aria-label="Previous step">
+          <span aria-hidden="true">&larr;</span> Previous
+        </button>
+        <p id="step-position" aria-live="polite">Step 1 of 8</p>
+        <button class="step-nav-button" id="next-step" type="button" aria-label="Next step">
+          Next <span aria-hidden="true">&rarr;</span>
+        </button>
+      </nav>
     </section>
 
     <section class="demo">
@@ -133,39 +142,71 @@
       <p>"I think this guide helped you to make a project in an svg file, but do not stop here! Try googling and reasearching to add more content and make a wonderful .svg! I am very interested to see it :)" - Jazil</p>
     </section>
 
+    <section class="ship-callout" aria-labelledby="ship-heading">
+      <p class="ship-eyebrow">Ready for your next step?</p>
+      <h2 id="ship-heading">Would you like to make something like this?</h2>
+      <p>Make it your own, then share what you built with SVG YSWS.</p>
+      <a class="ship-button" href="https://svg-ysws.vercel.app/api/auth/login?next=projects">
+        Ship your project <span aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+
   </main>
   <footer>
     <p>SVG YSWS — build stuff, get stuff.</p>
   </footer>
   <script>
-    const modal = document.getElementById('celebrateModal');
-    const finishBtn = document.getElementById('finishBtn');
-    const closeModal = document.getElementById('closeModal');
+    const guideSteps = Array.from(document.querySelectorAll('.steps .step'));
+    const stepNavigation = document.getElementById('step-navigation');
+    const previousStep = document.getElementById('previous-step');
+    const nextStep = document.getElementById('next-step');
+    const stepPosition = document.getElementById('step-position');
 
-    function openModal() {
-      modal.style.display = 'flex';
-      modal.setAttribute('aria-hidden', 'false');
-      closeModal.focus();
-    }
+    if (guideSteps.length && stepNavigation && previousStep && nextStep && stepPosition) {
+      let currentStep = 0;
 
-    function hideModal() {
-      modal.style.display = 'none';
-      modal.setAttribute('aria-hidden', 'true');
-      finishBtn.focus();
-    }
+      function showStep(index, focusHeading = false) {
+        currentStep = Math.max(0, Math.min(index, guideSteps.length - 1));
+        guideSteps.forEach((step, stepIndex) => {
+          const isCurrent = stepIndex === currentStep;
+          step.hidden = !isCurrent;
+          step.setAttribute('aria-current', isCurrent ? 'step' : 'false');
+        });
+        previousStep.disabled = currentStep === 0;
+        nextStep.disabled = currentStep === guideSteps.length - 1;
+        stepPosition.textContent = `Step ${currentStep + 1} of ${guideSteps.length}`;
 
-    finishBtn.addEventListener('click', openModal);
-    closeModal.addEventListener('click', hideModal);
-
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal) hideModal();
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && modal.style.display === 'flex') {
-        hideModal();
+        if (focusHeading) {
+          const heading = guideSteps[currentStep].querySelector('h3');
+          heading.tabIndex = -1;
+          heading.focus();
+        }
       }
-    });
+
+      previousStep.addEventListener('click', () => showStep(currentStep - 1, true));
+      nextStep.addEventListener('click', () => showStep(currentStep + 1, true));
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+        const target = event.target;
+        if (
+          target &&
+          (target.isContentEditable ||
+            (typeof target.closest === 'function' &&
+              target.closest('a, button, input, textarea, select')))
+        ) {
+          return;
+        }
+
+        const nextIndex = currentStep + (event.key === 'ArrowRight' ? 1 : -1);
+        if (nextIndex < 0 || nextIndex >= guideSteps.length) return;
+        event.preventDefault();
+        showStep(nextIndex, true);
+      });
+
+      stepNavigation.hidden = false;
+      showStep(0);
+    }
   </script>
 </body>
 </html>

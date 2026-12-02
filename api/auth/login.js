@@ -12,7 +12,9 @@ module.exports = function login(request, response) {
 
   try {
     const { clientId, clientSecret, redirectUri } = getAuthConfig();
-    const next = request.query.next === 'home' ? 'home' : 'individual';
+    const next = ['home', 'projects'].includes(request.query.next)
+      ? request.query.next
+      : 'individual';
     const { state, nonce, cookie } = createSignedState(clientSecret, next);
     const authorizeUrl = new URL(`${AUTH_ORIGIN}/oauth/authorize`);
     authorizeUrl.search = new URLSearchParams({

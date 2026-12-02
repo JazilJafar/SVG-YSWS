@@ -78,10 +78,12 @@ module.exports = async function callback(request, response) {
         'Max-Age=43200',
       ].join('; ');
       response.setHeader('Set-Cookie', [clearStateCookie, sessionCookie]);
-      return response.redirect(
-        302,
-        authState.next === 'home' ? '/home.html' : '/?view=individual'
-      );
+      const destination = authState.next === 'projects'
+        ? '/home.html?view=projects'
+        : authState.next === 'home'
+          ? '/home.html'
+          : '/?view=individual';
+      return response.redirect(302, destination);
     }
     return response.redirect(302, '/?auth=ineligible');
   } catch (error) {

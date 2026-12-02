@@ -41,7 +41,8 @@ async function createDashboard(
   eligible = true,
   hackatimeProjects = [],
   hackatimeLinked = false,
-  confirmDelete = () => true
+  confirmDelete = () => true,
+  locationSearch = ''
 ) {
   const html = fs.readFileSync('home.html', 'utf8');
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
@@ -52,6 +53,7 @@ async function createDashboard(
     const id = attributes.match(/\bid="([^"]+)"/)?.[1];
     if (!id) continue;
     const element = new Element();
+    element.id = id;
     element.hidden = /\bhidden(?:\s|=|$)/.test(attributes);
     elements.set(id, element);
   }
@@ -77,7 +79,7 @@ async function createDashboard(
   };
   const window = {
     crypto: { randomUUID: () => `draft-${++id}` },
-    location: { assign: (url) => locations.push(url) },
+    location: { search: locationSearch, assign: (url) => locations.push(url) },
     confirm: confirmDelete,
   };
 
@@ -260,4 +262,12 @@ test('project draft controls stay unavailable until Hack Club eligibility is con
     elements.get('auth-gate-message').textContent,
     /Sign in with Hack Club Auth/
   );
+});
+
+test('projects link opens the project section after eligibility is confirmed', async () => {
+  const { elements } = await createDashboard(true, [], false, undefined, '?view=projects');
+
+  assert.equal(elements.get('dashboard-welcome').hidden, true);
+  assert.equal(elements.get('projects-view').hidden, false);
+  assert.equal(elements.get('shop-view').hidden, true);
 });
