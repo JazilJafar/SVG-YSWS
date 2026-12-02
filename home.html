@@ -10,7 +10,9 @@
       --ink: #26372d;
       --muted: #64736a;
       --paper: #fffdf7;
-      --coral: #d65c43;
+      --accent: #2F756E;
+      --accent-hover: #245A54;
+      --accent-rgb: 47, 117, 110;
       --plum: #59393d;
       --line: rgba(38, 55, 45, .1);
     }
@@ -27,10 +29,7 @@
       min-height: 100vh;
       margin: 0;
       overflow-x: hidden;
-      background:
-        radial-gradient(ellipse at 85% 4%, rgba(245, 180, 118, .45), transparent 30rem),
-        radial-gradient(ellipse at 5% 45%, rgba(173, 203, 163, .5), transparent 32rem),
-        linear-gradient(145deg, #f8f1df, #dce8d8 58%, #f7e7d4);
+      background: linear-gradient(135deg, #F4EEDD 0%, #DCE4CF 100%);
       color: var(--ink);
       font-family: Arial, Helvetica, sans-serif;
     }
@@ -47,7 +46,7 @@
     input:focus-visible,
     textarea:focus-visible,
     select:focus-visible {
-      outline: 3px solid #ec8b66;
+      outline: 3px solid var(--accent);
       outline-offset: 3px;
     }
 
@@ -110,7 +109,7 @@
 
     .club-badge,
     .eyebrow {
-      color: #8c4a3c;
+      color: var(--accent-hover);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: .16em;
@@ -154,7 +153,7 @@
     .back-link {
       display: inline-block;
       margin-top: 18px;
-      color: #a63d30;
+      color: var(--accent-hover);
       font-size: 13px;
       font-weight: 700;
       text-decoration-thickness: 1px;
@@ -186,7 +185,7 @@
     .dashboard-card:hover,
     .dashboard-card[aria-pressed="true"] {
       transform: translateY(-4px);
-      border-color: rgba(214, 92, 67, .42);
+      border-color: rgba(var(--accent-rgb), .42);
       box-shadow: 0 18px 38px rgba(38, 55, 45, .14);
     }
 
@@ -197,7 +196,7 @@
       width: 130px;
       height: 130px;
       border-radius: 50%;
-      background: rgba(236, 139, 102, .11);
+      background: rgba(var(--accent-rgb), .11);
       content: "";
     }
 
@@ -206,7 +205,7 @@
       width: 34px;
       height: 34px;
       margin-bottom: 18px;
-      color: var(--coral);
+      color: var(--accent);
     }
 
     .dashboard-card strong,
@@ -300,22 +299,22 @@
     }
 
     .field select:hover:not(:disabled) {
-      border-color: rgba(214, 92, 67, .55);
+      border-color: rgba(var(--accent-rgb), .55);
     }
 
     .field select:focus-visible {
-      border-color: var(--coral);
-      box-shadow: 0 0 0 3px rgba(214, 92, 67, .16);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .16);
     }
 
     .field select:disabled {
-      background-color: #f5f2e8;
+      background-color: #edf0e7;
       color: var(--muted);
       cursor: not-allowed;
     }
 
     .field select option:checked {
-      background: #dce8d8;
+      background: #DCE4CF;
       color: var(--ink);
     }
 
@@ -324,7 +323,7 @@
       padding: 18px;
       border: 1px solid rgba(89, 57, 61, .14);
       border-radius: 15px;
-      background: linear-gradient(135deg, #fffdfa, rgba(220, 232, 216, .5));
+      background: linear-gradient(135deg, #fffdfa, rgba(220, 228, 207, .5));
     }
 
     .hackatime-field > label:first-child {
@@ -344,9 +343,9 @@
 
     .hackatime-status {
       padding: 10px 12px;
-      border-left: 3px solid rgba(214, 92, 67, .5);
+      border-left: 3px solid rgba(var(--accent-rgb), .5);
       border-radius: 7px;
-      background: rgba(220, 232, 216, .45);
+      background: rgba(220, 228, 207, .45);
       margin: 0;
       color: var(--muted);
       font-size: 13px;
@@ -356,15 +355,15 @@
     .hackatime-controls .secondary-button {
       min-height: 44px;
       border-color: rgba(89, 57, 61, .2);
-      color: var(--plum);
+      color: var(--accent-hover);
       font-size: 13px;
       transition: border-color .2s, background .2s, transform .2s;
     }
 
     .hackatime-controls .secondary-button:hover {
       transform: translateY(-1px);
-      border-color: rgba(214, 92, 67, .5);
-      background: #fff8f2;
+      border-color: rgba(var(--accent-rgb), .5);
+      background: #f3f6ed;
     }
 
     .file-picker {
@@ -394,7 +393,7 @@
       border-radius: 11px;
       padding: 10px 15px;
       background: #fff;
-      color: var(--plum);
+      color: var(--accent-hover);
       cursor: pointer;
       font-size: 13px;
       font-weight: 700;
@@ -403,12 +402,12 @@
 
     .file-picker-button:hover {
       transform: translateY(-1px);
-      border-color: rgba(214, 92, 67, .55);
-      background: #fff8f2;
+      border-color: rgba(var(--accent-rgb), .55);
+      background: #f3f6ed;
     }
 
     .file-picker input[type="file"]:focus-visible + .file-picker-button {
-      outline: 3px solid #ec8b66;
+      outline: 3px solid var(--accent);
       outline-offset: 3px;
     }
 
@@ -433,7 +432,7 @@
       border: 0;
       border-radius: 11px;
       padding: 13px 20px;
-      background: var(--coral);
+      background: var(--accent);
       color: #fff;
       cursor: pointer;
       font-weight: 800;
@@ -444,7 +443,7 @@
     .submit-button:hover,
     .gallery-submit:hover {
       transform: translateY(-2px);
-      background: #bb4935;
+      background: var(--accent-hover);
     }
 
     .demo-note {
@@ -476,7 +475,7 @@
       border: 0;
       border-radius: 10px;
       padding: 11px 15px;
-      background: var(--coral);
+      background: var(--accent);
       color: white;
       cursor: pointer;
       font-weight: 800;
@@ -502,7 +501,7 @@
 
     .draft-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(214, 92, 67, .55);
+      border-color: rgba(var(--accent-rgb), .55);
     }
 
     .draft-card strong,
@@ -547,7 +546,7 @@
     }
 
     .secondary-button:hover {
-      background: #f7f1e7;
+      background: #eef2e8;
     }
 
     .project-form h3 {
@@ -618,7 +617,7 @@
       overflow: hidden;
       border-radius: 12px;
       background: #fff;
-      color: #bd563e;
+      color: var(--accent);
     }
 
     .reward-art img {
@@ -634,7 +633,7 @@
 
     .reward-card p {
       margin: 0;
-      color: #a63d30;
+      color: var(--accent-hover);
       font-size: 13px;
       font-weight: 800;
     }
@@ -645,7 +644,7 @@
       padding: 34px 18px;
       border: 1px dashed rgba(89, 57, 61, .26);
       border-radius: 17px;
-      background: rgba(248, 241, 223, .65);
+      background: rgba(220, 228, 207, .65);
       text-align: center;
     }
 
@@ -653,7 +652,7 @@
       width: 64px;
       height: 64px;
       margin-bottom: 12px;
-      color: #bd725b;
+      color: var(--accent);
     }
 
     .empty-gallery h3 {
