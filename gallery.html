@@ -5,7 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Gallery | SVG YSWS</title>
   <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --background: #F7F6F2;
+      --text: #171717;
+      --accent: #F06435;
+      --accent-hover: #C4431E;
+      --secondary: #777777;
+      --border: #DDDDD7;
+      --font-heading: "Space Grotesk", sans-serif;
+      --font-body: "Inter", Arial, sans-serif;
+      --font-code: "IBM Plex Mono", monospace;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -14,9 +29,20 @@
       min-height: 100vh;
       margin: 0;
       padding: 24px;
-      background: linear-gradient(135deg, #F4EEDD 0%, #DCE4CF 100%);
-      color: #26372D;
-      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      font-family: var(--font-body);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-heading);
+    }
+
+    code,
+    pre {
+      font-family: var(--font-code);
     }
 
     header,
@@ -33,7 +59,8 @@
     }
 
     .brand {
-      color: #59393d;
+      color: var(--text);
+      font-family: var(--font-heading);
       font-weight: bold;
       text-decoration: none;
     }
@@ -47,7 +74,7 @@
     }
 
     .back-link {
-      color: #a63d30;
+      color: var(--accent-hover);
       font-weight: bold;
     }
 
@@ -56,7 +83,7 @@
     }
 
     .eyebrow {
-      color: #a63d30;
+      color: var(--accent);
       font-size: 13px;
       font-weight: bold;
       letter-spacing: .08em;
@@ -65,7 +92,8 @@
 
     h1 {
       margin: 10px 0 12px;
-      color: #59393d;
+      color: var(--text);
+      font-family: var(--font-heading);
       font-size: clamp(42px, 8vw, 72px);
       letter-spacing: -3px;
       line-height: 1;
@@ -73,7 +101,7 @@
 
     .intro {
       max-width: 600px;
-      color: #45554a;
+      color: var(--secondary);
       font-size: 17px;
       line-height: 1.6;
     }
@@ -83,9 +111,10 @@
       justify-items: center;
       margin-top: 36px;
       padding: 40px 22px;
-      border: 1px dashed rgba(89, 57, 61, .3);
+      border: 1px dashed var(--border);
       border-radius: 18px;
-      background: rgba(255, 255, 255, .62);
+      background: #fff;
+      box-shadow: 0 16px 40px rgba(23, 23, 23, .06);
       text-align: center;
     }
 
@@ -93,19 +122,19 @@
       width: 64px;
       height: 64px;
       margin-bottom: 12px;
-      color: #bd725b;
+      color: var(--accent);
     }
 
     h2 {
       margin: 0 0 8px;
-      color: #59393d;
+      color: var(--text);
       font-size: 24px;
     }
 
     .empty-state p {
       max-width: 520px;
       margin: 0 0 20px;
-      color: #5d675f;
+      color: var(--secondary);
       line-height: 1.6;
     }
 
@@ -113,14 +142,14 @@
       display: inline-block;
       padding: 13px 20px;
       border-radius: 9px;
-      background: #D65C43;
-      color: #fff;
+      background: var(--accent);
+      color: var(--text);
       font-weight: bold;
       text-decoration: none;
     }
 
     .submit-link:hover {
-      background: #a63d30;
+      background: var(--accent-hover);
     }
 
     @media (max-width: 520px) {

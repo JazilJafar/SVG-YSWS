@@ -1,4 +1,16 @@
 /* Reset & Base */
+:root {
+  --background: #F7F6F2;
+  --text: #171717;
+  --accent: #F06435;
+  --accent-hover: #C4431E;
+  --secondary: #777777;
+  --border: #DDDDD7;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-code: "IBM Plex Mono", monospace;
+}
+
 *,
 *::before,
 *::after {
@@ -10,9 +22,20 @@
 html {
   font-size: 16px;
   line-height: 1.6;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #F4EEDD;
-  color: #26372D;
+  font-family: var(--font-body);
+  background: var(--background);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+code,
+pre {
+  font-family: var(--font-code);
 }
 
 body {
@@ -30,12 +53,12 @@ header {
 
 header h1 {
   font-size: 2.25rem;
-  color: #26372D;
+  color: var(--text);
   margin-bottom: 0.25rem;
 }
 
 header p {
-  color: #94a3b8;
+  color: var(--secondary);
 }
 
 /* Sections */
@@ -45,9 +68,9 @@ main section {
 
 h2 {
   font-size: 1.5rem;
-  color: #26372D;
+  color: var(--text);
   margin-bottom: 1rem;
-  border-bottom: 1px solid #D5A64A;
+  border-bottom: 1px solid var(--accent);
   padding-bottom: 0.5rem;
 }
 
@@ -57,10 +80,10 @@ h2 {
 
 .tip {
   background: #fff;
-  border-left: 4px solid #D5A64A;
+  border-left: 4px solid var(--accent);
   padding: 0.75rem 1rem;
   border-radius: 6px;
-  color: #26372D;
+  color: var(--text);
 }
 
 /* Steps */
@@ -69,31 +92,31 @@ h2 {
   border-radius: 10px;
   padding: 1.25rem;
   margin-bottom: 1.25rem;
-  border-left: 4px solid #D5A64A;
+  border-left: 4px solid var(--accent);
 }
 
 .step h3 {
-  color: #38bdf8;
+  color: var(--accent);
   margin-bottom: 0.5rem;
   font-size: 1.15rem;
 }
 
 .step p {
   margin-bottom: 0.75rem;
-  color: #cbd5e1;
+  color: var(--secondary);
 }
 
 .step code {
-  background: #F4EEDD;
+  background: var(--background);
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
-  color: #D65C43;
+  color: var(--accent-hover);
   font-size: 0.95rem;
 }
 
 .step pre {
   background: #fff;
-  border: 1px solid #D5A64A;
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1rem;
   overflow-x: auto;
@@ -103,7 +126,7 @@ h2 {
 .step pre code {
   background: none;
   padding: 0;
-  color: #26372D;
+  color: var(--text);
   font-size: 0.9rem;
 }
 
@@ -120,20 +143,20 @@ h2 {
   border-radius: 6px;
   position: relative;
   padding-left: 2rem;
-  border: 1px solid #DCE4CF;
+  border: 1px solid var(--border);
 }
 
 .checklist li::before {
   content: "☐";
   position: absolute;
   left: 0.75rem;
-  color: #38bdf8;
+  color: var(--accent);
 }
 
 /* Demo */
 .demo-frame {
   background: #fff;
-  border: 1px solid #D5A64A;
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1rem;
   margin-top: 1rem;
@@ -146,7 +169,7 @@ h2 {
 }
 footer {
   text-align: center;
-  color: #64748b;
+  color: var(--secondary);
   font-size: 0.85rem;
   margin-top: 2rem;
 }
@@ -162,25 +185,25 @@ footer {
 
 .closing {
   background: #fff;
-  border: 2px solid #D5A64A;
+  border: 2px solid var(--accent);
   border-radius: 10px;
   padding: 1.5rem;
   margin-top: 2rem;
   text-align: center;
   font-style: italic;
-  color: #26372D;
+  color: var(--text);
 }
 
 .demo-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }
-.demo-controls button { background: #D65C43; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
-.demo-controls span { color: #26372D; font-weight: bold; }
+.demo-controls button { background: var(--accent); color: var(--text); border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+.demo-controls span { color: var(--text); font-weight: bold; }
 
 .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 100; }
-.modal-content { background: #fff; padding: 2rem; border-radius: 12px; text-align: center; border: 3px solid #D5A64A; }
-.modal-content button { margin-top: 1rem; background: #D65C43; color: #fff; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer; }
+.modal-content { background: #fff; padding: 2rem; border-radius: 12px; text-align: center; border: 3px solid var(--accent); }
+.modal-content button { margin-top: 1rem; background: var(--accent); color: var(--text); border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer; }
 
 .finish-wrap { text-align: center; margin: 2rem 0; }
-#finishBtn { background: #D65C43; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+#finishBtn { background: var(--accent); color: var(--text); border: none; padding: 12px 24px; border-radius: 8px; font-size: 1rem; cursor: pointer; }
 
 
 /* Smooth left-and-right movement for the SVG preview */

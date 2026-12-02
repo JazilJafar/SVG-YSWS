@@ -5,17 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Dashboard | SVG YSWS</title>
   <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --ink: #26372d;
-      --muted: #64736a;
-      --paper: #fffdf7;
-      --accent: #2F756E;
-      --accent-hover: #245A54;
-      --accent-rgb: 47, 117, 110;
-      --plum: #59393d;
-      --line: rgba(38, 55, 45, .1);
+      --ink: #171717;
+      --muted: #777777;
+      --paper: #F7F6F2;
+      --accent: #F06435;
+      --accent-hover: #C4431E;
+      --accent-rgb: 240, 100, 53;
+      --plum: #171717;
+      --line: #DDDDD7;
+      --font-heading: "Space Grotesk", sans-serif;
+      --font-body: "Inter", Arial, sans-serif;
+      --font-code: "IBM Plex Mono", monospace;
     }
 
     * {
@@ -30,9 +36,23 @@
       min-height: 100vh;
       margin: 0;
       overflow-x: hidden;
-      background: linear-gradient(135deg, #F4EEDD 0%, #DCE4CF 100%);
+      background: var(--paper);
       color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: var(--font-body);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-heading);
+    }
+
+    code,
+    pre,
+    .field input[type="url"],
+    .hackatime-controls select,
+    .hackatime-status {
+      font-family: var(--font-code);
     }
 
     button,
@@ -63,8 +83,8 @@
       padding: 32px;
       border: 1px solid var(--line);
       border-radius: 22px;
-      background: rgba(255, 253, 247, .92);
-      box-shadow: 0 18px 48px rgba(38, 55, 45, .1);
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 18px 48px rgba(23, 23, 23, .1);
     }
 
     .auth-gate h1 {
@@ -119,9 +139,9 @@
 
     .club-badge {
       padding: 9px 13px;
-      border: 1px solid rgba(89, 57, 61, .16);
+      border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255, 253, 247, .65);
+      background: rgba(255, 255, 255, .65);
       letter-spacing: .08em;
     }
 
@@ -175,8 +195,8 @@
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 20px;
-      background: rgba(255, 253, 247, .86);
-      box-shadow: 0 12px 34px rgba(38, 55, 45, .08);
+      background: rgba(255, 255, 255, .86);
+      box-shadow: 0 12px 34px rgba(23, 23, 23, .08);
       color: var(--ink);
       cursor: pointer;
       text-align: left;
@@ -187,7 +207,7 @@
     .dashboard-card[aria-pressed="true"] {
       transform: translateY(-4px);
       border-color: rgba(var(--accent-rgb), .42);
-      box-shadow: 0 18px 38px rgba(38, 55, 45, .14);
+      box-shadow: 0 18px 38px rgba(23, 23, 23, .14);
     }
 
     .dashboard-card::after {
@@ -231,8 +251,8 @@
       padding: clamp(22px, 4vw, 38px);
       border: 1px solid var(--line);
       border-radius: 24px;
-      background: rgba(255, 253, 247, .9);
-      box-shadow: 0 18px 48px rgba(38, 55, 45, .1);
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 18px 48px rgba(23, 23, 23, .1);
     }
 
     .panel h2 {
@@ -277,7 +297,7 @@
     .field textarea,
     .field select {
       width: 100%;
-      border: 1px solid rgba(38, 55, 45, .18);
+      border: 1px solid var(--line);
       border-radius: 11px;
       padding: 12px 14px;
       background: #fff;
@@ -309,22 +329,22 @@
     }
 
     .field select:disabled {
-      background-color: #edf0e7;
+      background-color: #eeede8;
       color: var(--muted);
       cursor: not-allowed;
     }
 
     .field select option:checked {
-      background: #DCE4CF;
+      background: rgba(var(--accent-rgb), .12);
       color: var(--ink);
     }
 
     .hackatime-field {
       gap: 12px;
       padding: 18px;
-      border: 1px solid rgba(89, 57, 61, .14);
+      border: 1px solid var(--line);
       border-radius: 15px;
-      background: linear-gradient(135deg, #fffdfa, rgba(220, 228, 207, .5));
+      background: linear-gradient(135deg, #fff, rgba(var(--accent-rgb), .06));
     }
 
     .hackatime-field > label:first-child {
@@ -346,7 +366,7 @@
       padding: 10px 12px;
       border-left: 3px solid rgba(var(--accent-rgb), .5);
       border-radius: 7px;
-      background: rgba(220, 228, 207, .45);
+      background: rgba(var(--accent-rgb), .08);
       margin: 0;
       color: var(--muted);
       font-size: 13px;
@@ -355,7 +375,7 @@
 
     .hackatime-controls .secondary-button {
       min-height: 44px;
-      border-color: rgba(89, 57, 61, .2);
+      border-color: var(--line);
       color: var(--accent-hover);
       font-size: 13px;
       transition: border-color .2s, background .2s, transform .2s;
@@ -364,7 +384,7 @@
     .hackatime-controls .secondary-button:hover {
       transform: translateY(-1px);
       border-color: rgba(var(--accent-rgb), .5);
-      background: #f3f6ed;
+      background: #fff0ea;
     }
 
     .file-picker {
@@ -404,7 +424,7 @@
     .file-picker-button:hover {
       transform: translateY(-1px);
       border-color: rgba(var(--accent-rgb), .55);
-      background: #f3f6ed;
+      background: #fff0ea;
     }
 
     .file-picker input[type="file"]:focus-visible + .file-picker-button {
@@ -434,7 +454,7 @@
       border-radius: 11px;
       padding: 13px 20px;
       background: var(--accent);
-      color: #fff;
+      color: var(--ink);
       cursor: pointer;
       font-weight: 800;
       text-decoration: none;
@@ -477,7 +497,7 @@
       border-radius: 10px;
       padding: 11px 15px;
       background: var(--accent);
-      color: white;
+      color: var(--ink);
       cursor: pointer;
       font-weight: 800;
     }
@@ -553,7 +573,7 @@
 
     .draft-empty {
       padding: 22px;
-      border: 1px dashed rgba(89, 57, 61, .24);
+      border: 1px dashed var(--line);
       border-radius: 13px;
       color: var(--muted);
       text-align: center;
@@ -577,7 +597,7 @@
     }
 
     .secondary-button:hover {
-      background: #eef2e8;
+      background: #f0efeb;
     }
 
     .project-form h3 {
@@ -673,9 +693,9 @@
       display: grid;
       justify-items: center;
       padding: 34px 18px;
-      border: 1px dashed rgba(89, 57, 61, .26);
+      border: 1px dashed var(--line);
       border-radius: 17px;
-      background: rgba(220, 228, 207, .65);
+      background: rgba(var(--accent-rgb), .06);
       text-align: center;
     }
 
