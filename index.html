@@ -235,7 +235,7 @@
       display: inline-block;
       padding: 13px 20px;
       border-radius: 9px;
-      background: #c7ac85;
+      background: #D65C43;
       color: #fff;
       font-weight: bold;
       text-decoration: none;
@@ -243,8 +243,25 @@
     }
 
     .guide-button:hover {
-      background: #af9066;
+      background: #a63d30;
       transform: translateY(-2px);
+    }
+
+    .gallery-link {
+      display: inline-block;
+      padding: 12px 18px;
+      border: 1px solid rgba(89, 57, 61, .25);
+      border-radius: 9px;
+      color: #59393d;
+      font-weight: bold;
+      text-decoration: none;
+      background: rgba(255, 255, 255, .72);
+    }
+
+    .gallery-entry {
+      display: inline-block;
+      color: #a63d30;
+      font-weight: bold;
     }
 
     .handheld {
@@ -347,6 +364,7 @@
           <span>Sign in with Hack Club, then explore the homepage and guide.</span>
         </a>
       </div>
+      <a class="gallery-entry" href="./gallery.html">Browse the public project gallery</a>
     </main>
 
     <main class="club-info" id="clubs-page" hidden>
@@ -356,9 +374,9 @@
         <p>Submit club projects through Hack Club Clubs, or sign in with Hack Club Auth to open the project drafts dashboard. You can also use the SVG guide to get started.</p>
       </div>
       <div class="club-actions">
-        <a class="club-submit" href="/api/auth/login?next=home">Sign in to open project drafts</a>
         <a class="club-submit" href="https://clubs.hackclub.com/" target="_blank" rel="noopener noreferrer">Go to Clubs and submit</a>
         <a class="guide-button" href="./guide.html">Open the SVG guide</a>
+        <a class="gallery-link" href="./gallery.html">View the project gallery</a>
         <button class="back-button" id="back-from-clubs" type="button">Back</button>
       </div>
     </main>
@@ -386,6 +404,7 @@
       <div class="guide-callout">
         <p>New to SVG? Follow the step-by-step guide to make your first project.</p>
         <a class="guide-button" href="./guide.html">Open the helpful SVG guide</a>
+        <a class="gallery-link" href="./gallery.html">View the project gallery</a>
       </div>
     </section>
     <button class="back-button" id="back-from-individual" type="button" hidden>Back to choices</button>
