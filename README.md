@@ -34,7 +34,7 @@ The optional `/api/auth/login` flow uses Hack Club Auth. To enable it on Vercel,
 - `HACKCLUB_CLIENT_SECRET`: the Client Secret from your Hack Club Auth app. Keep it server-side; never put it in browser code.
 - `HACKCLUB_REDIRECT_URI`: the exact callback URL registered with the app, ending in `/api/auth/callback`.
 
-Register the `HACKCLUB_REDIRECT_URI` value as the app's redirect URI. Sign-in requests the `verification_status` scope. Eligible individual users return to the homepage and guide; eligible users signing in from the Clubs page return to the project dashboard. Other outcomes are blocked from the dashboard and return to the path chooser with a neutral message. Vercel rewrites `/home.html` to a server-side handler that requires a valid signed, 12-hour eligibility session before serving the dashboard.
+Register the `HACKCLUB_REDIRECT_URI` value as the app's redirect URI. Sign-in requests the `verification_status` scope. Eligible users signing in from the path chooser or Clubs page return to the project dashboard at `/home.html`. Other outcomes are blocked from the dashboard and return to the path chooser with a neutral message. Vercel rewrites `/home.html` to a server-side handler that requires a valid signed, 12-hour eligibility session before serving the dashboard.
 
 The public project gallery is available at `/gallery.html` without signing in. The Clubs path shows a guide button and a link to `https://clubs.hackclub.com/` for submissions. The dashboard stores multiple project drafts in browser local storage. Submitting a draft is a demo redirect to Hack Club Forms; the entered project details are not sent there, so submitted projects are not yet published to the gallery. Screenshots must be reselected when reopening a draft.
 
