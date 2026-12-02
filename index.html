@@ -111,7 +111,7 @@
     .choice-icon {
       width: 34px;
       height: 34px;
-      color: #D65C43;
+      color: #2F756E;
       margin-bottom: 14px;
     }
 
@@ -153,7 +153,7 @@
       display: inline-block;
       padding: 14px 22px;
       border-radius: 9px;
-      background: #D65C43;
+      background: #2F756E;
       color: white;
       font-weight: bold;
       text-decoration: none;
@@ -172,6 +172,27 @@
 
     .content {
       color: #F4EEDD;
+    }
+
+    .start-button {
+      display: inline-block;
+      border: 0;
+      border-radius: 7px;
+      padding: 14px 27px;
+      background: #2F756E;
+      box-shadow: 0 6px 18px rgba(47, 117, 110, .28);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+
+    .start-button:hover {
+      background: #245A54;
+      transform: translateY(-2px);
     }
 
     .label {
@@ -210,14 +231,14 @@
       width: 100%;
       margin: 0 auto 24px;
       padding: 16px 20px;
-      border-left: 4px solid #D65C43;
+      border-left: 4px solid #2F756E;
       border-radius: 8px;
       background: rgba(255, 255, 255, .55);
       line-height: 1.6;
     }
 
     .individual-note a {
-      color: #a63d30;
+      color: #245A54;
       font-weight: bold;
     }
 
@@ -235,7 +256,7 @@
       display: inline-block;
       padding: 13px 20px;
       border-radius: 9px;
-      background: #D65C43;
+      background: #2F756E;
       color: #fff;
       font-weight: bold;
       text-decoration: none;
@@ -243,7 +264,7 @@
     }
 
     .guide-button:hover {
-      background: #a63d30;
+      background: #245A54;
       transform: translateY(-2px);
     }
 
@@ -260,7 +281,7 @@
 
     .gallery-entry {
       display: inline-block;
-      color: #a63d30;
+      color: #245A54;
       font-weight: bold;
     }
 
@@ -337,7 +358,20 @@
       <div class="tag">A Hack Club YSWS</div>
     </header>
 
-    <main class="path-choice" id="path-choice">
+    <main id="landing-page">
+      <div class="content">
+        <h1>SVG<br><span>YSWS</span></h1>
+        <p class="description">
+          Make anything in SVG: websites, games, art, and more. Make cool stuff. Get cool stuff.
+        </p>
+        <button class="start-button" id="start-now" type="button">Start Now &rarr;</button>
+      </div>
+      <div class="handheld">
+        <img src="./logo.png" alt="SVG YSWS logo">
+      </div>
+    </main>
+
+    <main class="path-choice" id="path-choice" hidden>
       <div>
         <h1>Welcome To<br><span>SVG YSWS</span></h1>
         <p>Select a club or individual path to continue.</p>
@@ -417,18 +451,22 @@
 
     <script>
       const pathChoice = document.getElementById('path-choice');
+      const landingPage = document.getElementById('landing-page');
       const clubsPage = document.getElementById('clubs-page');
       const individualPage = document.getElementById('individual-page');
       const individualNote = document.getElementById('individual-note');
       const backFromIndividual = document.getElementById('back-from-individual');
 
       function showChoice() {
+        landingPage.hidden = true;
         pathChoice.hidden = false;
         clubsPage.hidden = true;
         individualPage.hidden = true;
         individualNote.hidden = true;
         backFromIndividual.hidden = true;
       }
+
+      document.getElementById('start-now').addEventListener('click', showChoice);
 
       document.getElementById('choose-clubs').addEventListener('click', () => {
         pathChoice.hidden = true;
@@ -440,11 +478,17 @@
 
       const query = new URLSearchParams(window.location.search);
       if (query.get('view') === 'individual') {
+        landingPage.hidden = true;
         pathChoice.hidden = true;
         individualPage.hidden = false;
         individualNote.hidden = false;
         backFromIndividual.hidden = false;
+      } else if (query.get('auth')) {
+        landingPage.hidden = true;
+        pathChoice.hidden = false;
       } else {
+        landingPage.hidden = false;
+        pathChoice.hidden = true;
         individualPage.hidden = true;
       }
       const authMessage = document.getElementById('auth-message');

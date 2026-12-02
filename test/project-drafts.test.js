@@ -146,6 +146,21 @@ test('project drafts can be created, reopened, edited, and kept separately', asy
   );
 });
 
+test('image picker shows the selected filename and clears it for a new draft', async () => {
+  const { elements } = await createDashboard();
+  const screenshot = elements.get('project-screenshot');
+  const screenshotName = elements.get('project-screenshot-name');
+
+  screenshot.files = [{ name: 'svg-preview.png' }];
+  screenshot.listeners.change();
+  assert.equal(screenshotName.textContent, 'svg-preview.png');
+
+  screenshot.files = [];
+  elements.get('create-project').click();
+  assert.equal(screenshot.value, '');
+  assert.equal(screenshotName.textContent, 'No image selected');
+});
+
 test('linked Hackatime projects show details and save with a draft', async () => {
   const { elements, stored } = await createDashboard(true, [
     {

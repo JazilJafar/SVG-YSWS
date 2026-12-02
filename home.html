@@ -284,6 +284,54 @@
       color: var(--ink);
     }
 
+    .field select {
+      appearance: none;
+      padding-right: 42px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--plum) 50%),
+        linear-gradient(135deg, var(--plum) 50%, transparent 50%);
+      background-position:
+        calc(100% - 18px) calc(50% - 2px),
+        calc(100% - 13px) calc(50% - 2px);
+      background-repeat: no-repeat;
+      background-size: 5px 5px;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .field select:hover:not(:disabled) {
+      border-color: rgba(214, 92, 67, .55);
+    }
+
+    .field select:focus-visible {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(214, 92, 67, .16);
+    }
+
+    .field select:disabled {
+      background-color: #f5f2e8;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .field select option:checked {
+      background: #dce8d8;
+      color: var(--ink);
+    }
+
+    .hackatime-field {
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid rgba(89, 57, 61, .14);
+      border-radius: 15px;
+      background: linear-gradient(135deg, #fffdfa, rgba(220, 232, 216, .5));
+    }
+
+    .hackatime-field > label:first-child {
+      color: var(--plum);
+      font-size: 14px;
+    }
+
     .hackatime-controls {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -295,19 +343,84 @@
     }
 
     .hackatime-status {
+      padding: 10px 12px;
+      border-left: 3px solid rgba(214, 92, 67, .5);
+      border-radius: 7px;
+      background: rgba(220, 232, 216, .45);
       margin: 0;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.5;
     }
 
+    .hackatime-controls .secondary-button {
+      min-height: 44px;
+      border-color: rgba(89, 57, 61, .2);
+      color: var(--plum);
+      font-size: 13px;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+
+    .hackatime-controls .secondary-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(214, 92, 67, .5);
+      background: #fff8f2;
+    }
+
+    .file-picker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .file-picker input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .file-picker-button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 15px;
+      background: #fff;
+      color: var(--plum);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+
+    .file-picker-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(214, 92, 67, .55);
+      background: #fff8f2;
+    }
+
+    .file-picker input[type="file"]:focus-visible + .file-picker-button {
+      outline: 3px solid #ec8b66;
+      outline-offset: 3px;
+    }
+
+    .file-picker-name {
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
     .field textarea {
       min-height: 112px;
       resize: vertical;
-    }
-
-    .field input[type="file"] {
-      padding: 10px;
     }
 
     .submit-button,
@@ -613,7 +726,7 @@
   <main class="container">
     <section class="hero">
       <span class="eyebrow">Make something in SVG</span>
-      <h1>Your SVG project space</h1>
+      <h1>Make Stuff Get Stuff</h1>
       <p>Make something cool in SVG and share it with the world.</p>
       <a class="back-link" href="./index.html">Back to the main page</a>
     </section>
@@ -678,7 +791,11 @@
         </div>
         <div class="field">
           <label for="project-screenshot">Screenshot <span>(optional)</span></label>
-          <input id="project-screenshot" name="screenshot" type="file" accept="image/*">
+          <div class="file-picker">
+            <input id="project-screenshot" name="screenshot" type="file" accept="image/*">
+            <label class="file-picker-button" for="project-screenshot">Choose image</label>
+            <span class="file-picker-name" id="project-screenshot-name" aria-live="polite">No image selected</span>
+          </div>
         </div>
         <div class="field">
           <label for="project-code">Code URL <span>(optional)</span></label>
@@ -688,7 +805,7 @@
           <label for="project-demo">Demo URL <span>(optional)</span></label>
           <input id="project-demo" name="demoUrl" type="url" placeholder="https://...">
         </div>
-        <div class="field full">
+        <div class="field full hackatime-field">
           <label for="hackatime-project">Hackatime project <span>(optional)</span></label>
           <div class="hackatime-controls">
             <select id="hackatime-project" name="hackatimeProject" disabled>
@@ -800,6 +917,7 @@
       const projectName = document.getElementById('project-name');
       const projectDescription = document.getElementById('project-description');
       const projectScreenshot = document.getElementById('project-screenshot');
+      const projectScreenshotName = document.getElementById('project-screenshot-name');
       const projectCode = document.getElementById('project-code');
       const projectDemo = document.getElementById('project-demo');
       const hackatimeProject = document.getElementById('hackatime-project');
@@ -826,6 +944,13 @@
 
       function formatHackatimeHours(seconds) {
         return (seconds / 3600).toFixed(1);
+      }
+
+      function updateProjectScreenshotName() {
+        const selectedFile = projectScreenshot.files && projectScreenshot.files[0];
+        projectScreenshotName.textContent = selectedFile
+          ? selectedFile.name
+          : 'No image selected';
       }
 
       function setHackatimeMessage(message) {
@@ -970,6 +1095,7 @@
             ? 'Select a Hackatime project to add its tracked hours.'
             : 'Link Hackatime to import your projects and tracked hours.';
         projectScreenshot.value = '';
+        updateProjectScreenshotName();
         editorHeading.textContent = draft.projectName ? 'Edit project draft' : 'New project draft';
         projectListView.hidden = true;
         projectForm.hidden = false;
@@ -1174,6 +1300,7 @@
         button.addEventListener('click', connectHackatime);
       });
       refreshHackatimeProjectsButton.addEventListener('click', loadHackatimeProjects);
+      projectScreenshot.addEventListener('change', updateProjectScreenshotName);
 
       dashboardButtons.forEach((button) => {
         button.addEventListener('click', () => showView(button.dataset.view));
