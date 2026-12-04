@@ -11,6 +11,10 @@
   <link rel="stylesheet" href="guide.css">
 </head>
 <body>
+  <nav class="guide-nav" aria-label="Page navigation">
+    <a class="home-button" href="./index.html">Back to home</a>
+  </nav>
+
   <header>
     <h1>Make a Portfolio Website in SVG</h1>
     <p>A beginner guide you can finish in about 1 hour.</p>
@@ -23,12 +27,17 @@
       <p class="tip">Tip: open this guide in one tab and your SVG file in another. Edit, save, refresh.</p>
     </section>
 
+<<<<<<< HEAD
     <section class="steps" id="guide-steps">
+=======
+    <section class="steps" aria-label="Step-by-step guide">
+      <h2>Follow the guide step by step</h2>
+>>>>>>> 36a5003 (adde dmore conetents to this)
 
       <article class="step">
         <h3>1. Create the file</h3>
         <p>Create a file named <code>portfolio.svg</code>. Start with the SVG root element and a background rectangle.</p>
-        <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400"&gt;
+        <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" tabindex="0"&gt;
   &lt;rect width="100%" height="100%" fill="#0f172a"/&gt;
 &lt;/svg&gt;</code></pre>
         <p>The <code>viewBox</code> sets your canvas size. Everything you draw lives inside.</p>
@@ -90,40 +99,46 @@
         <p>Open the file in your browser. Adjust colors, fonts, and sizes until it looks right.</p>
       </article>
 
+<<<<<<< HEAD
       <nav class="step-navigation" id="step-navigation" aria-label="Guide steps" hidden>
         <button class="step-nav-button" id="previous-step" type="button" aria-label="Previous step">
           <span aria-hidden="true">&larr;</span> Previous
         </button>
         <p id="step-position" aria-live="polite">Step 1 of 8</p>
         <button class="step-nav-button" id="next-step" type="button" aria-label="Next step">
+=======
+      <article class="step">
+        <h3>9. Share your portfolio</h3>
+        <p>Save your finished <code>portfolio.svg</code> and publish it with GitHub Pages or another web host. Share the link so people can view your work, and submit your project to the SVG YSWS.</p>
+      </article>
+
+      <nav class="step-navigation" aria-label="Guide steps" hidden>
+        <button class="step-button" id="previous-step" type="button" disabled>
+          <span aria-hidden="true">&larr;</span> Previous
+        </button>
+        <div class="step-progress">
+          <span id="step-status" aria-live="polite"></span>
+          <progress id="guide-progress" max="9" value="1" aria-label="Guide progress"></progress>
+        </div>
+        <button class="step-button step-button-next" id="next-step" type="button">
+>>>>>>> 36a5003 (adde dmore conetents to this)
           Next <span aria-hidden="true">&rarr;</span>
         </button>
       </nav>
     </section>
 
     <section class="demo">
-      <h2>Your website will be like this</h2>
-      <div class="demo-frame">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" class="demo-svg">
-          <rect width="100%" height="100%" fill="#0f172a"/>
-          <image href="https://i.pravatar.cc/120" x="60" y="60" width="80" height="80"/>
-          <text x="160" y="120" font-size="48" fill="#fff" font-weight="bold">Your Name</text>
-          <text x="160" y="170" font-size="22" fill="#94a3b8">Frontend Developer</text>
-          <rect x="60" y="240" width="880" height="120" rx="16" fill="#1e293b"/>
-          <text x="90" y="290" font-size="26" fill="#fff" font-weight="bold">About</text>
-          <text x="90" y="330" font-size="18" fill="#cbd5e1">I build clean, fast websites with SVG.</text>
-          <g transform="translate(60,400)">
-            <rect width="420" height="160" rx="16" fill="#1e293b"/>
-            <text x="24" y="48" font-size="22" fill="#fff" font-weight="bold">Project One</text>
-            <text x="24" y="84" font-size="16" fill="#94a3b8">A short description.</text>
-          </g>
-          <g transform="translate(520,400)">
-            <rect width="420" height="160" rx="16" fill="#1e293b"/>
-            <text x="24" y="48" font-size="22" fill="#fff" font-weight="bold">Project Two</text>
-            <text x="24" y="84" font-size="16" fill="#94a3b8">Another project.</text>
-          </g>
-        </svg>
+      <h2>Explore a finished example</h2>
+      <p class="demo-intro">See a complete portfolio made as an SVG, or browse its source code for ideas.</p>
+      <div class="project-links">
+        <a class="project-link project-link-primary" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer">View the live demo</a>
+        <a class="project-link" href="https://github.com/JazilJafar/portfolio-in-svg" target="_blank" rel="noopener noreferrer">Browse the GitHub repository</a>
       </div>
+    </section>
+
+    <section class="idea-callout">
+      <h2>Another cool idea: make a star-collecting game</h2>
+      <p>Draw a character and stars in your SVG, then add your own interactions, score counter, and obstacles to turn it into a game.</p>
     </section>
 
 
@@ -156,6 +171,7 @@
     <p>SVG YSWS — build stuff, get stuff.</p>
   </footer>
   <script>
+<<<<<<< HEAD
     const guideSteps = Array.from(document.querySelectorAll('.steps .step'));
     const stepNavigation = document.getElementById('step-navigation');
     const previousStep = document.getElementById('previous-step');
@@ -207,6 +223,39 @@
       stepNavigation.hidden = false;
       showStep(0);
     }
+=======
+    const steps = Array.from(document.querySelectorAll(".steps > .step"));
+    const navigation = document.querySelector(".step-navigation");
+    const previousButton = document.getElementById("previous-step");
+    const nextButton = document.getElementById("next-step");
+    const status = document.getElementById("step-status");
+    const progress = document.getElementById("guide-progress");
+    let currentStep = 0;
+
+    function showStep(index, focusHeading = false) {
+      currentStep = index;
+      steps.forEach((step, stepIndex) => {
+        step.hidden = stepIndex !== currentStep;
+      });
+
+      previousButton.disabled = currentStep === 0;
+      nextButton.disabled = currentStep === steps.length - 1;
+      status.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+      progress.value = currentStep + 1;
+
+      if (focusHeading) {
+        const heading = steps[currentStep].querySelector("h3");
+        heading.tabIndex = -1;
+        heading.focus();
+        heading.scrollIntoView({ block: "start" });
+      }
+    }
+
+    previousButton.addEventListener("click", () => showStep(currentStep - 1, true));
+    nextButton.addEventListener("click", () => showStep(currentStep + 1, true));
+    navigation.hidden = false;
+    showStep(currentStep);
+>>>>>>> 36a5003 (adde dmore conetents to this)
   </script>
 </body>
 </html>

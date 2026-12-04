@@ -86,7 +86,6 @@
       margin: auto;
     }
 
-    .path-choice,
     .club-info {
       flex-direction: column;
       align-items: flex-start;
@@ -94,7 +93,6 @@
       gap: 24px;
     }
 
-    .path-choice h1,
     .club-info h1 {
       color: var(--text);
       font-size: clamp(40px, 7vw, 70px);
@@ -103,7 +101,6 @@
       margin: 0 0 12px;
     }
 
-    .path-choice > div > p,
     .club-info > p {
       color: var(--text);
       font-size: 17px;
@@ -111,15 +108,90 @@
       max-width: 600px;
     }
 
+    .auth-message {
+      color: #7b2c26 !important;
+      font-size: 14px !important;
+      margin-top: 14px;
+    }
+
+    .landing-hero {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 28px 0;
+    }
+
+    .landing-hero .content {
+      max-width: 500px;
+    }
+
+    .landing-hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(52px, 9vw, 82px);
+      letter-spacing: -5px;
+    }
+
+    .landing-hero .description {
+      max-width: 410px;
+      margin: 0 0 20px;
+    }
+
+    .individual-note {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto 24px;
+      padding: 16px 20px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .55);
+      line-height: 1.6;
+    }
+
+    .individual-note a {
+      color: #a63d30;
+      font-weight: bold;
+    }
+
+    .note-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .start-button {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .path-choice {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(89, 57, 61, .15);
+    }
+
+    .path-choice h2 {
+      margin: 0 0 6px;
+      color: #59393d;
+      font-size: 23px;
+    }
+
+    .path-choice > p {
+      margin-bottom: 14px;
+      color: #5d675f;
+      font-size: 14px;
+    }
+
     .choice-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      max-width: 850px;
-      width: 100%;
+      gap: 12px;
     }
 
     .choice-card {
+<<<<<<< HEAD
       min-height: 190px;
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -127,6 +199,14 @@
       background: #fff;
       box-shadow: 0 12px 30px rgba(23, 23, 23, .06);
       color: var(--text);
+=======
+      min-height: 120px;
+      padding: 17px;
+      border: 1px solid rgba(89, 57, 61, .15);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .75);
+      color: #26372D;
+>>>>>>> 36a5003 (adde dmore conetents to this)
       cursor: pointer;
       font: inherit;
       text-align: left;
@@ -135,6 +215,7 @@
     }
 
     .choice-card:hover {
+<<<<<<< HEAD
       transform: translateY(-4px);
       box-shadow: 0 18px 34px rgba(23, 23, 23, .12);
     }
@@ -144,6 +225,10 @@
       height: 34px;
       color: var(--accent);
       margin-bottom: 14px;
+=======
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(38, 55, 45, .12);
+>>>>>>> 36a5003 (adde dmore conetents to this)
     }
 
     .choice-card strong,
@@ -152,25 +237,36 @@
     }
 
     .choice-card strong {
-      font-size: 21px;
-      margin-bottom: 8px;
+      margin-bottom: 5px;
+      font-size: 17px;
     }
 
     .choice-card span {
+<<<<<<< HEAD
       color: var(--secondary);
       font-size: 14px;
+=======
+      color: #5d675f;
+      font-size: 13px;
+>>>>>>> 36a5003 (adde dmore conetents to this)
       line-height: 1.5;
     }
 
-    .auth-message {
-      color: #7b2c26 !important;
-      font-size: 14px !important;
-      margin-top: 14px;
+    .club-choice {
+      display: inline-block;
+      padding: 13px 20px;
+      border: 1px solid rgba(89, 57, 61, .25);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .72);
+      color: #59393d;
+      cursor: pointer;
+      font: inherit;
+      font-weight: bold;
+      text-decoration: none;
     }
 
-    .auth-message a {
-      color: #7b2c26;
-      font-weight: bold;
+    .club-choice:hover {
+      background: #fff;
     }
 
     .club-actions {
@@ -346,6 +442,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
     }
+<<<<<<< HEAD
 
     .individual-note {
       max-width: 900px;
@@ -374,6 +471,8 @@
       font-size: 14px;
     }
 
+=======
+>>>>>>> 36a5003 (adde dmore conetents to this)
     .guide-button {
       display: inline-block;
       padding: 13px 20px;
@@ -401,15 +500,146 @@
       background: #fff;
     }
 
+<<<<<<< HEAD
     .gallery-entry {
       display: inline-block;
       color: var(--accent-hover);
       font-weight: bold;
+=======
+    .info-section {
+      width: min(1100px, 100%);
+      margin: 48px auto 24px;
+    }
+
+    .info-heading {
+      max-width: 650px;
+      margin-bottom: 24px;
+    }
+
+    .info-heading .eyebrow {
+      color: #8c4a3c;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .info-heading h2 {
+      margin: 8px 0;
+      color: #59393d;
+      font-size: clamp(30px, 5vw, 46px);
+      letter-spacing: -.045em;
+    }
+
+    .info-heading p {
+      color: #5d675f;
+      line-height: 1.65;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .how-step,
+    .faq-item {
+      border: 1px solid rgba(89, 57, 61, .14);
+      border-radius: 16px;
+      background: rgba(255, 253, 247, .78);
+      box-shadow: 0 12px 30px rgba(38, 55, 45, .07);
+    }
+
+    .how-step {
+      overflow: hidden;
+    }
+
+    .how-step img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #f7f1e7;
+    }
+
+    .how-step img.uploaded-illustration {
+      object-fit: contain;
+      background: #26372d;
+    }
+
+    .step-image {
+      margin: 0;
+    }
+
+    .image-credit {
+      padding: 5px 10px;
+      background: rgba(255, 253, 247, .92);
+      color: #64736a;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .image-credit a {
+      color: #64736a;
+      text-underline-offset: 2px;
+    }
+
+    .how-step-copy {
+      padding: 18px;
+    }
+
+    .step-number {
+      color: #a63d30;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .how-step h3 {
+      margin: 6px 0;
+      color: #59393d;
+      font-size: 19px;
+    }
+
+    .how-step p,
+    .faq-item p {
+      color: #5d675f;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      padding: 18px 20px;
+    }
+
+    .faq-item h3 {
+      margin-bottom: 5px;
+      color: #59393d;
+      font-size: 17px;
+    }
+
+    @media(max-width: 900px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+>>>>>>> 36a5003 (adde dmore conetents to this)
     }
 
     .handheld {
       width: min(330px, 38vw);
       flex-shrink: 0;
+    }
+
+    .handheld img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     footer {
@@ -432,17 +662,46 @@
         gap: 35px;
       }
 
-      .path-choice,
       .club-info {
         gap: 20px;
+      }
+
+      .landing-hero {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 20px;
+        padding-top: 24px;
+      }
+
+      .landing-hero .content {
+        max-width: 100%;
+      }
+
+      .landing-hero .description {
+        margin: 0 0 20px;
+      }
+
+      .handheld {
+        width: 190px;
+        align-self: center;
+      }
+
+      .note-actions {
+        align-items: flex-start;
+        flex-direction: column;
       }
 
       .choice-grid {
         grid-template-columns: 1fr;
       }
 
-      .choice-card {
-        min-height: 0;
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-section {
+        margin-top: 36px;
       }
 
       .shop-grid {
@@ -459,11 +718,6 @@
 
       h1 {
         font-size: 65px;
-      }
-
-      .handheld {
-        width: 190px;
-        align-self: center;
       }
 
       footer {
@@ -492,6 +746,7 @@
       <div class="tag">A Hack Club YSWS</div>
     </header>
 
+<<<<<<< HEAD
     <main id="landing-page">
       <div class="content">
         <h1>SVG<br><span>YSWS</span></h1>
@@ -570,6 +825,8 @@
       <div><button class="back-button" id="back-from-shop" type="button">Back to home</button></div>
     </main>
 
+=======
+>>>>>>> 36a5003 (adde dmore conetents to this)
     <main class="club-info" id="clubs-page" hidden>
       <div>
         <p class="label">FOR HACK CLUBS</p>
@@ -580,37 +837,131 @@
         <a class="club-submit" href="https://clubs.hackclub.com/" target="_blank" rel="noopener noreferrer">Go to Clubs and submit</a>
         <a class="guide-button" href="./guide.html">Open the SVG guide</a>
         <a class="gallery-link" href="./gallery.html">View the project gallery</a>
-        <button class="back-button" id="back-from-clubs" type="button">Back</button>
+        <button class="back-button" id="back-from-clubs" type="button">Back to the main page</button>
       </div>
     </main>
 
-    <main id="individual-page" hidden>
-      <div class="content">
+    <div id="landing-content">
+      <main class="landing-hero">
+        <div class="content">
+          <h1>SVG<br><span>YSWS</span></h1>
+          <p class="description">
+            Make anything in an <a href="https://en.wikipedia.org/wiki/SVG" target="_blank" rel="noopener noreferrer" style="color: black;">SVG file</a> - websites, games, art, and more. Make cool stuff and learn as you go.
+          </p>
+          <p class="auth-message" id="auth-message" role="status" hidden>
+            We couldn't verify access. Try signing in again with Hack Club Auth.
+          </p>
+        </div>
+        <div class="handheld">
+          <img src="./logo.png" alt="A retro handheld console showing an SVG project">
+        </div>
+      </main>
 
-        <h1>SVG<br><span>YSWS</span></h1>
+      <section class="individual-note">
+        <strong>Ready to get started?</strong>
+        <span>Choose whether you are joining as an individual or building with a club.</span>
+        <div class="note-actions">
+          <button class="guide-button start-button" id="start-button" type="button" aria-expanded="false" aria-controls="path-choice">Get started</button>
+          <a class="gallery-link" href="./guide.html">Open the SVG guide</a>
+          <a class="gallery-link" href="./gallery.html">View the project gallery</a>
+        </div>
+        <div class="path-choice" id="path-choice" hidden>
+          <h2 id="path-choice-heading" tabindex="-1">How are you joining us?</h2>
+          <p>Choose the option that fits you to continue.</p>
+          <div class="choice-grid">
+            <button class="choice-card" id="choose-clubs" type="button">
+              <strong>Clubs</strong>
+              <span>See club submission options and the project dashboard.</span>
+            </button>
+            <a class="choice-card" href="/api/auth/login?next=home">
+              <strong>Individual</strong>
+              <span>Sign in with Hack Club Auth to check eligibility and continue.</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
-        <p class="description">
-          Make anything in an <a href="https://en.wikipedia.org/wiki/SVG" target="_blank" rel="noopener noreferrer" style="color: black;">SVG file</a> - websites, games, art, and more. Make cool stuff and learn as you go.
-        </p>
-      </div>
+      <section class="info-section" aria-labelledby="how-it-works-heading">
+        <div class="info-heading">
+          <h2 id="how-it-works-heading">How It Works</h2>
+          <p>Make something in SVG and Ship it</p>
+        </div>
+        <div class="steps-grid">
+          <article class="how-step">
+            <figure class="step-image">
+              <img class="uploaded-illustration" src="./idea.png" alt="Illustration of a person with a lightbulb for a new idea" width="760" height="782" loading="lazy" decoding="async">
+            </figure>
+            <div class="how-step-copy">
+              <span class="step-number">Step 1</span>
+              <h3>Find an idea</h3>
+              <p>Choose something you are excited to make. It could be  a website, a game, or another creative idea.(software)</p>
+            </div>
+          </article>
+          <article class="how-step">
+            <figure class="step-image">
+              <img class="uploaded-illustration" src="./coding.png" alt="Illustration of a person coding on a laptop" width="2000" height="2000" loading="lazy" decoding="async">
+            </figure>
+            <div class="how-step-copy">
+              <span class="step-number">Step 2</span>
+              <h3>Build it with SVG</h3>
+              <p>Create your project using SVG. Make it your own, experiment, and ask the community for help if you get stuck.</p>
+            </div>
+          </article>
+          <article class="how-step">
+            <figure class="step-image">
+              <img class="uploaded-illustration" src="./ship.png" alt="Illustration of a rocket launching to represent shipping a project" width="2000" height="2000" loading="lazy" decoding="async">
+            </figure>
+            <div class="how-step-copy">
+              <span class="step-number">Step 3</span>
+              <h3>Ship and submit</h3>
+              <p>Publish your finished project and submit it for review through the appropriate Hack Club program submission flow.</p>
+            </div>
+          </article>
+          <article class="how-step">
+            <figure class="step-image">
+              <img class="reward-illustration" src="./reward.png" alt="Illustration of gifts, coins, and a trophy representing rewards" width="740" height="737" loading="lazy" decoding="async">
+            </figure>
+            <div class="how-step-copy">
+              <span class="step-number">Step 4</span>
+              <h3>Earn rewards</h3>
+              <p>Once your work is reviewed and approved, earn rewards according to whether you are participating individually or with a club.</p>
+            </div>
+          </article>
+        </div>
+      </section>
 
-      <div class="handheld">
-        <img src="./logo.png"/>
-      </div>
-    </main>
-
-    <section class="individual-note" id="individual-note" hidden>
-      <strong>Building on your own?</strong>
-      <span>Start with the guide below, then ship your project through
-        <a href="https://clubs.hackclub.com/" target="_blank" rel="noopener noreferrer">clubs.hackclub.com</a>.
-      </span>
-      <div class="guide-callout">
-        <p>New to SVG? Follow the step-by-step guide to make your first project.</p>
-        <a class="guide-button" href="./guide.html">Open the helpful SVG guide</a>
-        <a class="gallery-link" href="./gallery.html">View the project gallery</a>
-      </div>
-    </section>
-    <button class="back-button" id="back-from-individual" type="button" hidden>Back to choices</button>
+      <section class="info-section" aria-labelledby="faq-heading">
+        <div class="info-heading">
+          <h2 id="faq-heading">FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Who can participate?</h3>
+            <p>Teens aged 13–18 who complete Hack Club Auth verification can participate.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Do I need experience?</h3>
+            <p>No. Beginners are welcome. Other teens in the community are happy to help on Slack, and you can learn as you build.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How do rewards work?</h3>
+            <p>Individual participants earn stamps, while clubs earn Club Coins. Approved rewards can be used to get items from the shop.</p>
+          </article>
+          <article class="faq-item">
+            <h3>What counts as a project?</h3>
+            <p>A project made with SVG. It could be a website, a game, etc</p>
+          </article>
+          <article class="faq-item">
+            <h3>Can I use AI?</h3>
+            <p>AI tools may help with debugging and learning. AI-assisted work must be no more than 20% of your project; you should create at least 80% of the code and design yourself.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Who runs SVG YSWS?</h3>
+            <p>The program is run by teens in Hack Club, with funding provided by Hack Club.</p>
+          </article>
+        </div>
+      </section>
+    </div>
 
     <footer>
       <span>HACK CLUB</span>
@@ -619,6 +970,7 @@
     </footer>
 
     <script>
+<<<<<<< HEAD
       const pathChoice = document.getElementById('path-choice');
       const landingPage = document.getElementById('landing-page');
       const clubsPage = document.getElementById('clubs-page');
@@ -635,6 +987,16 @@
         individualPage.hidden = true;
         individualNote.hidden = true;
         backFromIndividual.hidden = true;
+=======
+      const landingContent = document.getElementById('landing-content');
+      const clubsPage = document.getElementById('clubs-page');
+      const pathChoice = document.getElementById('path-choice');
+      const startButton = document.getElementById('start-button');
+
+      function showLanding() {
+        landingContent.hidden = false;
+        clubsPage.hidden = true;
+>>>>>>> 36a5003 (adde dmore conetents to this)
       }
 
       function showChoice() {
@@ -655,14 +1017,21 @@
       document.getElementById('start-now').addEventListener('click', showChoice);
 
       document.getElementById('choose-clubs').addEventListener('click', () => {
-        pathChoice.hidden = true;
+        landingContent.hidden = true;
         clubsPage.hidden = false;
       });
 
-      document.getElementById('back-from-clubs').addEventListener('click', showChoice);
-      backFromIndividual.addEventListener('click', showChoice);
+      document.getElementById('back-from-clubs').addEventListener('click', showLanding);
+
+      startButton.addEventListener('click', () => {
+        pathChoice.hidden = false;
+        startButton.hidden = true;
+        startButton.setAttribute('aria-expanded', 'true');
+        document.getElementById('path-choice-heading').focus();
+      });
 
       const query = new URLSearchParams(window.location.search);
+<<<<<<< HEAD
       if (query.get('view') === 'individual') {
         landingPage.hidden = true;
         pathChoice.hidden = true;
@@ -697,6 +1066,13 @@
         authMessage.textContent =
           'Sign in with Hack Club Auth to verify eligibility and access this page.';
         authMessage.hidden = false;
+=======
+      if (query.has('auth')) {
+        document.getElementById('auth-message').hidden = false;
+        pathChoice.hidden = false;
+        startButton.hidden = true;
+        startButton.setAttribute('aria-expanded', 'true');
+>>>>>>> 36a5003 (adde dmore conetents to this)
       }
 
       // Subtle parallax on the handheld image

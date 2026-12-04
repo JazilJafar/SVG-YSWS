@@ -268,6 +268,80 @@
       line-height: 1.6;
     }
 
+    .starter-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, .75fr);
+      align-items: center;
+      gap: 26px;
+      margin: 16px 0;
+    }
+
+    .starter-panel h2 {
+      margin: 8px 0 10px;
+      color: var(--plum);
+      font-size: clamp(26px, 4vw, 34px);
+      letter-spacing: -.035em;
+    }
+
+    .starter-panel p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .starter-preview {
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f7f1e7;
+    }
+
+    .starter-preview img {
+      display: block;
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .starter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .starter-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+
+    .starter-link:hover {
+      transform: translateY(-2px);
+      background: #f9eee2;
+    }
+
+    .starter-link.primary {
+      border-color: var(--coral);
+      background: var(--coral);
+      color: #fff;
+    }
+
+    .starter-link.primary:hover {
+      background: #bb4935;
+    }
+
     .project-form {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -677,6 +751,19 @@
       object-fit: contain;
     }
 
+    .reward-art.reward-image {
+      width: 100%;
+      height: 120px;
+      overflow: hidden;
+      background: #f9eee2;
+    }
+
+    .reward-art.reward-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
     .reward-card h3 {
       margin: 0 0 7px;
       font-size: 16px;
@@ -726,6 +813,10 @@
 
       .dashboard-grid,
       .reward-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .starter-panel {
         grid-template-columns: 1fr;
       }
 
@@ -813,6 +904,22 @@
       <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
     </section>
 
+    <section class="panel starter-panel" aria-labelledby="starter-heading">
+      <div>
+        <span class="eyebrow">New to SVG?</span>
+        <h2 id="starter-heading">Start with the portfolio guide</h2>
+        <p>Follow the step-by-step guide, then explore a finished SVG portfolio. Use the example for inspiration and make the code and design your own.</p>
+        <div class="starter-actions">
+          <a class="starter-link primary" href="./guide.html">Open the SVG guide</a>
+          <a class="starter-link" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer">View the demo</a>
+          <a class="starter-link" href="https://github.com/JazilJafar/portfolio-in-svg" target="_blank" rel="noopener noreferrer">View the repository</a>
+        </div>
+      </div>
+      <a class="starter-preview" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the example SVG portfolio demo">
+        <img src="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" alt="Preview of a portfolio website made with SVG">
+      </a>
+    </section>
+
     <section class="panel" id="projects-view" aria-labelledby="projects-heading" hidden>
       <span class="eyebrow">Show us what you're making</span>
       <h2 id="projects-heading">Projects</h2>
@@ -884,7 +991,18 @@
       <p class="stamp-note">Stamp earning and redemption are not set up yet.</p>
       <div class="reward-grid">
         <article class="reward-card">
+<<<<<<< HEAD
           <div class="reward-art"><img src="./blahaj.jpg" alt="Blahaj plush"></div>
+=======
+          <div class="reward-art"><img src="./logo.png" alt=""></div>
+          <h3>Small SVG YSWS logo</h3>
+          <p>1 hour</p>
+        </article>
+        <article class="reward-card">
+          <div class="reward-art reward-image">
+            <img src="./reward.png" alt="Illustration of gifts, coins, and a trophy" width="740" height="737">
+          </div>
+>>>>>>> 36a5003 (adde dmore conetents to this)
           <h3>Blahaj</h3>
           <p>4 hours</p>
         </article>
