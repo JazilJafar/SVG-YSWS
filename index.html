@@ -191,7 +191,6 @@
     }
 
     .choice-card {
-<<<<<<< HEAD
       min-height: 190px;
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -199,14 +198,6 @@
       background: #fff;
       box-shadow: 0 12px 30px rgba(23, 23, 23, .06);
       color: var(--text);
-=======
-      min-height: 120px;
-      padding: 17px;
-      border: 1px solid rgba(89, 57, 61, .15);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, .75);
-      color: #26372D;
->>>>>>> 36a5003 (adde dmore conetents to this)
       cursor: pointer;
       font: inherit;
       text-align: left;
@@ -215,7 +206,6 @@
     }
 
     .choice-card:hover {
-<<<<<<< HEAD
       transform: translateY(-4px);
       box-shadow: 0 18px 34px rgba(23, 23, 23, .12);
     }
@@ -225,10 +215,6 @@
       height: 34px;
       color: var(--accent);
       margin-bottom: 14px;
-=======
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(38, 55, 45, .12);
->>>>>>> 36a5003 (adde dmore conetents to this)
     }
 
     .choice-card strong,
@@ -242,13 +228,8 @@
     }
 
     .choice-card span {
-<<<<<<< HEAD
       color: var(--secondary);
       font-size: 14px;
-=======
-      color: #5d675f;
-      font-size: 13px;
->>>>>>> 36a5003 (adde dmore conetents to this)
       line-height: 1.5;
     }
 
@@ -370,7 +351,6 @@
 
     .shop-notice {
       padding: 14px 18px;
-      border-left: 4px solid var(--accent);
       border-radius: 8px;
       background: #fff;
       line-height: 1.5;
@@ -442,14 +422,11 @@
       border: 1px solid var(--border);
       border-radius: 6px;
     }
-<<<<<<< HEAD
-
     .individual-note {
       max-width: 900px;
       width: 100%;
       margin: 0 auto 24px;
       padding: 16px 20px;
-      border-left: 4px solid var(--accent);
       border-radius: 8px;
       background: #fff;
       line-height: 1.6;
@@ -471,8 +448,6 @@
       font-size: 14px;
     }
 
-=======
->>>>>>> 36a5003 (adde dmore conetents to this)
     .guide-button {
       display: inline-block;
       padding: 13px 20px;
@@ -500,12 +475,12 @@
       background: #fff;
     }
 
-<<<<<<< HEAD
     .gallery-entry {
       display: inline-block;
       color: var(--accent-hover);
       font-weight: bold;
-=======
+    }
+
     .info-section {
       width: min(1100px, 100%);
       margin: 48px auto 24px;
@@ -628,7 +603,6 @@
       .steps-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
->>>>>>> 36a5003 (adde dmore conetents to this)
     }
 
     .handheld {
@@ -746,87 +720,6 @@
       <div class="tag">A Hack Club YSWS</div>
     </header>
 
-<<<<<<< HEAD
-    <main id="landing-page">
-      <div class="content">
-        <h1>SVG<br><span>YSWS</span></h1>
-        <p class="description">
-          Make anything in SVG: websites, games, art, and more. Make cool stuff. Get cool stuff.
-        </p>
-        <div class="hero-actions">
-          <button class="start-button" id="start-now" type="button">Start Now &rarr;</button>
-          <button class="shop-link" id="open-shop" type="button">Browse the shop</button>
-        </div>
-      </div>
-      <div class="handheld">
-        <img src="./logo.png" alt="SVG YSWS logo">
-      </div>
-    </main>
-
-    <main class="path-choice" id="path-choice" hidden>
-      <div>
-        <h1>Welcome To<br><span>SVG YSWS</span></h1>
-        <p>Select a club or individual path to continue.</p>
-        <p class="auth-message" id="auth-message" role="status" hidden>
-          We couldn't verify access. Choose a path and sign in with Hack Club to check eligibility.
-        </p>
-      </div>
-      <div class="choice-grid">
-        <button class="choice-card" id="choose-clubs" type="button">
-          <svg class="choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M20 8v6m3-3h-6"/>
-          </svg>
-          <strong>Clubs</strong>
-          <span>See where to submit club projects and open the SVG guide.</span>
-        </button>
-        <a class="choice-card" href="https://svg-ysws.vercel.app/api/auth/login?next=home">
-          <svg class="choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
-            <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
-          </svg>
-          <strong>Individual</strong>
-          <span>Sign in with Hack Club, then explore the homepage and guide.</span>
-        </a>
-      </div>
-      <a class="gallery-entry" href="./gallery.html">Browse the public project gallery</a>
-    </main>
-
-    <main class="shop-page" id="shop-page" hidden>
-      <div>
-        <p class="label">SVG YSWS REWARDS</p>
-        <h1 class="shop-heading">The SVG shop</h1>
-        <p class="shop-intro">A few things you can earn for building with SVG.</p>
-      </div>
-      <p class="shop-notice"><strong>Ordering is coming soon.</strong> This is a preview of the rewards; orders and fulfillment aren't available yet.</p>
-      <div class="shop-grid">
-        <article class="shop-item">
-          <img src="./blahaj.jpg" alt="Blahaj plush">
-          <h3>Blahaj</h3>
-          <p>8 hours</p>
-        </article>
-        <article class="shop-item">
-          <img src="./smolhaj.jpg" alt="Smolhaj plush">
-          <h3>Smolhaj</h3>
-          <p>4 hours</p>
-        </article>
-        <article class="shop-item">
-          <img src="./hosting.jpg" alt="Hosting and domain grant">
-          <h3>$10 hosting/domain grant</h3>
-          <p>8 hours</p>
-        </article>
-        <article class="shop-item">
-          <img src="./stickers.webp" alt="Sticker sheet">
-          <h3>Sticker sheet</h3>
-          <p>1 hour</p>
-        </article>
-      </div>
-      <div><button class="back-button" id="back-from-shop" type="button">Back to home</button></div>
-    </main>
-
-=======
->>>>>>> 36a5003 (adde dmore conetents to this)
     <main class="club-info" id="clubs-page" hidden>
       <div>
         <p class="label">FOR HACK CLUBS</p>
@@ -970,109 +863,56 @@
     </footer>
 
     <script>
-<<<<<<< HEAD
-      const pathChoice = document.getElementById('path-choice');
-      const landingPage = document.getElementById('landing-page');
-      const clubsPage = document.getElementById('clubs-page');
-      const shopPage = document.getElementById('shop-page');
-      const individualPage = document.getElementById('individual-page');
-      const individualNote = document.getElementById('individual-note');
-      const backFromIndividual = document.getElementById('back-from-individual');
-
-      function showLanding() {
-        landingPage.hidden = false;
-        pathChoice.hidden = true;
-        clubsPage.hidden = true;
-        shopPage.hidden = true;
-        individualPage.hidden = true;
-        individualNote.hidden = true;
-        backFromIndividual.hidden = true;
-=======
       const landingContent = document.getElementById('landing-content');
       const clubsPage = document.getElementById('clubs-page');
       const pathChoice = document.getElementById('path-choice');
       const startButton = document.getElementById('start-button');
+      const authMessage = document.getElementById('auth-message');
 
       function showLanding() {
         landingContent.hidden = false;
+        pathChoice.hidden = true;
         clubsPage.hidden = true;
->>>>>>> 36a5003 (adde dmore conetents to this)
+        startButton.hidden = false;
+        startButton.setAttribute('aria-expanded', 'false');
       }
 
-      function showChoice() {
-        landingPage.hidden = true;
+      function showChoice(focusHeading = false) {
         pathChoice.hidden = false;
-        clubsPage.hidden = true;
-        shopPage.hidden = true;
-        individualPage.hidden = true;
-        individualNote.hidden = true;
-        backFromIndividual.hidden = true;
+        startButton.hidden = true;
+        startButton.setAttribute('aria-expanded', 'true');
+        if (focusHeading) {
+          document.getElementById('path-choice-heading').focus();
+        }
       }
 
-      document.getElementById('open-shop').addEventListener('click', () => {
-        landingPage.hidden = true;
-        shopPage.hidden = false;
-      });
-      document.getElementById('back-from-shop').addEventListener('click', showLanding);
-      document.getElementById('start-now').addEventListener('click', showChoice);
-
+      startButton.addEventListener('click', () => showChoice(true));
       document.getElementById('choose-clubs').addEventListener('click', () => {
         landingContent.hidden = true;
         clubsPage.hidden = false;
       });
-
       document.getElementById('back-from-clubs').addEventListener('click', showLanding);
 
-      startButton.addEventListener('click', () => {
-        pathChoice.hidden = false;
-        startButton.hidden = true;
-        startButton.setAttribute('aria-expanded', 'true');
-        document.getElementById('path-choice-heading').focus();
-      });
-
       const query = new URLSearchParams(window.location.search);
-<<<<<<< HEAD
-      if (query.get('view') === 'individual') {
-        landingPage.hidden = true;
-        pathChoice.hidden = true;
-        individualPage.hidden = false;
-        individualNote.hidden = false;
-        backFromIndividual.hidden = false;
-      } else if (query.get('auth')) {
-        landingPage.hidden = true;
-        pathChoice.hidden = false;
+      const authStatus = query.get('auth');
+      const authMessages = {
+        state: 'We could not verify this sign-in return. Start sign-in again from this site and make sure Hack Club redirects to the same site address.',
+        provider: 'Hack Club Auth could not complete sign-in. If you did not cancel, check the OAuth app callback URL and allowed scopes.',
+        ineligible: "Hack Club Auth couldn't confirm that this account is eligible. Check your verification status or try another account.",
+        error: "Sign-in couldn't be completed. Please try again. If the problem continues, contact the project team.",
+        required: 'Sign in with Hack Club Auth to verify eligibility and access this page.',
+      };
+
+      if (authStatus && authMessages[authStatus]) {
+        authMessage.textContent = authMessages[authStatus];
+        authMessage.hidden = false;
+        showChoice();
       } else {
         showLanding();
       }
-      const authMessage = document.getElementById('auth-message');
-      const authStatus = query.get('auth');
-      if (authStatus === 'state') {
-        authMessage.textContent =
-          'We could not verify this sign-in return. Start sign-in again from this site and make sure Hack Club redirects to the same site address.';
-        authMessage.hidden = false;
-      } else if (authStatus === 'provider') {
-        authMessage.textContent =
-          'Hack Club Auth could not complete sign-in. If you did not cancel, check the OAuth app callback URL and allowed scopes.';
-        authMessage.hidden = false;
-      } else if (authStatus === 'ineligible') {
-        authMessage.textContent =
-          "Hack Club Auth couldn't confirm that this account is eligible. Check your verification status or try another account.";
-        authMessage.hidden = false;
-      } else if (authStatus === 'error') {
-        authMessage.textContent =
-          "Sign-in couldn't be completed. Please try again. If the problem continues, contact the project team.";
-        authMessage.hidden = false;
-      } else if (authStatus === 'required') {
-        authMessage.textContent =
-          'Sign in with Hack Club Auth to verify eligibility and access this page.';
-        authMessage.hidden = false;
-=======
-      if (query.has('auth')) {
-        document.getElementById('auth-message').hidden = false;
-        pathChoice.hidden = false;
-        startButton.hidden = true;
-        startButton.setAttribute('aria-expanded', 'true');
->>>>>>> 36a5003 (adde dmore conetents to this)
+
+      if (query.get('view') === 'individual') {
+        showLanding();
       }
 
       // Subtle parallax on the handheld image

@@ -27,12 +27,8 @@
       <p class="tip">Tip: open this guide in one tab and your SVG file in another. Edit, save, refresh.</p>
     </section>
 
-<<<<<<< HEAD
-    <section class="steps" id="guide-steps">
-=======
-    <section class="steps" aria-label="Step-by-step guide">
+    <section class="steps" id="guide-steps" aria-label="Step-by-step guide">
       <h2>Follow the guide step by step</h2>
->>>>>>> 36a5003 (adde dmore conetents to this)
 
       <article class="step">
         <h3>1. Create the file</h3>
@@ -99,29 +95,17 @@
         <p>Open the file in your browser. Adjust colors, fonts, and sizes until it looks right.</p>
       </article>
 
-<<<<<<< HEAD
-      <nav class="step-navigation" id="step-navigation" aria-label="Guide steps" hidden>
-        <button class="step-nav-button" id="previous-step" type="button" aria-label="Previous step">
-          <span aria-hidden="true">&larr;</span> Previous
-        </button>
-        <p id="step-position" aria-live="polite">Step 1 of 8</p>
-        <button class="step-nav-button" id="next-step" type="button" aria-label="Next step">
-=======
       <article class="step">
         <h3>9. Share your portfolio</h3>
         <p>Save your finished <code>portfolio.svg</code> and publish it with GitHub Pages or another web host. Share the link so people can view your work, and submit your project to the SVG YSWS.</p>
       </article>
 
-      <nav class="step-navigation" aria-label="Guide steps" hidden>
-        <button class="step-button" id="previous-step" type="button" disabled>
+      <nav class="step-navigation" id="step-navigation" aria-label="Guide steps" hidden>
+        <button class="step-nav-button" id="previous-step" type="button" aria-label="Previous step">
           <span aria-hidden="true">&larr;</span> Previous
         </button>
-        <div class="step-progress">
-          <span id="step-status" aria-live="polite"></span>
-          <progress id="guide-progress" max="9" value="1" aria-label="Guide progress"></progress>
-        </div>
-        <button class="step-button step-button-next" id="next-step" type="button">
->>>>>>> 36a5003 (adde dmore conetents to this)
+        <p id="step-position" aria-live="polite">Step 1 of 9</p>
+        <button class="step-nav-button" id="next-step" type="button" aria-label="Next step">
           Next <span aria-hidden="true">&rarr;</span>
         </button>
       </nav>
@@ -171,7 +155,6 @@
     <p>SVG YSWS — build stuff, get stuff.</p>
   </footer>
   <script>
-<<<<<<< HEAD
     const guideSteps = Array.from(document.querySelectorAll('.steps .step'));
     const stepNavigation = document.getElementById('step-navigation');
     const previousStep = document.getElementById('previous-step');
@@ -223,39 +206,6 @@
       stepNavigation.hidden = false;
       showStep(0);
     }
-=======
-    const steps = Array.from(document.querySelectorAll(".steps > .step"));
-    const navigation = document.querySelector(".step-navigation");
-    const previousButton = document.getElementById("previous-step");
-    const nextButton = document.getElementById("next-step");
-    const status = document.getElementById("step-status");
-    const progress = document.getElementById("guide-progress");
-    let currentStep = 0;
-
-    function showStep(index, focusHeading = false) {
-      currentStep = index;
-      steps.forEach((step, stepIndex) => {
-        step.hidden = stepIndex !== currentStep;
-      });
-
-      previousButton.disabled = currentStep === 0;
-      nextButton.disabled = currentStep === steps.length - 1;
-      status.textContent = `Step ${currentStep + 1} of ${steps.length}`;
-      progress.value = currentStep + 1;
-
-      if (focusHeading) {
-        const heading = steps[currentStep].querySelector("h3");
-        heading.tabIndex = -1;
-        heading.focus();
-        heading.scrollIntoView({ block: "start" });
-      }
-    }
-
-    previousButton.addEventListener("click", () => showStep(currentStep - 1, true));
-    nextButton.addEventListener("click", () => showStep(currentStep + 1, true));
-    navigation.hidden = false;
-    showStep(currentStep);
->>>>>>> 36a5003 (adde dmore conetents to this)
   </script>
 </body>
 </html>

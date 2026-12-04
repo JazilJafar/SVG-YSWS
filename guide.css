@@ -22,7 +22,6 @@
 html {
   font-size: 16px;
   line-height: 1.6;
-<<<<<<< HEAD
   font-family: var(--font-body);
   background: var(--background);
   color: var(--text);
@@ -37,11 +36,6 @@ h3 {
 code,
 pre {
   font-family: var(--font-code);
-=======
-  font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(145deg, #f8f1df, #dce8d8 58%, #f7e7d4);
-  color: #26372D;
->>>>>>> 36a5003 (adde dmore conetents to this)
 }
 
 body {
@@ -79,26 +73,16 @@ header {
 }
 
 header h1 {
-<<<<<<< HEAD
-  font-size: 2.25rem;
-  color: var(--text);
-  margin-bottom: 0.25rem;
-}
-
-header p {
-  color: var(--secondary);
-=======
   max-width: 760px;
   margin: 0 auto 0.5rem;
-  color: #59393d;
+  color: var(--text);
   font-size: clamp(2.25rem, 7vw, 3.75rem);
   letter-spacing: -.05em;
   line-height: 1.05;
 }
 
 header p {
-  color: #64736a;
->>>>>>> 36a5003 (adde dmore conetents to this)
+  color: var(--secondary);
 }
 
 /* Sections */
@@ -113,15 +97,9 @@ main section {
 
 h2 {
   font-size: 1.5rem;
-<<<<<<< HEAD
   color: var(--text);
   margin-bottom: 1rem;
   border-bottom: 1px solid var(--accent);
-=======
-  color: #59393d;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid rgba(214, 92, 67, .35);
->>>>>>> 36a5003 (adde dmore conetents to this)
   padding-bottom: 0.5rem;
 }
 
@@ -130,12 +108,7 @@ h2 {
 }
 
 .tip {
-<<<<<<< HEAD
   background: #fff;
-  border-left: 4px solid var(--accent);
-=======
-  background: #f9eee2;
->>>>>>> 36a5003 (adde dmore conetents to this)
   padding: 0.75rem 1rem;
   border-radius: 6px;
   color: var(--text);
@@ -148,103 +121,21 @@ h2 {
   border-radius: 14px;
   padding: 1.25rem;
   margin-bottom: 1.25rem;
-<<<<<<< HEAD
-  border-left: 4px solid var(--accent);
 }
 
 .step h3 {
   color: var(--accent);
-=======
-}
-
-.step h3 {
-  color: #8c4a3c;
->>>>>>> 36a5003 (adde dmore conetents to this)
   margin-bottom: 0.5rem;
   font-size: 1.15rem;
 }
 
 .step p {
   margin-bottom: 0.75rem;
-<<<<<<< HEAD
   color: var(--secondary);
 }
 
 .step code {
   background: var(--background);
-=======
-  color: #45554a;
-}
-
-.step[hidden] {
-  display: none;
-}
-
-.step-navigation {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(38, 55, 45, .12);
-}
-
-.step-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0.65rem 1rem;
-  border: 1px solid rgba(89, 57, 61, .2);
-  border-radius: 9px;
-  background: #fff;
-  color: #59393d;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.step-button-next {
-  border-color: #D65C43;
-  background: #D65C43;
-  color: #fff;
-}
-
-.step-button:hover:not(:disabled) {
-  background: #f9eee2;
-}
-
-.step-button-next:hover:not(:disabled) {
-  background: #bb4935;
-}
-
-.step-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.step-progress {
-  flex: 1;
-  max-width: 240px;
-  color: #45554a;
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.step-progress progress {
-  display: block;
-  width: 100%;
-  height: 0.65rem;
-  margin-top: 0.35rem;
-  accent-color: #D65C43;
-}
-
-.step code {
-  background: #f7f1e7;
->>>>>>> 36a5003 (adde dmore conetents to this)
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
   color: var(--accent-hover);
@@ -252,13 +143,8 @@ h2 {
 }
 
 .step pre {
-<<<<<<< HEAD
   background: #fff;
   border: 1px solid var(--border);
-=======
-  background: #f7f1e7;
-  border: 1px solid rgba(89, 57, 61, .15);
->>>>>>> 36a5003 (adde dmore conetents to this)
   border-radius: 8px;
   padding: 1rem;
   overflow-x: auto;
@@ -285,46 +171,19 @@ h2 {
   border-radius: 6px;
   position: relative;
   padding-left: 2rem;
-<<<<<<< HEAD
   border: 1px solid var(--border);
-=======
-  border: 1px solid rgba(38, 55, 45, .1);
->>>>>>> 36a5003 (adde dmore conetents to this)
 }
 
 .checklist li::before {
   content: "☐";
   position: absolute;
   left: 0.75rem;
-<<<<<<< HEAD
   color: var(--accent);
 }
 
-/* Demo */
-.demo-frame {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem;
-  margin-top: 1rem;
-}
-
-.demo-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
 footer {
   text-align: center;
   color: var(--secondary);
-=======
-  color: #D65C43;
-}
-
-footer {
-  text-align: center;
-  color: #64736a;
->>>>>>> 36a5003 (adde dmore conetents to this)
   font-size: 0.85rem;
   margin-top: 2rem;
 }
@@ -339,22 +198,17 @@ footer {
   .step-navigation {
     gap: 0.5rem;
   }
-  .step-button {
+  .step-nav-button {
     padding: 0.6rem 0.7rem;
   }
-  .step-progress {
+  #step-position {
     font-size: 0.8rem;
   }
 }
 
 .closing {
-<<<<<<< HEAD
   background: #fff;
   border: 2px solid var(--accent);
-=======
-  background: rgba(255, 253, 247, .88);
-  border: 2px solid rgba(214, 92, 67, .45);
->>>>>>> 36a5003 (adde dmore conetents to this)
   border-radius: 10px;
   padding: 1.5rem;
   margin-top: 2rem;
@@ -363,7 +217,6 @@ footer {
   color: var(--text);
 }
 
-<<<<<<< HEAD
 .step-navigation {
   display: flex;
   align-items: center;
@@ -451,15 +304,8 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-
-/* Smooth left-and-right movement for the SVG preview */
-.demo-svg {
-  animation: demoSideToSide 3s ease-in-out infinite alternate;
-  transform-origin: center;
-=======
 .idea-callout {
-  border: 1px solid rgba(214, 92, 67, .3);
->>>>>>> 36a5003 (adde dmore conetents to this)
+  border: 1px solid rgba(240, 100, 53, .3);
 }
 
 .idea-callout h2 {
@@ -524,16 +370,6 @@ a:focus-visible {
   }
 }
 
-<<<<<<< HEAD
-/* Keep the preview still for visitors who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .demo-svg {
-    animation: none;
-  }
-}
-
-=======
->>>>>>> 36a5003 (adde dmore conetents to this)
 .checklist h2 {
   margin-top: 0;
 }
