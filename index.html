@@ -4,6 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SVG YSWS is a Hack Club YSWS that lets you make anything in SVG: websites, games, art, and more. Make cool stuff. Get cool stuff.">
+  <meta name="keywords" content="SVG, YSWS, Hack Club">
+  <meta name="author" content="Jazil and PianoMan0">
   <title>SVG YSWS</title>
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -223,6 +226,94 @@
       transform: translateY(-2px);
     }
 
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .shop-link {
+      display: inline-block;
+      padding: 14px 22px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .shop-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(23, 23, 23, .1);
+    }
+
+    .shop-page {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 22px;
+      padding: 40px 0;
+    }
+
+    .shop-page .shop-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(36px, 6vw, 56px);
+      letter-spacing: -2px;
+    }
+
+    .shop-intro {
+      color: var(--secondary);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    .shop-notice {
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: #fff;
+      line-height: 1.5;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    .shop-item {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(23, 23, 23, .05);
+    }
+
+    .shop-item img {
+      width: 100%;
+      height: 130px;
+      margin-bottom: 12px;
+      border-radius: 9px;
+      object-fit: contain;
+    }
+
+    .shop-item h3 {
+      margin-bottom: 7px;
+      font-size: 16px;
+    }
+
+    .shop-item p {
+      color: var(--accent-hover);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
     .label {
       color: var(--text);
       font-size: 13px;
@@ -354,6 +445,18 @@
         min-height: 0;
       }
 
+      .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .shop-item {
+        padding: 12px;
+      }
+
+      .shop-item img {
+        height: 105px;
+      }
+
       h1 {
         font-size: 65px;
       }
@@ -395,7 +498,10 @@
         <p class="description">
           Make anything in SVG: websites, games, art, and more. Make cool stuff. Get cool stuff.
         </p>
-        <button class="start-button" id="start-now" type="button">Start Now &rarr;</button>
+        <div class="hero-actions">
+          <button class="start-button" id="start-now" type="button">Start Now &rarr;</button>
+          <button class="shop-link" id="open-shop" type="button">Browse the shop</button>
+        </div>
       </div>
       <div class="handheld">
         <img src="./logo.png" alt="SVG YSWS logo">
@@ -430,6 +536,38 @@
         </a>
       </div>
       <a class="gallery-entry" href="./gallery.html">Browse the public project gallery</a>
+    </main>
+
+    <main class="shop-page" id="shop-page" hidden>
+      <div>
+        <p class="label">SVG YSWS REWARDS</p>
+        <h1 class="shop-heading">The SVG shop</h1>
+        <p class="shop-intro">A few things you can earn for building with SVG.</p>
+      </div>
+      <p class="shop-notice"><strong>Ordering is coming soon.</strong> This is a preview of the rewards; orders and fulfillment aren't available yet.</p>
+      <div class="shop-grid">
+        <article class="shop-item">
+          <img src="./blahaj.jpg" alt="Blahaj plush">
+          <h3>Blahaj</h3>
+          <p>8 hours</p>
+        </article>
+        <article class="shop-item">
+          <img src="./smolhaj.jpg" alt="Smolhaj plush">
+          <h3>Smolhaj</h3>
+          <p>4 hours</p>
+        </article>
+        <article class="shop-item">
+          <img src="./hosting.jpg" alt="Hosting and domain grant">
+          <h3>$10 hosting/domain grant</h3>
+          <p>8 hours</p>
+        </article>
+        <article class="shop-item">
+          <img src="./stickers.webp" alt="Sticker sheet">
+          <h3>Sticker sheet</h3>
+          <p>1 hour</p>
+        </article>
+      </div>
+      <div><button class="back-button" id="back-from-shop" type="button">Back to home</button></div>
     </main>
 
     <main class="club-info" id="clubs-page" hidden>
@@ -476,7 +614,7 @@
 
     <footer>
       <span>HACK CLUB</span>
-      <span>By Jazil and Pianoman - Run by Jared</span>
+      <span>By Jazil and PianoMan0 - Run by Jared</span>
       <span><a href="https://forms.hackclub.com/bounty" target="_blank" rel="noopener noreferrer" style="color: black; text-decoration: none;">Fulfillment Bounty</a></span>
     </footer>
 
@@ -484,19 +622,36 @@
       const pathChoice = document.getElementById('path-choice');
       const landingPage = document.getElementById('landing-page');
       const clubsPage = document.getElementById('clubs-page');
+      const shopPage = document.getElementById('shop-page');
       const individualPage = document.getElementById('individual-page');
       const individualNote = document.getElementById('individual-note');
       const backFromIndividual = document.getElementById('back-from-individual');
 
-      function showChoice() {
-        landingPage.hidden = true;
-        pathChoice.hidden = false;
+      function showLanding() {
+        landingPage.hidden = false;
+        pathChoice.hidden = true;
         clubsPage.hidden = true;
+        shopPage.hidden = true;
         individualPage.hidden = true;
         individualNote.hidden = true;
         backFromIndividual.hidden = true;
       }
 
+      function showChoice() {
+        landingPage.hidden = true;
+        pathChoice.hidden = false;
+        clubsPage.hidden = true;
+        shopPage.hidden = true;
+        individualPage.hidden = true;
+        individualNote.hidden = true;
+        backFromIndividual.hidden = true;
+      }
+
+      document.getElementById('open-shop').addEventListener('click', () => {
+        landingPage.hidden = true;
+        shopPage.hidden = false;
+      });
+      document.getElementById('back-from-shop').addEventListener('click', showLanding);
       document.getElementById('start-now').addEventListener('click', showChoice);
 
       document.getElementById('choose-clubs').addEventListener('click', () => {
@@ -518,9 +673,7 @@
         landingPage.hidden = true;
         pathChoice.hidden = false;
       } else {
-        landingPage.hidden = false;
-        pathChoice.hidden = true;
-        individualPage.hidden = true;
+        showLanding();
       }
       const authMessage = document.getElementById('auth-message');
       const authStatus = query.get('auth');
