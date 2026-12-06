@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,7 +28,7 @@
       --accent: #D2042D;
       --accent-hover: #A90024;
       --accent-rgb: 210, 4, 45;
-      --secondary: #777777;
+      --secondary: #5F5F59;
       --border: #DDDDD7;
       --font-heading: "Space Grotesk", sans-serif;
       --font-body: "Inter", Arial, sans-serif;
@@ -57,7 +56,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 24px 7%;
+      padding: 28px clamp(20px, 6vw, 72px);
     }
 
     header {
@@ -129,7 +128,7 @@
     .landing-hero h1 {
       margin: 0 0 14px;
       font-size: clamp(52px, 9vw, 82px);
-      letter-spacing: -5px;
+      letter-spacing: -0.045em;
     }
 
     .landing-hero .description {
@@ -148,7 +147,7 @@
     }
 
     .individual-note a {
-      color: #a63d30;
+      color: var(--accent);
       font-weight: bold;
     }
 
@@ -174,13 +173,13 @@
 
     .path-choice h2 {
       margin: 0 0 6px;
-      color: #59393d;
+      color: var(--text);
       font-size: 23px;
     }
 
     .path-choice > p {
       margin-bottom: 14px;
-      color: #5d675f;
+      color: var(--secondary);
       font-size: 14px;
     }
 
@@ -239,7 +238,7 @@
       border: 1px solid rgba(89, 57, 61, .25);
       border-radius: 9px;
       background: rgba(255, 255, 255, .72);
-      color: #59393d;
+      color: var(--text);
       cursor: pointer;
       font: inherit;
       font-weight: bold;
@@ -399,12 +398,11 @@
 
     h1 {
       font-size: clamp(55px, 8vw, 88px);
-      letter-spacing: -5px;
+      letter-spacing: -0.045em;
       line-height: .95;
       margin-bottom: 24px;
       color: var(--text);
       font-family: var(--font-heading);
-      text-shadow: 0 4px 20px rgba(var(--accent-rgb), .2);
     }
 
     h1 span {
@@ -492,7 +490,7 @@
     }
 
     .info-heading .eyebrow {
-      color: #8c4a3c;
+      color: var(--accent);
       font-size: 12px;
       font-weight: 800;
       letter-spacing: .14em;
@@ -501,13 +499,13 @@
 
     .info-heading h2 {
       margin: 8px 0;
-      color: #59393d;
+      color: var(--accent);
       font-size: clamp(30px, 5vw, 46px);
       letter-spacing: -.045em;
     }
 
     .info-heading p {
-      color: #5d675f;
+      color: var(--secondary);
       line-height: 1.65;
     }
 
@@ -522,7 +520,7 @@
       border: 1px solid rgba(89, 57, 61, .14);
       border-radius: 16px;
       background: rgba(255, 253, 247, .78);
-      box-shadow: 0 12px 30px rgba(38, 55, 45, .07);
+      box-shadow: 0 12px 30px rgba(23, 23, 23, .06);
     }
 
     .how-step {
@@ -534,28 +532,29 @@
       width: 100%;
       height: 190px;
       object-fit: cover;
-      background: #f7f1e7;
+      background: var(--background);
     }
 
     .how-step img.uploaded-illustration {
       object-fit: contain;
-      background: #26372d;
+      background: #FDFAF1;
     }
 
     .step-image {
       margin: 0;
+      background: #FDFAF1;
     }
 
     .image-credit {
       padding: 5px 10px;
       background: rgba(255, 253, 247, .92);
-      color: #64736a;
+      color: var(--secondary);
       font-size: 10px;
       line-height: 1.4;
     }
 
     .image-credit a {
-      color: #64736a;
+      color: var(--secondary);
       text-underline-offset: 2px;
     }
 
@@ -564,7 +563,7 @@
     }
 
     .step-number {
-      color: #a63d30;
+      color: var(--accent);
       font-size: 12px;
       font-weight: 800;
       letter-spacing: .1em;
@@ -573,13 +572,13 @@
 
     .how-step h3 {
       margin: 6px 0;
-      color: #59393d;
+      color: var(--text);
       font-size: 19px;
     }
 
     .how-step p,
     .faq-item p {
-      color: #5d675f;
+      color: var(--secondary);
       font-size: 14px;
       line-height: 1.6;
     }
@@ -595,7 +594,7 @@
 
     .faq-item h3 {
       margin-bottom: 5px;
-      color: #59393d;
+      color: var(--accent);
       font-size: 17px;
     }
 
@@ -606,7 +605,7 @@
     }
 
     .handheld {
-      width: min(330px, 38vw);
+      width: min(238px, 36vw);
       flex-shrink: 0;
     }
 
@@ -657,7 +656,7 @@
       }
 
       .handheld {
-        width: 190px;
+        width: 158px;
         align-self: center;
       }
 
@@ -703,12 +702,275 @@
 
     @media(max-height: 650px) and (min-width: 651px) {
       h1 { font-size: 65px; }
-      .handheld { width: 230px; }
+      .handheld { width: 190px; }
     }
+    /* ---- hand-drawn art ---- */
+    body {
+      background-color: var(--background);
+    }
+
+    .start-button,
+    .shop-link,
+    .guide-button,
+    .gallery-link,
+    .club-choice,
+    .club-submit,
+    .back-button {
+      position: relative;
+      border-color: transparent;
+      border-radius: 0;
+    }
+
+    .start-button::after,
+    .shop-link::after,
+    .guide-button::after,
+    .gallery-link::after,
+    .club-choice::after,
+    .club-submit::after,
+    .back-button::after {
+      position: absolute;
+      inset: -7px;
+      background: url("./art/button-frame.svg") center / 100% 100% no-repeat;
+      content: "";
+      pointer-events: none;
+    }
+
+    .start-button:hover,
+    .shop-link:hover,
+    .guide-button:hover,
+    .club-submit:hover {
+      transform: rotate(-1deg) translateY(-2px);
+    }
+
+    .how-step img.uploaded-illustration {
+      object-fit: contain;
+      padding: 14px 18px;
+      background: transparent;
+      mix-blend-mode: multiply;
+    }
+
+    .footer-dinos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 26px;
+      margin: 30px 0 4px;
+    }
+
+    .footer-dinos img {
+      display: block;
+      width: auto;
+      height: 66px;
+      mix-blend-mode: multiply;
+    }
+
+    @media (max-width: 650px) {
+      .footer-dinos {
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .footer-dinos img {
+        height: 46px;
+      }
+    }
+
+    .note-actions,
+    .hero-actions,
+    .club-actions {
+      gap: 18px;
+    }
+    /* ===========================================================
+       Design layer: print-inspired. Square corners, hairline rules,
+       hard offset shadows, compact display type. Kept in one place so
+       the page reads as a single designed whole instead of a pile of
+       rounded cards.
+       =========================================================== */
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    h1 {
+      font-size: clamp(40px, 5.6vw, 62px);
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+
+    .club-info h1 {
+      letter-spacing: -0.035em;
+    }
+
+    .landing-hero h1 {
+      font-size: clamp(40px, 6.2vw, 64px);
+    }
+
+    .shop-page .shop-heading {
+      font-size: clamp(30px, 4.4vw, 44px);
+      letter-spacing: -0.03em;
+    }
+
+    .info-heading h2 {
+      font-size: clamp(26px, 3.6vw, 34px);
+      letter-spacing: -0.025em;
+    }
+
+    .choice-card,
+    .how-step,
+    .faq-item,
+    .shop-item,
+    .individual-note,
+    .description,
+    .shop-notice {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: #fff;
+      box-shadow: 5px 5px 0 rgba(23, 23, 23, .05);
+    }
+
+    .choice-card:hover,
+    .how-step:hover,
+    .faq-item:hover,
+    .shop-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(var(--accent-rgb), .35);
+      box-shadow: 5px 5px 0 rgba(var(--accent-rgb), .14);
+    }
+
+    .individual-note {
+      border-left: 3px solid var(--accent);
+    }
+
+    .start-button,
+    .guide-button,
+    .gallery-link,
+    .club-submit,
+    .back-button {
+      border-radius: 2px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 13px;
+      letter-spacing: .02em;
+      box-shadow: 3px 3px 0 rgba(23, 23, 23, .1);
+    }
+
+    .start-button {
+      box-shadow: 3px 3px 0 rgba(var(--accent-rgb), .4);
+    }
+
+    .image-credit {
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding-top: 18px;
+    }
+
+    /* dino accent from rawr.hackclub.com */
+    .individual-note {
+      position: relative;
+      padding-right: 112px;
+    }
+
+    .note-dino {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      display: block;
+      width: 88px;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    @media (max-width: 900px) {
+      .individual-note {
+        padding-right: 20px;
+      }
+
+      .note-dino {
+        display: none;
+      }
+    }
+    /* art from rawr.hackclub.com, clipped into the page background */
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-clips {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .page-clips img {
+      position: absolute;
+      display: block;
+      opacity: .16;
+      mix-blend-mode: multiply;
+      object-fit: cover;
+      clip-path: circle(50% at 50% 50%);
+    }
+
+    .page-clips img:first-child {
+      left: -120px;
+      bottom: 8vh;
+      width: 340px;
+      height: 340px;
+    }
+
+    .page-clips img:last-child {
+      top: 15vh;
+      right: -90px;
+      width: 280px;
+      height: 280px;
+    }
+
+    .faq-item {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 3px 16px;
+      align-items: start;
+    }
+
+    .faq-dino {
+      grid-row: span 2;
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    @media (max-width: 900px) {
+      .page-clips {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 
 <body>
+  <div class="page-clips" aria-hidden="true">
+    <img src="./art/dinos/waving.png" alt="" width="614" height="835" loading="lazy" decoding="async">
+    <img src="./art/dinos/party.png" alt="" width="659" height="503" loading="lazy" decoding="async">
+  </div>
   <div class="page">
 
     <header>
@@ -746,7 +1008,7 @@
           </p>
         </div>
         <div class="handheld">
-          <img src="./logo.png" alt="A retro handheld console showing an SVG project">
+          <img src="./logo.png" alt="SVG YSWS logo: a handheld console with the Hack Club ribbon" width="208" height="324">
         </div>
       </main>
 
@@ -772,6 +1034,7 @@
             </a>
           </div>
         </div>
+        <img class="note-dino" src="./art/dinos/8-bit_dino.png" alt="" width="481" height="346">
       </section>
 
       <section class="info-section" aria-labelledby="how-it-works-heading">
@@ -782,7 +1045,7 @@
         <div class="steps-grid">
           <article class="how-step">
             <figure class="step-image">
-              <img class="uploaded-illustration" src="./idea.png" alt="Illustration of a person with a lightbulb for a new idea" width="760" height="782" loading="lazy" decoding="async">
+              <img class="uploaded-illustration" src="./art/dinos/idea-dino.png" alt="" width="299" height="416" loading="lazy" decoding="async">
             </figure>
             <div class="how-step-copy">
               <span class="step-number">Step 1</span>
@@ -792,7 +1055,7 @@
           </article>
           <article class="how-step">
             <figure class="step-image">
-              <img class="uploaded-illustration" src="./coding.png" alt="Illustration of a person coding on a laptop" width="2000" height="2000" loading="lazy" decoding="async">
+              <img class="uploaded-illustration" src="./art/dinos/coding.png" alt="" width="256" height="256" loading="lazy" decoding="async">
             </figure>
             <div class="how-step-copy">
               <span class="step-number">Step 2</span>
@@ -802,7 +1065,7 @@
           </article>
           <article class="how-step">
             <figure class="step-image">
-              <img class="uploaded-illustration" src="./ship.png" alt="Illustration of a rocket launching to represent shipping a project" width="2000" height="2000" loading="lazy" decoding="async">
+              <img class="uploaded-illustration" src="./art/dinos/rocket.png" alt="" width="256" height="256" loading="lazy" decoding="async">
             </figure>
             <div class="how-step-copy">
               <span class="step-number">Step 3</span>
@@ -812,7 +1075,7 @@
           </article>
           <article class="how-step">
             <figure class="step-image">
-              <img class="reward-illustration" src="./reward.png" alt="Illustration of gifts, coins, and a trophy representing rewards" width="740" height="737" loading="lazy" decoding="async">
+              <img class="uploaded-illustration" src="./art/dinos/winning.png" alt="" width="677" height="490" loading="lazy" decoding="async">
             </figure>
             <div class="how-step-copy">
               <span class="step-number">Step 4</span>
@@ -829,31 +1092,45 @@
         </div>
         <div class="faq-list">
           <article class="faq-item">
+            <img class="faq-dino" src="./art/dinos/waving.png" alt="" width="614" height="835" decoding="async">
             <h3>Who can participate?</h3>
             <p>Teens aged 13–18 who complete Hack Club Auth verification can participate.</p>
           </article>
           <article class="faq-item">
+            <img class="faq-dino" src="./art/dinos/teaching.png" alt="" width="951" height="626" decoding="async">
             <h3>Do I need experience?</h3>
             <p>No. Beginners are welcome. Other teens in the community are happy to help on Slack, and you can learn as you build.</p>
           </article>
           <article class="faq-item">
+            <img class="faq-dino" src="./art/dinos/money.png" alt="" width="550" height="499" decoding="async">
             <h3>How do rewards work?</h3>
             <p>Individual participants earn stamps, while clubs earn Club Coins. Approved rewards can be used to get items from the shop.</p>
           </article>
           <article class="faq-item">
+            <img class="faq-dino" src="./art/dinos/shapes.png" alt="" width="502" height="378" decoding="async">
             <h3>What counts as a project?</h3>
             <p>A project made with SVG. It could be a website, a game, etc</p>
           </article>
           <article class="faq-item">
+            <img class="faq-dino" src="./art/dinos/confused.png" alt="" width="197" height="141" decoding="async">
             <h3>Can I use AI?</h3>
             <p>AI tools may help with debugging and learning. AI-assisted work must be no more than 20% of your project; you should create at least 80% of the code and design yourself.</p>
           </article>
           <article class="faq-item">
+            <img class="faq-dino" src="./art/dinos/laughing.png" alt="" width="408" height="222" decoding="async">
             <h3>Who runs SVG YSWS?</h3>
             <p>The program is run by teens in Hack Club, with funding provided by Hack Club.</p>
           </article>
         </div>
       </section>
+    </div>
+
+    <div class="footer-dinos" aria-hidden="true">
+      <img src="./art/dinos/sleepy.png" alt="" width="165" height="162" loading="lazy" decoding="async">
+      <img src="./art/dinos/confused.png" alt="" width="197" height="141" loading="lazy" decoding="async">
+      <img src="./art/dinos/8-bit_dino.png" alt="" width="481" height="346" loading="lazy" decoding="async">
+      <img src="./art/dinos/duck.png" alt="" width="425" height="508" loading="lazy" decoding="async">
+      <img src="./art/dinos/laughing.png" alt="" width="408" height="222" loading="lazy" decoding="async">
     </div>
 
     <footer>
@@ -914,14 +1191,6 @@
       if (query.get('view') === 'individual') {
         showLanding();
       }
-
-      // Subtle parallax on the handheld image
-      const hand = document.querySelector('.handheld');
-      document.addEventListener('mousemove', (e) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 20;
-        const y = (e.clientY / window.innerHeight - 0.5) * 20;
-        if (hand) hand.style.transform = `translate(${x}px, ${y}px)`;
-      });
     </script>
   </div>
 </body>

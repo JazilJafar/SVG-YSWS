@@ -12,7 +12,7 @@
     :root {
       color-scheme: light;
       --ink: #171717;
-      --muted: #777777;
+      --muted: #5F5F59;
       --paper: #F7F6F2;
       --accent: #D2042D;
       --accent-hover: #A90024;
@@ -101,6 +101,18 @@
 
     .auth-gate .back-link {
       margin-left: 12px;
+    }
+
+    .auth-gate {
+      position: relative;
+    }
+
+    .gate-dino {
+      display: block;
+      width: 132px;
+      height: auto;
+      margin: 20px auto 0;
+      mix-blend-mode: multiply;
     }
 
     .topbar {
@@ -210,17 +222,6 @@
       box-shadow: 0 18px 38px rgba(23, 23, 23, .14);
     }
 
-    .dashboard-card::after {
-      position: absolute;
-      right: -25px;
-      bottom: -50px;
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      background: rgba(var(--accent-rgb), .11);
-      content: "";
-    }
-
     .dashboard-card svg {
       display: block;
       width: 34px;
@@ -257,7 +258,7 @@
 
     .panel h2 {
       margin: 8px 0 10px;
-      color: var(--plum);
+      color: var(--accent);
       font-size: clamp(26px, 4vw, 38px);
       letter-spacing: -.035em;
     }
@@ -278,7 +279,7 @@
 
     .starter-panel h2 {
       margin: 8px 0 10px;
-      color: var(--plum);
+      color: var(--accent);
       font-size: clamp(26px, 4vw, 34px);
       letter-spacing: -.035em;
     }
@@ -329,17 +330,17 @@
 
     .starter-link:hover {
       transform: translateY(-2px);
-      background: #f9eee2;
+      background: #F1EFE7;
     }
 
     .starter-link.primary {
-      border-color: var(--coral);
-      background: red;
+      border-color: var(--accent);
+      background: var(--accent);
       color: #fff;
     }
 
     .starter-link.primary:hover {
-      background: #bb4935;
+      background: var(--accent-hover);
     }
 
     .project-form {
@@ -527,7 +528,7 @@
       border-radius: 11px;
       padding: 13px 20px;
       background: var(--accent);
-      color: var(--ink);
+      color: #fff;
       cursor: pointer;
       font-weight: 800;
       text-decoration: none;
@@ -570,7 +571,7 @@
       border-radius: 10px;
       padding: 11px 15px;
       background: var(--accent);
-      color: var(--ink);
+      color: #fff;
       cursor: pointer;
       font-weight: 800;
     }
@@ -754,7 +755,7 @@
       width: 100%;
       height: 120px;
       overflow: hidden;
-      background: #f9eee2;
+      background: #F1EFE7;
     }
 
     .reward-art.reward-image img {
@@ -844,15 +845,590 @@
         grid-column: auto;
       }
     }
+    /* ---- hand-drawn art ---- */
+    body {
+      background-color: var(--paper);
+    }
+
+    .empty-gallery-art {
+      width: 220px;
+      max-width: 80%;
+      height: auto;
+      margin-bottom: 14px;
+    }
+
+    .submit-button,
+    .secondary-button,
+    .create-button,
+    .starter-link,
+    .gallery-submit,
+    .draft-delete-button {
+      position: relative;
+      border-color: transparent;
+    }
+
+    .submit-button::after,
+    .secondary-button::after,
+    .create-button::after,
+    .starter-link::after,
+    .gallery-submit::after,
+    .draft-delete-button::after {
+      position: absolute;
+      inset: -7px;
+      background: url("./art/button-frame.svg") center / 100% 100% no-repeat;
+      content: "";
+      pointer-events: none;
+    }
+
+    .starter-preview {
+      background: #FDFAF1;
+    }
+
+    .starter-preview img {
+      object-fit: contain;
+      background: transparent;
+    }
+
+    .editor-actions,
+    .starter-actions {
+      gap: 18px;
+    }
+    /* ===========================================================
+       Design layer: print-inspired. Square corners, hairline rules,
+       hard offset shadows, compact display type.
+       =========================================================== */
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 4.4vw, 46px);
+      letter-spacing: -0.035em;
+    }
+
+    .panel {
+      padding: clamp(22px, 3vw, 30px);
+      background: #fff;
+      box-shadow: 5px 5px 0 rgba(23, 23, 23, .05);
+    }
+
+    /* left-aligned masthead instead of a centred hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: none;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .hero p {
+      margin: 0;
+    }
+
+    .back-link {
+      margin-top: 12px;
+    }
+
+    /* the three cards read as one bordered strip */
+    .dashboard-grid {
+      gap: 0;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 5px 5px 0 rgba(23, 23, 23, .05);
+    }
+
+    .dashboard-card {
+      min-height: 140px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .dashboard-card:last-child {
+      border-right: 0;
+    }
+
+    .dashboard-card:hover,
+    .dashboard-card[aria-pressed="true"] {
+      border-color: var(--line);
+      background: #FCF6F6;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel h2,
+    .starter-panel h2 {
+      font-size: clamp(24px, 3.2vw, 32px);
+      letter-spacing: -0.025em;
+    }
+
+    .auth-gate,
+    .panel,
+    .dashboard-card {
+      border-radius: 2px;
+    }
+
+    .dashboard-card {
+      background: #fff;
+      box-shadow: 5px 5px 0 rgba(23, 23, 23, .05);
+    }
+
+    .dashboard-card:hover,
+    .dashboard-card[aria-pressed="true"] {
+      transform: translateY(-2px);
+      box-shadow: 5px 5px 0 rgba(var(--accent-rgb), .16);
+    }
+
+    .submit-button,
+    .secondary-button,
+    .create-button,
+    .starter-link,
+    .gallery-submit,
+    .draft-delete-button {
+      border-radius: 2px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 13px;
+      box-shadow: 3px 3px 0 rgba(23, 23, 23, .1);
+    }
+
+    .hackatime-status {
+      border-left: 3px solid var(--accent);
+      border-radius: 2px;
+      background: #fff;
+    }
+    /* ---- dashboard places: three aligned building cards ---- */
+    .dashboard-grid.village {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .village .dashboard-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: linear-gradient(#FDFAF1 0 172px, #fff 172px);
+      box-shadow: 5px 5px 0 rgba(23, 23, 23, .05);
+      text-align: left;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .village .place-art {
+      display: block;
+      width: 100%;
+      height: 172px;
+      padding: 12px 18px 4px;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      object-fit: contain;
+      object-position: center bottom;
+      mix-blend-mode: multiply;
+    }
+
+    .village .dashboard-card strong,
+    .village .dashboard-card span {
+      display: block;
+      width: auto;
+      margin: 0;
+      padding: 0 16px;
+      border: 0;
+      background: none;
+      line-height: 1.3;
+    }
+
+    .village .dashboard-card strong {
+      padding-top: 13px;
+      font-size: 16px;
+    }
+
+    .village .dashboard-card span {
+      padding-bottom: 15px;
+      color: var(--secondary);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .village .dashboard-card:hover,
+    .village .dashboard-card[aria-pressed="true"] {
+      border-color: rgba(var(--accent-rgb), .45);
+      background: linear-gradient(#FCF6F6 0 172px, #fff 172px);
+      box-shadow: 5px 5px 0 rgba(var(--accent-rgb), .16);
+      transform: translateY(-2px);
+    }
+
+    .village .dashboard-card:hover strong,
+    .village .dashboard-card[aria-pressed="true"] strong {
+      color: var(--accent-hover);
+    }
+
+    .village .dashboard-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* dino accents from rawr.hackclub.com */
+    .hero {
+      position: relative;
+    }
+
+    .hero-dino {
+      position: absolute;
+      right: 8px;
+      top: 22px;
+      display: block;
+      width: 132px;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .hero .hero-greeting {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      padding: 5px 16px 5px 8px;
+      border: 1px solid rgba(var(--accent-rgb), .3);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .hero-greeting img {
+      display: block;
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transform-origin: 65% 85%;
+      animation: dino-wave 2.6s ease-in-out infinite;
+    }
+
+    .hero-greeting strong {
+      color: var(--accent);
+    }
+
+    @keyframes dino-wave {
+      0%, 58%, 100% { transform: rotate(0deg); }
+      66% { transform: rotate(-13deg); }
+      74% { transform: rotate(9deg); }
+      82% { transform: rotate(-7deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-greeting img {
+        animation: none;
+      }
+    }
+
+    #dashboard-welcome {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      align-items: center;
+      gap: 24px;
+    }
+
+    #dashboard-welcome > div {
+      min-width: 0;
+    }
+
+    .welcome-dino {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    /* the guide preview fills its frame instead of sitting in a letterbox */
+    .starter-panel {
+      grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+      align-items: center;
+      gap: 28px;
+    }
+
+    .starter-preview {
+      border-radius: 2px;
+      aspect-ratio: 7 / 5;
+    }
+
+    .starter-preview img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-dino {
+        display: none;
+      }
+
+      #dashboard-welcome {
+        grid-template-columns: minmax(0, 1fr) 84px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .dashboard-grid.village {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .village .dashboard-card {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: center;
+        column-gap: 14px;
+      }
+
+      .village .place-art {
+        grid-row: 1 / span 2;
+        width: 96px;
+        height: 78px;
+        padding: 8px;
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
+      }
+
+      .village .dashboard-card strong {
+        grid-column: 2;
+        padding: 12px 14px 0 0;
+      }
+
+      .village .dashboard-card span {
+        grid-column: 2;
+        padding: 2px 14px 12px 0;
+      }
+
+      .village .dashboard-card:hover,
+      .village .dashboard-card[aria-pressed="true"] {
+        transform: none;
+      }
+
+      #dashboard-welcome {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .welcome-dino {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .starter-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .starter-preview {
+        aspect-ratio: 7 / 5;
+      }
+    }
+
+    /* create-project start choice */
+    .start-choice {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: #FDFAF1;
+    }
+
+    .start-choice h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+    }
+
+    .start-choice > p {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .start-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .start-option {
+      display: block;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+      box-shadow: 3px 3px 0 rgba(23, 23, 23, .05);
+    }
+
+    .start-option:hover,
+    .start-option[aria-expanded="true"] {
+      border-color: rgba(var(--accent-rgb), .45);
+      box-shadow: 3px 3px 0 rgba(var(--accent-rgb), .16);
+    }
+
+    .start-option strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .start-option span {
+      display: block;
+      color: var(--secondary);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .start-guide-panel {
+      margin: 18px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .start-cancel {
+      margin-top: 14px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--secondary);
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      text-decoration: underline;
+    }
+
+    .start-cancel:hover {
+      color: var(--accent-hover);
+    }
+
+    @media (max-width: 720px) {
+      .start-options {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* art from rawr.hackclub.com, clipped into the page background */
+    #dashboard-app,
+    .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-clips {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .page-clips img {
+      position: absolute;
+      display: block;
+      opacity: .16;
+      mix-blend-mode: multiply;
+      object-fit: cover;
+      clip-path: circle(50% at 50% 50%);
+    }
+
+    .page-clips img:first-child {
+      left: -110px;
+      bottom: 6vh;
+      width: 320px;
+      height: 320px;
+    }
+
+    .page-clips img:last-child {
+      top: 46vh;
+      right: -90px;
+      width: 260px;
+      height: 260px;
+    }
+
+    #shop-view {
+      position: relative;
+    }
+
+    .shop-dino {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      width: 104px;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    #shop-view h2 {
+      padding-right: 124px;
+    }
+
+    @media (max-width: 900px) {
+      .page-clips {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shop-dino {
+        display: none;
+      }
+
+      #shop-view h2 {
+        padding-right: 0;
+      }
+    }
+
   </style>
 </head>
 <body>
+  <div class="page-clips" aria-hidden="true">
+    <img src="./art/dinos/party.png" alt="" width="659" height="503" loading="lazy" decoding="async">
+    <img src="./art/dinos/teaching.png" alt="" width="951" height="626" loading="lazy" decoding="async">
+  </div>
   <main class="auth-gate" id="auth-gate">
     <span class="eyebrow">Hack Club Auth</span>
     <h1>Check project access</h1>
     <p id="auth-gate-message" role="status" aria-live="polite">Checking your eligibility...</p>
     <a class="submit-button" href="https://svg-ysws.vercel.app/api/auth/login?next=home">Sign in with HC</a>
     <a class="back-link" href="./index.html">Back</a>
+    <img class="gate-dino" src="./art/dinos/confused.png" alt="" width="197" height="141">
   </main>
 
   <div id="dashboard-app" hidden>
@@ -867,56 +1443,41 @@
     <section class="hero">
       <span class="eyebrow">Make something in SVG</span>
       <h1>Make Stuff Get Stuff</h1>
+      <p class="hero-greeting" id="dashboard-greeting" hidden>
+        <img src="./art/dinos/waving.png" alt="" width="614" height="835" decoding="async">
+        <span>Hey, <strong id="dashboard-name"></strong></span>
+      </p>
       <p>Make something cool in SVG and share it with the world.</p>
       <a class="back-link" href="./index.html">Back to the main page</a>
+      <img class="hero-dino" src="./art/dinos/duck.png" alt="" width="425" height="508">
     </section>
 
-    <nav class="dashboard-grid" aria-label="Project dashboard">
+    <nav class="dashboard-grid village" aria-label="Project dashboard">
       <button class="dashboard-card" type="button" data-view="projects" aria-controls="projects-view" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h5M8 16h8"/>
-        </svg>
+        <img class="place-art" src="./art/dinos/coding.png" alt="" width="256" height="256" loading="lazy" decoding="async">
         <strong>Projects</strong>
         <span>Create and edit project </span>
       </button>
       <button class="dashboard-card" type="button" data-view="shop" aria-controls="shop-view" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M4 8h16l-1 12H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>
-        </svg>
+        <img class="place-art" src="./art/dinos/money.png" alt="" width="550" height="499" loading="lazy" decoding="async">
         <strong>Shop</strong>
         <span>See the rewards </span>
       </button>
       <button class="dashboard-card" type="button" data-view="gallery" aria-controls="gallery-view" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/>
-          <path d="m21 15-5-5L5 20"/>
-        </svg>
+        <img class="place-art" src="./art/dinos/winning.png" alt="" width="677" height="490" loading="lazy" decoding="async">
         <strong>Gallery</strong>
         <span>Show off your projects coooll</span>
       </button>
     </nav>
 
     <section class="panel" id="dashboard-welcome">
-      <h2>Made something cool</h2>
-      <p class="panel-intro">Link Hackatime to choose from your tracked projects and hours. You can skip this and link later.</p>
-      <p class="hackatime-status" id="hackatime-welcome-status" role="status" aria-live="polite">Checking Hackatime connection...</p>
-      <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
-    </section>
-
-    <section class="panel starter-panel" aria-labelledby="starter-heading">
       <div>
-        <span class="eyebrow">New to SVG?</span>
-        <h2 id="starter-heading">Start with the portfolio guide</h2>
-        <p>Follow the step-by-step guide, then explore a finished SVG portfolio. Use the example for inspiration and make the code and design your own.</p>
-        <div class="starter-actions">
-          <a class="starter-link primary" href="./guide.html" style="background-color: red;">Open the SVG guide</a>
-          <a class="starter-link" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer">View the demo</a>
-          <a class="starter-link" href="https://github.com/JazilJafar/portfolio-in-svg" target="_blank" rel="noopener noreferrer">View the repository</a>
-        </div>
+        <h2>Made something cool</h2>
+        <p class="panel-intro">Link Hackatime to choose from your tracked projects and hours. You can skip this and link later.</p>
+        <p class="hackatime-status" id="hackatime-welcome-status" role="status" aria-live="polite">Checking Hackatime connection...</p>
+        <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
       </div>
-      <a class="starter-preview" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the example SVG portfolio demo">
-        <img src="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" alt="Preview of a portfolio website made with SVG">
-      </a>
+      <img class="welcome-dino" src="./art/dinos/idea-dino.png" alt="" width="299" height="416">
     </section>
 
     <section class="panel" id="projects-view" aria-labelledby="projects-heading" hidden>
@@ -931,6 +1492,38 @@
             <span aria-hidden="true">+</span> Create project
           </button>
         </div>
+        <div class="start-choice" id="start-choice" hidden>
+          <h3>How do you want to start?</h3>
+          <p>Pick a way in. You can change your mind before you save.</p>
+          <div class="start-options">
+            <button class="start-option" id="start-scratch" type="button">
+              <strong>Start from scratch</strong>
+              <span>Open an empty draft and build it your own way.</span>
+            </button>
+            <button class="start-option" id="start-guide-option" type="button" aria-controls="start-guide-panel" aria-expanded="false">
+              <strong>Start from the guide</strong>
+              <span>Follow the step-by-step portfolio guide first.</span>
+            </button>
+          </div>
+        <div class="start-guide-panel starter-panel" id="start-guide-panel" hidden aria-labelledby="starter-heading">
+          <div>
+            <span class="eyebrow">New to SVG?</span>
+            <h2 id="starter-heading">Start with the portfolio guide</h2>
+            <p>Follow the step-by-step guide, then explore a finished SVG portfolio. Use the example for inspiration and make the code and design your own.</p>
+            <div class="starter-actions">
+              <a class="starter-link primary" href="./guide.html">Open the SVG guide</a>
+              <a class="starter-link" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer">View the demo</a>
+              <a class="starter-link" href="https://github.com/JazilJafar/portfolio-in-svg" target="_blank" rel="noopener noreferrer">View the repository</a>
+              <button class="submit-button" id="start-draft-from-guide" type="button">Start my draft</button>
+            </div>
+          </div>
+          <a class="starter-preview" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the example SVG portfolio demo">
+            <img src="./art/dinos/teaching.png" alt="" width="951" height="626" loading="lazy" decoding="async">
+          </a>
+        </div>
+          <button class="start-cancel" id="start-cancel" type="button">Cancel</button>
+        </div>
+
         <div class="draft-list" id="draft-list"></div>
         <p class="draft-empty" id="draft-empty">No drafts yet. Create a project to get started. Jazil is waiting</p>
       </div>
@@ -983,6 +1576,7 @@
 
     <section class="panel" id="shop-view" aria-labelledby="shop-heading" hidden>
       <h2 id="shop-heading">The SVG shop</h2>
+      <img class="shop-dino" src="./art/dinos/money.png" alt="" width="550" height="499" loading="lazy" decoding="async">
       <div class="stamp-balance" role="group" aria-label="Stamp balance">
         <img src="./logo.png" alt="">
         <p><strong>0</strong> stamps available</p>
@@ -1017,12 +1611,7 @@
     <section class="panel" id="gallery-view" aria-labelledby="gallery-heading" hidden>
       <h2 id="gallery-heading">Project gallery</h2>
       <div class="empty-gallery">
-        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="8" y="11" width="48" height="42" rx="7"/>
-          <circle cx="23" cy="25" r="5"/>
-          <path d="m10 46 15-14 10 9 7-7 12 13"/>
-          <path d="M45 10v-5m-5 5h10"/>
-        </svg>
+        <img class="empty-gallery-art" src="./art/dinos/confused.png" alt="" width="197" height="141" loading="lazy" decoding="async">
         <h3>No projects here yet!</h3>
         <p>Share what you've made and help fill this gallery with community projects.</p>
         <button class="gallery-submit" type="button" data-open-projects>Create a project draft</button>
@@ -1053,6 +1642,13 @@
           return;
         }
 
+        const displayName =
+          typeof session.name === 'string' ? session.name.trim() : '';
+        if (displayName) {
+          document.getElementById('dashboard-name').textContent = displayName;
+          document.getElementById('dashboard-greeting').hidden = false;
+        }
+
         document.getElementById('auth-gate').hidden = true;
         document.getElementById('dashboard-app').hidden = false;
         initializeDashboard();
@@ -1069,6 +1665,9 @@
         .map((id) => document.getElementById(id));
       const projectForm = document.getElementById('project-form');
       const projectListView = document.getElementById('project-list-view');
+      const startChoice = document.getElementById('start-choice');
+      const startGuidePanel = document.getElementById('start-guide-panel');
+      const startGuideOption = document.getElementById('start-guide-option');
       const draftList = document.getElementById('draft-list');
       const draftEmpty = document.getElementById('draft-empty');
       const draftStatus = document.getElementById('draft-status');
@@ -1292,6 +1891,30 @@
         projectName.focus();
       }
 
+      function showStartChoice() {
+        projectForm.hidden = true;
+        projectListView.hidden = false;
+        startChoice.hidden = false;
+        startGuidePanel.hidden = true;
+        startGuideOption.setAttribute('aria-expanded', 'false');
+        const heading = startChoice.querySelector('h3');
+        if (heading) {
+          heading.tabIndex = -1;
+          heading.focus();
+        }
+      }
+
+      function hideStartChoice() {
+        startChoice.hidden = true;
+        startGuidePanel.hidden = true;
+        startGuideOption.setAttribute('aria-expanded', 'false');
+      }
+
+      function beginDraft() {
+        hideStartChoice();
+        createProjectDraft();
+      }
+
       function createProjectDraft() {
         const id = window.crypto && typeof window.crypto.randomUUID === 'function'
           ? window.crypto.randomUUID()
@@ -1340,6 +1963,7 @@
       function showDraftList(message = '') {
         projectForm.hidden = true;
         projectListView.hidden = false;
+        hideStartChoice();
         currentDraftId = null;
         renderDrafts();
         draftStatus.textContent = message;
@@ -1496,7 +2120,15 @@
         button.addEventListener('click', () => showView(button.dataset.view));
       });
 
-      document.getElementById('create-project').addEventListener('click', createProjectDraft);
+      document.getElementById('create-project').addEventListener('click', showStartChoice);
+      document.getElementById('start-scratch').addEventListener('click', beginDraft);
+      startGuideOption.addEventListener('click', () => {
+        const open = startGuidePanel.hidden;
+        startGuidePanel.hidden = !open;
+        startGuideOption.setAttribute('aria-expanded', String(open));
+      });
+      document.getElementById('start-draft-from-guide').addEventListener('click', beginDraft);
+      document.getElementById('start-cancel').addEventListener('click', () => showDraftList());
       document.getElementById('save-draft').addEventListener('click', () => {
         if (saveCurrentDraft()) showDraftList('Draft saved in this browser.');
       });
@@ -1506,7 +2138,7 @@
 
       document.querySelector('[data-open-projects]').addEventListener('click', () => {
         showView('projects');
-        createProjectDraft();
+        showStartChoice();
       });
 
       projectForm.addEventListener('submit', (event) => {

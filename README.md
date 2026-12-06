@@ -12,6 +12,9 @@ A small retro-gaming site and beginner guide for building playable games with SV
 - `SVG-GAME-GUIDE.svg`: the beginner guide, in six tabs, one per part.
 - `examples/pixel-dodge.svg`: a finished, playable example game.
 - `guide-assets/`: small diagrams used by the guide.
+- `art/`: hand-drawn SVG illustrations and UI art used across the pages.
+- `home-preview.html`: generated copy of the dashboard that skips sign-in. Do not edit it by hand.
+- `scripts/build-home-preview.mjs`: rebuilds `home-preview.html` from `home.html`.
 - `logo.png`, `favicon.png`: the logo and icon.
 - `old/`: previous versions, kept as backup. Safe to delete.
 
@@ -50,6 +53,16 @@ To enable Hackatime linking:
 3. Redeploy the Vercel project. The dashboard shows the link prompt once the OAuth configuration is available.
 
 The shop currently displays a zero stamp balance; stamp earning and redemption are not configured.
+
+## Dashboard preview without sign-in
+
+`home-preview.html` is generated, not hand-maintained. It is `home.html` with the Hack Club Auth session check and the Hackatime request replaced by local stubs, so the dashboard opens with no server.
+
+After changing `home.html`, rebuild it:
+
+    node scripts/build-home-preview.mjs
+
+The script stops with an error if the lines it swaps are no longer in `home.html`, so a template change cannot silently leave a stale preview behind.
 
 ## Notes
 

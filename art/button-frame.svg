@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80" preserveAspectRatio="none" role="presentation">
+  <title>Hand-drawn button outline</title>
+  <defs>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#rough)" fill="none" stroke="#171717" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 12C90 7 160 7 224 12c7 1 9 6 9 14 2 18 2 30 0 40-1 8-4 10-12 10-72 5-140 5-208 0-8 0-12-3-12-11-2-12-2-28 0-40 0-7 2-12 8-13Z"/>
+    <path d="M24 18c58-4 130-4 196-1" stroke-width="1.4" opacity=".45"/>
+    <path d="M222 64c-20 3-56 3-84 2" stroke-width="1.4" opacity=".3"/>
+  </g>
+</svg>

@@ -12,9 +12,9 @@
     :root {
       --background: #F7F6F2;
       --text: #171717;
-      --accent: #F06435;
-      --accent-hover: #C4431E;
-      --secondary: #777777;
+      --accent: #D2042D;
+      --accent-hover: #A90024;
+      --secondary: #5F5F59;
       --border: #DDDDD7;
       --font-heading: "Space Grotesk", sans-serif;
       --font-body: "Inter", Arial, sans-serif;
@@ -92,10 +92,10 @@
 
     h1 {
       margin: 10px 0 12px;
-      color: var(--text);
+      color: var(--accent);
       font-family: var(--font-heading);
       font-size: clamp(42px, 8vw, 72px);
-      letter-spacing: -3px;
+      letter-spacing: -0.04em;
       line-height: 1;
     }
 
@@ -127,7 +127,7 @@
 
     h2 {
       margin: 0 0 8px;
-      color: var(--text);
+      color: var(--accent);
       font-size: 24px;
     }
 
@@ -143,7 +143,7 @@
       padding: 13px 20px;
       border-radius: 9px;
       background: var(--accent);
-      color: var(--text);
+      color: #fff;
       font-weight: bold;
       text-decoration: none;
     }
@@ -166,9 +166,153 @@
         text-align: right;
       }
     }
+    /* ---- hand-drawn art ---- */
+    body {
+      background-color: var(--background);
+    }
+
+    .empty-art {
+      width: 220px;
+      max-width: 70%;
+      height: auto;
+      margin-bottom: 14px;
+    }
+
+    .submit-link {
+      position: relative;
+    }
+
+    .submit-link::after {
+      position: absolute;
+      inset: -7px;
+      background: url("./art/button-frame.svg") center / 100% 100% no-repeat;
+      content: "";
+      pointer-events: none;
+    }
+    /* ===========================================================
+       Design layer: print-inspired. Square corners, hairline rules,
+       hard offset shadows, compact display type.
+       =========================================================== */
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 58px);
+      line-height: 1.02;
+    }
+
+    header {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    main {
+      padding: clamp(56px, 9vh, 104px) 0 64px;
+    }
+
+    .empty-state {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      box-shadow: 5px 5px 0 rgba(23, 23, 23, .05);
+    }
+
+    .submit-link {
+      border-radius: 2px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 13px;
+      box-shadow: 3px 3px 0 rgba(var(--accent-rgb), .35);
+    }
+
+    .back-link {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    /* art from rawr.hackclub.com, clipped into the page background */
+    header,
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-clips {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .page-clips img {
+      position: absolute;
+      display: block;
+      opacity: .16;
+      mix-blend-mode: multiply;
+      object-fit: cover;
+      clip-path: circle(50% at 50% 50%);
+    }
+
+    .page-clips img:first-child {
+      left: -110px;
+      bottom: 8vh;
+      width: 300px;
+      height: 300px;
+    }
+
+    .page-clips img:last-child {
+      top: 12vh;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+    }
+
+    .empty-art {
+      mix-blend-mode: multiply;
+    }
+
+    .gallery-dino-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .gallery-dino-row img {
+      display: block;
+      width: auto;
+      height: 62px;
+      mix-blend-mode: multiply;
+    }
+
+    @media (max-width: 900px) {
+      .page-clips {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 <body>
+  <div class="page-clips" aria-hidden="true">
+    <img src="./art/dinos/party.png" alt="" width="659" height="503" loading="lazy" decoding="async">
+    <img src="./art/dinos/waving.png" alt="" width="614" height="835" loading="lazy" decoding="async">
+  </div>
   <header>
     <a class="brand" href="./index.html">
       <img src="./logo.png" alt="">
@@ -180,17 +324,17 @@
   <main>
     <span class="eyebrow">Made by the community</span>
     <h1>Project gallery</h1>
-    <p class="intro">Explore the projects people make with SVG YSWS.</p>
+          <p class="intro">Explore the projects people make with SVG YSWS.</p>
     <section class="empty-state" aria-labelledby="gallery-empty-heading">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <rect x="8" y="11" width="48" height="42" rx="7"/>
-        <circle cx="23" cy="25" r="5"/>
-        <path d="m10 46 15-14 10 9 7-7 12 13"/>
-        <path d="M45 10v-5m-5 5h10"/>
-      </svg>
+      <img class="empty-art" src="./art/dinos/confused.png" alt="" width="197" height="141" loading="lazy" decoding="async">
       <h2 id="gallery-empty-heading">No projects here yet!</h2>
       <p>The public gallery is ready, but no projects have been published here yet. Check back later to see what the community makes.</p>
       <a class="submit-link" href="https://clubs.hackclub.com/" target="_blank" rel="noopener noreferrer">Go to Clubs and submit</a>
+      <div class="gallery-dino-row" aria-hidden="true">
+        <img src="./art/dinos/laughing.png" alt="" width="408" height="222" loading="lazy" decoding="async">
+        <img src="./art/dinos/winning.png" alt="" width="677" height="490" loading="lazy" decoding="async">
+        <img src="./art/dinos/sleepy.png" alt="" width="165" height="162" loading="lazy" decoding="async">
+      </div>
     </section>
   </main>
 </body>

@@ -11,158 +11,217 @@
   <link rel="stylesheet" href="guide.css">
 </head>
 <body>
+  <div class="page-clips" aria-hidden="true">
+    <img src="./art/dinos/waving.png" alt="" width="614" height="835" decoding="async">
+    <img src="./art/dinos/confused.png" alt="" width="197" height="141" decoding="async">
+  </div>
+
   <nav class="guide-nav" aria-label="Page navigation">
     <a class="home-button" href="./index.html">Back to home</a>
   </nav>
 
-  <header>
-    <h1>Make a Portfolio Website in SVG</h1>
-    <p>A beginner guide you can finish in about 1 hour.</p>
+  <header class="hero">
+    <div class="hero-copy">
+      <h1>Make a Portfolio Website in SVG</h1>
+      <p>A beginner guide you can finish in about 1 hour.</p>
+    </div>
+    <div class="hero-art">
+      <img class="guide-art" src="./art/dinos/waving.png" alt="" width="614" height="835">
+      <img class="header-dino" src="./art/dinos/dinosaur_with_too_much_coffee.png" alt="" width="178" height="183">
+    </div>
   </header>
 
-  <main>
-    <section class="intro">
-      <h2>What you will build</h2>
-      <p>A single SVG file that works as a one-page portfolio: header, about, projects, and contact. No HTML, no frameworks, just SVG plus a little CSS.</p>
-      <p class="tip">Tip: open this guide in one tab and your SVG file in another. Edit, save, refresh.</p>
-    </section>
+  <main class="guide-layout">
+    <aside class="rail">
+      <p class="rail-count" id="rail-count">1 / 9</p>
+      <ol class="rail-list" id="rail-list"></ol>
+      <div class="rail-progress" aria-hidden="true"><span id="rail-progress-fill"></span></div>
+    </aside>
 
-    <section class="steps" id="guide-steps" aria-label="Step-by-step guide">
-      <h2>Follow the guide step by step</h2>
+    <div class="guide-body">
+      <section class="card intro">
+        <div class="section-head">
+          <h2>What you will build</h2>
+          <img class="chip-dino" src="./art/dinos/shapes.png" alt="" width="502" height="378" decoding="async">
+        </div>
+        <p>A single SVG file that works as a one-page portfolio: header, about, projects, and contact. No HTML, no frameworks, just SVG plus a little CSS.</p>
+        <p class="tip">Tip: open this guide in one tab and your SVG file in another. Edit, save, refresh.</p>
+      </section>
 
-      <article class="step">
-        <h3>1. Create the file</h3>
-        <p>Create a file named <code>portfolio.svg</code>. Start with the SVG root element and a background rectangle.</p>
-        <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" tabindex="0"&gt;
+      <section class="card steps" id="guide-steps" aria-label="Step-by-step guide">
+        <div class="section-head">
+          <h2>Follow the guide step by step</h2>
+          <img class="chip-dino" src="./art/dinos/coding.png" alt="" width="256" height="256" decoding="async">
+        </div>
+
+        <nav class="step-navigation" id="step-navigation" aria-label="Guide steps" hidden>
+          <button class="step-nav-button" id="previous-step" type="button" aria-label="Previous step">
+            <span aria-hidden="true">&larr;</span> Previous
+          </button>
+          <p id="step-position" aria-live="polite">Step 1 of 9</p>
+          <button class="step-nav-button" id="next-step" type="button" aria-label="Next step">
+            Next <span aria-hidden="true">&rarr;</span>
+          </button>
+        </nav>
+
+        <article class="step">
+          <h3>1. Create the file</h3>
+          <p>Create a file named <code>portfolio.svg</code>. Start with the SVG root element and a background rectangle.</p>
+          <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" tabindex="0"&gt;
   &lt;rect width="100%" height="100%" fill="#0f172a"/&gt;
 &lt;/svg&gt;</code></pre>
-        <p>The <code>viewBox</code> sets your canvas size. Everything you draw lives inside.</p>
-      </article>
+          <p>The <code>viewBox</code> sets your canvas size. Everything you draw lives inside.</p>
+        </article>
 
-      <article class="step">
-        <h3>2. Add a profile image</h3>
-        <p>Place an image next to your name using <code>&lt;image&gt;</code>.</p>
-        <pre><code>&lt;image href="photo.jpg" x="60" y="60" width="80" height="80" clip-path="url(#circle)"/&gt;</code></pre>
-        <p>Use a <code>clipPath</code> to make it round.</p>
-      </article>
+        <article class="step">
+          <h3>2. Add a profile image</h3>
+          <p>Place an image next to your name using <code>&lt;image&gt;</code>.</p>
+          <pre><code>&lt;image href="photo.jpg" x="60" y="60" width="80" height="80" clip-path="url(#circle)"/&gt;</code></pre>
+          <p>Use a <code>clipPath</code> to make it round.</p>
+        </article>
 
-      <article class="step">
-        <h3>3. Add a title</h3>
-        <p>Use <code>&lt;text&gt;</code> for headings. Position with <code>x</code> and <code>y</code>.</p>
-        <pre><code>&lt;text x="60" y="120" font-size="48" fill="#fff" font-weight="bold"&gt;Your Name&lt;/text&gt;
+        <article class="step">
+          <h3>3. Add a title</h3>
+          <p>Use <code>&lt;text&gt;</code> for headings. Position with <code>x</code> and <code>y</code>.</p>
+          <pre><code>&lt;text x="60" y="120" font-size="48" fill="#fff" font-weight="bold"&gt;Your Name&lt;/text&gt;
 &lt;text x="60" y="170" font-size="22" fill="#94a3b8"&gt;Frontend Developer&lt;/text&gt;</code></pre>
-      </article>
+        </article>
 
-      <article class="step">
-        <h3>4. Add an About section</h3>
-        <p>Draw a rounded rectangle as a card, then place text inside.</p>
-        <pre><code>&lt;rect x="60" y="240" width="880" height="200" rx="16" fill="#1e293b"/&gt;
+        <article class="step">
+          <h3>4. Add an About section</h3>
+          <p>Draw a rounded rectangle as a card, then place text inside.</p>
+          <pre><code>&lt;rect x="60" y="240" width="880" height="200" rx="16" fill="#1e293b"/&gt;
 &lt;text x="90" y="290" font-size="26" fill="#fff" font-weight="bold"&gt;About&lt;/text&gt;
 &lt;text x="90" y="330" font-size="18" fill="#cbd5e1"&gt;I build clean, fast websites with SVG and JavaScript.&lt;/text&gt;</code></pre>
-      </article>
+        </article>
 
-      <article class="step">
-        <h3>5. Add project cards</h3>
-        <p>Repeat a card block for each project. Use <code>&lt;g&gt;</code> to group elements.</p>
-        <pre><code>&lt;g transform="translate(60,500)"&gt;
+        <article class="step">
+          <h3>5. Add project cards</h3>
+          <p>Repeat a card block for each project. Use <code>&lt;g&gt;</code> to group elements.</p>
+          <pre><code>&lt;g transform="translate(60,500)"&gt;
   &lt;rect width="420" height="220" rx="16" fill="#1e293b"/&gt;
   &lt;text x="24" y="48" font-size="22" fill="#fff" font-weight="bold"&gt;Project One&lt;/text&gt;
   &lt;text x="24" y="84" font-size="16" fill="#94a3b8"&gt;A short description of the project.&lt;/text&gt;
 &lt;/g&gt;</code></pre>
-        <p>Copy and shift with <code>transform="translate(...)"</code> for the next card.</p>
-      </article>
+          <p>Copy and shift with <code>transform="translate(...)"</code> for the next card.</p>
+        </article>
 
-      <article class="step">
-        <h3>6. Add contact links</h3>
-        <p>Use <code>&lt;a&gt;</code> with <code>href</code> to make clickable links.</p>
-        <pre><code>&lt;a href="mailto:you@example.com"&gt;
+        <article class="step">
+          <h3>6. Add contact links</h3>
+          <p>Use <code>&lt;a&gt;</code> with <code>href</code> to make clickable links.</p>
+          <pre><code>&lt;a href="mailto:you@example.com"&gt;
   &lt;text x="60" y="1300" font-size="20" fill="#38bdf8"&gt;Email me&lt;/text&gt;
 &lt;/a&gt;</code></pre>
-      </article>
+        </article>
 
-      <article class="step">
-        <h3>7. Style with CSS</h3>
-        <p>Embed a <code>&lt;style&gt;</code> block inside the SVG for fonts and hover effects.</p>
-        <pre><code>&lt;style&gt;
+        <article class="step">
+          <h3>7. Style with CSS</h3>
+          <p>Embed a <code>&lt;style&gt;</code> block inside the SVG for fonts and hover effects.</p>
+          <pre><code>&lt;style&gt;
   text { font-family: Arial, sans-serif; }
   rect { transition: fill 0.2s; }
   rect:hover { fill: #334155; }
 &lt;/style&gt;</code></pre>
-      </article>
+        </article>
 
-      <article class="step">
-        <h3>8. Run and check</h3>
-        <p>Open the file in your browser. Adjust colors, fonts, and sizes until it looks right.</p>
-      </article>
+        <article class="step">
+          <h3>8. Run and check</h3>
+          <p>Open the file in your browser. Adjust colors, fonts, and sizes until it looks right.</p>
+        </article>
 
-      <article class="step">
-        <h3>9. Share your portfolio</h3>
-        <p>Save your finished <code>portfolio.svg</code> and publish it with GitHub Pages or another web host. Share the link so people can view your work, and submit your project to the SVG YSWS.</p>
-      </article>
+        <article class="step">
+          <h3>9. Share your portfolio</h3>
+          <p>Save your finished <code>portfolio.svg</code> and publish it with GitHub Pages or another web host. Share the link so people can view your work, and submit your project to the SVG YSWS.</p>
+        </article>
+      </section>
 
-      <nav class="step-navigation" id="step-navigation" aria-label="Guide steps" hidden>
-        <button class="step-nav-button" id="previous-step" type="button" aria-label="Previous step">
-          <span aria-hidden="true">&larr;</span> Previous
-        </button>
-        <p id="step-position" aria-live="polite">Step 1 of 9</p>
-        <button class="step-nav-button" id="next-step" type="button" aria-label="Next step">
-          Next <span aria-hidden="true">&rarr;</span>
-        </button>
-      </nav>
-    </section>
+      <section class="card demo">
+        <div class="section-head">
+          <h2>Explore a finished example</h2>
+          <img class="chip-dino" src="./art/dinos/winning.png" alt="" width="677" height="490" decoding="async">
+        </div>
+        <p class="demo-intro">See a complete portfolio made as an SVG, or browse its source code for ideas.</p>
+        <div class="project-links">
+          <a class="project-link project-link-primary" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer">View the live demo</a>
+          <a class="project-link" href="https://github.com/JazilJafar/portfolio-in-svg" target="_blank" rel="noopener noreferrer">Browse the GitHub repository</a>
+        </div>
+      </section>
 
-    <section class="demo">
-      <h2>Explore a finished example</h2>
-      <p class="demo-intro">See a complete portfolio made as an SVG, or browse its source code for ideas.</p>
-      <div class="project-links">
-        <a class="project-link project-link-primary" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer">View the live demo</a>
-        <a class="project-link" href="https://github.com/JazilJafar/portfolio-in-svg" target="_blank" rel="noopener noreferrer">Browse the GitHub repository</a>
-      </div>
-    </section>
+      <section class="card idea-callout">
+        <div class="idea-copy">
+          <h2>Another cool idea: make a star-collecting game</h2>
+          <p>Draw a character and stars in your SVG, then add your own interactions, score counter, and obstacles to turn it into a game.</p>
+        </div>
+        <img class="callout-art" src="./art/dinos/party.png" alt="" width="659" height="503" decoding="async">
+      </section>
 
-    <section class="idea-callout">
-      <h2>Another cool idea: make a star-collecting game</h2>
-      <p>Draw a character and stars in your SVG, then add your own interactions, score counter, and obstacles to turn it into a game.</p>
-    </section>
+      <section class="card checklist">
+        <div class="section-head">
+          <h2>Done checklist</h2>
+          <img class="chip-dino" src="./art/dinos/duck.png" alt="" width="425" height="508" decoding="async">
+        </div>
+        <ul>
+          <li>File opens in browser</li>
+          <li>Title and about visible</li>
+          <li>At least 2 project cards</li>
+          <li>Contact link works</li>
+          <li>Looks good on your screen</li>
+        </ul>
+      </section>
 
+      <section class="closing">
+        <p>"I think this guide helped you to make a project in an svg file, but do not stop here! Try googling and reasearching to add more content and make a wonderful .svg! I am very interested to see it :)" - Jazil</p>
+        <img class="closing-dino" src="./art/dinos/teaching.png" alt="" width="951" height="626" decoding="async">
+      </section>
 
-    <section class="checklist">
-      <h2>Done checklist</h2>
-      <ul>
-        <li>File opens in browser</li>
-        <li>Title and about visible</li>
-        <li>At least 2 project cards</li>
-        <li>Contact link works</li>
-        <li>Looks good on your screen</li>
-      </ul>
-    </section>
-
-    <section class="closing">
-      <p>"I think this guide helped you to make a project in an svg file, but do not stop here! Try googling and reasearching to add more content and make a wonderful .svg! I am very interested to see it :)" - Jazil</p>
-    </section>
-
-    <section class="ship-callout" aria-labelledby="ship-heading">
-      <p class="ship-eyebrow">Ready for your next step?</p>
-      <h2 id="ship-heading">Would you like to make something like this?</h2>
-      <p>Make it your own, then share what you built with SVG YSWS.</p>
-      <a class="ship-button" href="https://svg-ysws.vercel.app/api/auth/login?next=projects">
-        Ship your project <span aria-hidden="true">&rarr;</span>
-      </a>
-    </section>
-
+      <section class="ship-callout" aria-labelledby="ship-heading">
+        <div class="ship-copy">
+          <p class="ship-eyebrow">Ready for your next step?</p>
+          <h2 id="ship-heading">Would you like to make something like this?</h2>
+          <p>Make it your own, then share what you built with SVG YSWS.</p>
+          <a class="ship-button" href="https://svg-ysws.vercel.app/api/auth/login?next=projects">
+            Ship your project <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <img class="ship-dino" src="./art/dinos/rocket.png" alt="" width="256" height="256" decoding="async">
+      </section>
+    </div>
   </main>
+
   <footer>
     <p>SVG YSWS — build stuff, get stuff.</p>
   </footer>
+
   <script>
     const guideSteps = Array.from(document.querySelectorAll('.steps .step'));
     const stepNavigation = document.getElementById('step-navigation');
     const previousStep = document.getElementById('previous-step');
     const nextStep = document.getElementById('next-step');
     const stepPosition = document.getElementById('step-position');
+    const railList = document.getElementById('rail-list');
+    const railCount = document.getElementById('rail-count');
+    const railProgress = document.getElementById('rail-progress-fill');
+    const reduceMotion = typeof window === 'undefined' || typeof window.matchMedia !== 'function'
+      ? true
+      : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (guideSteps.length && stepNavigation && previousStep && nextStep && stepPosition) {
       let currentStep = 0;
+      const railButtons = [];
+
+      if (railList) {
+        guideSteps.forEach((step, index) => {
+          const heading = step.querySelector('h3');
+          const item = document.createElement('li');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = heading ? heading.textContent : '';
+          button.addEventListener('click', () => showStep(index, true));
+          item.appendChild(button);
+          railList.appendChild(item);
+          railButtons.push(button);
+        });
+      }
 
       function showStep(index, focusHeading = false) {
         currentStep = Math.max(0, Math.min(index, guideSteps.length - 1));
@@ -174,6 +233,29 @@
         previousStep.disabled = currentStep === 0;
         nextStep.disabled = currentStep === guideSteps.length - 1;
         stepPosition.textContent = `Step ${currentStep + 1} of ${guideSteps.length}`;
+
+        railButtons.forEach((button, buttonIndex) => {
+          if (buttonIndex === currentStep) {
+            button.setAttribute('aria-current', 'step');
+          } else {
+            button.removeAttribute('aria-current');
+          }
+        });
+
+        if (railCount) {
+          railCount.textContent = `${currentStep + 1} / ${guideSteps.length}`;
+        }
+
+        if (railProgress) {
+          railProgress.style.width = `${((currentStep + 1) / guideSteps.length) * 100}%`;
+        }
+
+        const activeStep = guideSteps[currentStep];
+        if (!reduceMotion && activeStep && activeStep.classList) {
+          activeStep.classList.remove('step-enter');
+          void activeStep.offsetWidth;
+          activeStep.classList.add('step-enter');
+        }
 
         if (focusHeading) {
           const heading = guideSteps[currentStep].querySelector('h3');
@@ -205,6 +287,22 @@
 
       stepNavigation.hidden = false;
       showStep(0);
+
+      const canReveal = !reduceMotion && typeof IntersectionObserver === 'function';
+
+      if (canReveal) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('reveal-in');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
+
+        document.querySelectorAll('.card, .closing, .ship-callout').forEach((element) => {
+          observer.observe(element);
+        });
+      }
     }
   </script>
 </body>

@@ -14,11 +14,14 @@ module.exports = function session(request, response) {
   try {
     const { clientSecret } = getAuthConfig();
     const sessionCookie = readCookie(request, 'hca_session');
-    if (!verifySessionCookie(sessionCookie, clientSecret)) {
+    const activeSession = verifySessionCookie(sessionCookie, clientSecret);
+    if (!activeSession) {
       return response.status(401).json({ eligible: false });
     }
 
-    return response.status(200).json({ eligible: true });
+    const body = { eligible: true };
+    if (activeSession.name) body.name = activeSession.name;
+    return response.status(200).json(body);
   } catch (error) {
     console.error('Unable to verify Hack Club Auth session:', error);
     return response.status(503).json({ error: 'auth_unavailable' });

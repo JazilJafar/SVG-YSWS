@@ -69,8 +69,11 @@ module.exports = async function callback(request, response) {
     // Check eligibility - Hack Club may return different claim names
     const isEligible = claims.ysws_eligible === true || claims.eligible === true || claims['https://hackclub.com/ysws_eligible'] === true;
     if (isEligible) {
+      const displayName = ['name', 'nickname', 'preferred_username', 'given_name']
+        .map((claim) => claims[claim])
+        .find((value) => typeof value === 'string' && value.trim()) || '';
       const sessionCookie = [
-        `hca_session=${createSessionCookie(clientSecret)}`,
+        `hca_session=${createSessionCookie(clientSecret, Date.now(), displayName)}`,
         'HttpOnly',
         'Secure',
         'SameSite=Lax',
