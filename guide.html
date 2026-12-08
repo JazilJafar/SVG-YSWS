@@ -23,7 +23,7 @@
   <header class="hero">
     <div class="hero-copy">
       <h1>Make a Portfolio in SVG</h1>
-      <p>Build a one-page portfolio from shapes and text. Change the code, run it, and see your page take shape.</p>
+      <p>Build a one-page portfolio from shapes and text. Change the code, then open Preview to see your page take shape.</p>
     </div>
     <div class="hero-art">
       <img class="guide-art" src="./art/dinos/waving.png" alt="" width="614" height="835">
@@ -70,7 +70,7 @@
           <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"&gt;
   &lt;rect width="900" height="600" fill="#f7f6f2"/&gt;
 &lt;/svg&gt;</code></pre>
-          <p>Replace the starter code in the editor with this and press Run. The rectangle is your page background.</p>
+          <p>Replace the starter code in the editor with this, then click Preview. The rectangle is your page background.</p>
         </article>
 
         <article class="step">
@@ -78,7 +78,7 @@
           <p>Put these lines after the background rectangle and before <code>&lt;/svg&gt;</code>. Text uses an <code>x</code> and <code>y</code> position; the y value marks the text baseline.</p>
           <pre><code>&lt;text x="48" y="100" font-size="48"&gt;Your Name&lt;/text&gt;
 &lt;text x="48" y="145" font-size="22" fill="#5f5f59"&gt;Student · Artist · Maker&lt;/text&gt;</code></pre>
-          <p>Change the words to describe yourself. Press Run to see the edits.</p>
+          <p>Change the words to describe yourself, then click Preview to see the edits.</p>
         </article>
 
         <article class="step">
@@ -138,7 +138,7 @@
 
         <article class="step">
           <h3>8. Finish and share</h3>
-          <p>Change the sample name, about text, project cards, colors, and links. Press Run after edits. When you’re happy, save the code as <code>portfolio.svg</code>.</p>
+          <p>Change the sample name, about text, project cards, colors, and links. Click Preview after editing. When you’re happy, save the code as <code>portfolio.svg</code>.</p>
           <p>Open the saved file in a browser. To share it online, publish it with GitHub Pages or another host, then send someone the link.</p>
           <pre><code>&lt;text x="48" y="550" font-size="18" fill="#d2042d"&gt;Thanks for visiting!&lt;/text&gt;</code></pre>
         </article>
@@ -209,7 +209,6 @@
         <div class="editor-controls">
           <button class="editor-tab" type="button" data-mode="code" aria-pressed="true">Code</button>
           <button class="editor-tab" type="button" data-mode="preview" aria-pressed="false">Preview</button>
-        <button class="project-link project-link-primary lesson-run" type="button">Run</button>
         </div>
       </div>
       <div class="code-editor">
@@ -242,10 +241,8 @@
       const result = playground.querySelector('.lesson-preview');
       const codePanel = playground.querySelector('.code-editor');
       const preview = playground.querySelector('iframe');
-      const run = playground.querySelector('.lesson-run');
       const tabs = playground.querySelectorAll('.editor-tab');
       const label = playground.querySelector('label');
-      let hasRun = false;
       code.id = `lesson-code-${index + 1}`;
       code.setAttribute('aria-label', `Step ${index + 1} SVG code`);
       label.htmlFor = code.id;
@@ -266,22 +263,19 @@
         const svg = source.startsWith('<svg')
           ? source
           : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"><rect width="900" height="600" fill="#f7f6f2"/>${source}</svg>`;
-        preview.srcdoc = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}svg{display:block;width:100%;height:auto}</style>${svg}`;
-        hasRun = true;
+        const enlargeText = '<scr' + 'ipt>' +
+          'const sizes=[...document.querySelectorAll("svg text,svg tspan")].map(node=>[node,parseFloat(getComputedStyle(node).fontSize)]);' +
+          'sizes.forEach(([node,size])=>{if(size)node.style.fontSize=(size*1.2)+"px"});' +
+          '</scr' + 'ipt>';
+        preview.srcdoc = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}svg{display:block;width:100%;height:auto}</style>${svg}${enlargeText}`;
         codePanel.hidden = true;
         result.hidden = false;
         tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.mode === 'preview')));
       }
 
-      run.addEventListener('click', showPreview);
       tabs.forEach((tab) => tab.addEventListener('click', () => {
         if (tab.dataset.mode === 'preview') {
-          if (!hasRun) showPreview();
-          else {
-            codePanel.hidden = true;
-            result.hidden = false;
-            tabs.forEach((item) => item.setAttribute('aria-pressed', String(item === tab)));
-          }
+          showPreview();
         } else {
           codePanel.hidden = false;
           result.hidden = true;
