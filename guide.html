@@ -22,8 +22,8 @@
 
   <header class="hero">
     <div class="hero-copy">
-      <h1>Make a Portfolio Website in SVG</h1>
-      <p>A beginner guide you can finish in about 1 hour.</p>
+      <h1>Make a Portfolio in SVG</h1>
+      <p>Build a one-page portfolio from shapes and text. Change the code, run it, and see your page take shape.</p>
     </div>
     <div class="hero-art">
       <img class="guide-art" src="./art/dinos/waving.png" alt="" width="614" height="835">
@@ -33,7 +33,7 @@
 
   <main class="guide-layout">
     <aside class="rail">
-      <p class="rail-count" id="rail-count">1 / 9</p>
+      <p class="rail-count" id="rail-count">1 / 8</p>
       <ol class="rail-list" id="rail-list"></ol>
       <div class="rail-progress" aria-hidden="true"><span id="rail-progress-fill"></span></div>
     </aside>
@@ -41,16 +41,16 @@
     <div class="guide-body">
       <section class="card intro">
         <div class="section-head">
-          <h2>What you will build</h2>
+          <h2>What is SVG?</h2>
           <img class="chip-dino" src="./art/dinos/shapes.png" alt="" width="502" height="378" decoding="async">
         </div>
-        <p>A single SVG file that works as a one-page portfolio: header, about, projects, and contact. No HTML, no frameworks, just SVG plus a little CSS.</p>
-        <p class="tip">Tip: open this guide in one tab and your SVG file in another. Edit, save, refresh.</p>
+        <p>SVG means Scalable Vector Graphics. It describes a picture with shapes and text, so the browser can redraw it sharply at different sizes. Think of the tags as instructions: <code>&lt;rect&gt;</code> draws a rectangle, and <code>&lt;text&gt;</code> writes words. That’s how this portfolio page is built.</p>
+        <p class="tip">The <code>viewBox</code> is the page’s measuring grid. You can edit an SVG in a text editor like a recipe, then open it in a browser to see the result. <a href="https://en.wikipedia.org/wiki/SVG" target="_blank" rel="noopener noreferrer">Read more about SVG</a>.</p>
       </section>
 
       <section class="card steps" id="guide-steps" aria-label="Step-by-step guide">
         <div class="section-head">
-          <h2>Follow the guide step by step</h2>
+          <h2>Build your portfolio step by step</h2>
           <img class="chip-dino" src="./art/dinos/coding.png" alt="" width="256" height="256" decoding="async">
         </div>
 
@@ -58,99 +58,109 @@
           <button class="step-nav-button" id="previous-step" type="button" aria-label="Previous step">
             <span aria-hidden="true">&larr;</span> Previous
           </button>
-          <p id="step-position" aria-live="polite">Step 1 of 9</p>
+          <p id="step-position" aria-live="polite">Step 1 of 8</p>
           <button class="step-nav-button" id="next-step" type="button" aria-label="Next step">
             Next <span aria-hidden="true">&rarr;</span>
           </button>
         </nav>
 
         <article class="step">
-          <h3>1. Create the file</h3>
-          <p>Create a file named <code>portfolio.svg</code>. Start with the SVG root element and a background rectangle.</p>
-          <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" tabindex="0"&gt;
-  &lt;rect width="100%" height="100%" fill="#0f172a"/&gt;
+          <h3>1. Start with a page</h3>
+          <p>An SVG file has an opening and closing <code>&lt;svg&gt;</code> tag. The <code>viewBox</code> gives your page a coordinate space, here 900 units wide and 600 tall.</p>
+          <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"&gt;
+  &lt;rect width="900" height="600" fill="#f7f6f2"/&gt;
 &lt;/svg&gt;</code></pre>
-          <p>The <code>viewBox</code> sets your canvas size. Everything you draw lives inside.</p>
+          <p>Replace the starter code in the editor with this and press Run. The rectangle is your page background.</p>
         </article>
 
         <article class="step">
-          <h3>2. Add a profile image</h3>
-          <p>Place an image next to your name using <code>&lt;image&gt;</code>.</p>
-          <pre><code>&lt;image href="photo.jpg" x="60" y="60" width="80" height="80" clip-path="url(#circle)"/&gt;</code></pre>
-          <p>Use a <code>clipPath</code> to make it round.</p>
+          <h3>2. Add your name</h3>
+          <p>Put these lines after the background rectangle and before <code>&lt;/svg&gt;</code>. Text uses an <code>x</code> and <code>y</code> position; the y value marks the text baseline.</p>
+          <pre><code>&lt;text x="48" y="100" font-size="48"&gt;Your Name&lt;/text&gt;
+&lt;text x="48" y="145" font-size="22" fill="#5f5f59"&gt;Student · Artist · Maker&lt;/text&gt;</code></pre>
+          <p>Change the words to describe yourself. Press Run to see the edits.</p>
         </article>
 
         <article class="step">
-          <h3>3. Add a title</h3>
-          <p>Use <code>&lt;text&gt;</code> for headings. Position with <code>x</code> and <code>y</code>.</p>
-          <pre><code>&lt;text x="60" y="120" font-size="48" fill="#fff" font-weight="bold"&gt;Your Name&lt;/text&gt;
-&lt;text x="60" y="170" font-size="22" fill="#94a3b8"&gt;Frontend Developer&lt;/text&gt;</code></pre>
+          <h3>3. Write an introduction</h3>
+          <p>A rounded rectangle makes a simple section card. Add the rectangle, heading, and sentence as separate SVG elements.</p>
+          <pre><code>&lt;rect x="48" y="190" width="804" height="150" rx="12" fill="white" stroke="#ddddd7"/&gt;
+&lt;text x="72" y="232" font-size="24"&gt;About me&lt;/text&gt;
+&lt;text x="72" y="275" font-size="18" fill="#5f5f59"&gt;I like making small games and drawing.&lt;/text&gt;</code></pre>
+          <p>Change the card’s size with <code>width</code> and <code>height</code>. The <code>rx</code> value rounds its corners.</p>
         </article>
 
         <article class="step">
-          <h3>4. Add an About section</h3>
-          <p>Draw a rounded rectangle as a card, then place text inside.</p>
-          <pre><code>&lt;rect x="60" y="240" width="880" height="200" rx="16" fill="#1e293b"/&gt;
-&lt;text x="90" y="290" font-size="26" fill="#fff" font-weight="bold"&gt;About&lt;/text&gt;
-&lt;text x="90" y="330" font-size="18" fill="#cbd5e1"&gt;I build clean, fast websites with SVG and JavaScript.&lt;/text&gt;</code></pre>
-        </article>
-
-        <article class="step">
-          <h3>5. Add project cards</h3>
-          <p>Repeat a card block for each project. Use <code>&lt;g&gt;</code> to group elements.</p>
-          <pre><code>&lt;g transform="translate(60,500)"&gt;
-  &lt;rect width="420" height="220" rx="16" fill="#1e293b"/&gt;
-  &lt;text x="24" y="48" font-size="22" fill="#fff" font-weight="bold"&gt;Project One&lt;/text&gt;
-  &lt;text x="24" y="84" font-size="16" fill="#94a3b8"&gt;A short description of the project.&lt;/text&gt;
+          <h3>4. Show your projects</h3>
+          <p>Group related shapes with <code>&lt;g&gt;</code>. The group’s <code>transform</code> moves the whole card, so the second one can sit beside the first.</p>
+          <pre><code>&lt;g transform="translate(48 380)"&gt;
+  &lt;rect width="380" height="150" rx="8" fill="white" stroke="#ddddd7"/&gt;
+  &lt;text x="20" y="42" font-size="22"&gt;Pixel Garden&lt;/text&gt;
+  &lt;text x="20" y="78" font-size="16" fill="#5f5f59"&gt;A game about growing tiny plants.&lt;/text&gt;
 &lt;/g&gt;</code></pre>
-          <p>Copy and shift with <code>transform="translate(...)"</code> for the next card.</p>
+          <p>Add a second <code>&lt;g&gt;</code> and change its position and project details.</p>
         </article>
 
         <article class="step">
-          <h3>6. Add contact links</h3>
-          <p>Use <code>&lt;a&gt;</code> with <code>href</code> to make clickable links.</p>
-          <pre><code>&lt;a href="mailto:you@example.com"&gt;
-  &lt;text x="60" y="1300" font-size="20" fill="#38bdf8"&gt;Email me&lt;/text&gt;
-&lt;/a&gt;</code></pre>
+          <h3>5. Add a picture</h3>
+          <p>Add a circle clip in <code>&lt;defs&gt;</code>, then point an <code>&lt;image&gt;</code> at the picture. This example uses an image already in the project.</p>
+          <pre><code>&lt;defs&gt;
+  &lt;clipPath id="portrait"&gt;&lt;circle cx="760" cy="110" r="58"/&gt;&lt;/clipPath&gt;
+&lt;/defs&gt;
+&lt;image href="./art/dinos/future-dino.png" x="702" y="52" width="116" height="116"
+  preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait)"/&gt;</code></pre>
+          <p>In your own portfolio, replace the image path with your file’s name. Keep that picture beside your SVG or update the path.</p>
         </article>
 
         <article class="step">
-          <h3>7. Style with CSS</h3>
-          <p>Embed a <code>&lt;style&gt;</code> block inside the SVG for fonts and hover effects.</p>
+          <h3>6. Add color and spacing</h3>
+          <p>Put a <code>&lt;style&gt;</code> block inside the SVG, near the top. A class lets you style several text elements the same way.</p>
           <pre><code>&lt;style&gt;
-  text { font-family: Arial, sans-serif; }
-  rect { transition: fill 0.2s; }
-  rect:hover { fill: #334155; }
-&lt;/style&gt;</code></pre>
+  text { font-family: Arial, sans-serif; fill: #171717; }
+  .muted { fill: #5f5f59; }
+  .card { fill: white; stroke: #ddddd7; }
+&lt;/style&gt;
+&lt;text class="muted" x="48" y="100"&gt;This text uses the muted style.&lt;/text&gt;</code></pre>
+          <p>Add <code>class="muted"</code> to text that should be softer. Try changing the accent color to one you like.</p>
         </article>
 
         <article class="step">
-          <h3>8. Run and check</h3>
-          <p>Open the file in your browser. Adjust colors, fonts, and sizes until it looks right.</p>
+          <h3>7. Make your links work</h3>
+          <p>Wrap text in an SVG <code>&lt;a&gt;</code> element to make it clickable. Use a real URL or your email address.</p>
+          <pre><code>&lt;a href="https://github.com/your-name"&gt;
+  &lt;text x="48" y="570" font-size="18" fill="#d2042d"&gt;GitHub&lt;/text&gt;
+&lt;/a&gt;
+&lt;a href="mailto:you@example.com"&gt;
+  &lt;text x="150" y="570" font-size="18" fill="#d2042d"&gt;Email me&lt;/text&gt;
+&lt;/a&gt;</code></pre>
+          <p>Change both example addresses to your own. Click the links in your browser to check them.</p>
         </article>
 
         <article class="step">
-          <h3>9. Share your portfolio</h3>
-          <p>Save your finished <code>portfolio.svg</code> and publish it with GitHub Pages or another web host. Share the link so people can view your work, and submit your project to the SVG YSWS.</p>
+          <h3>8. Finish and share</h3>
+          <p>Change the sample name, about text, project cards, colors, and links. Press Run after edits. When you’re happy, save the code as <code>portfolio.svg</code>.</p>
+          <p>Open the saved file in a browser. To share it online, publish it with GitHub Pages or another host, then send someone the link.</p>
+          <pre><code>&lt;text x="48" y="550" font-size="18" fill="#d2042d"&gt;Thanks for visiting!&lt;/text&gt;</code></pre>
         </article>
+
       </section>
 
       <section class="card demo">
         <div class="section-head">
-          <h2>Explore a finished example</h2>
+          <h2>See a finished portfolio</h2>
           <img class="chip-dino" src="./art/dinos/winning.png" alt="" width="677" height="490" decoding="async">
         </div>
-        <p class="demo-intro">See a complete portfolio made as an SVG, or browse its source code for ideas.</p>
+        <p class="demo-intro">Open Jazil’s example to see a complete portfolio in SVG. Look for its sections, links, and image, then borrow an idea for your own.</p>
         <div class="project-links">
-          <a class="project-link project-link-primary" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer">View the live demo</a>
-          <a class="project-link" href="https://github.com/JazilJafar/portfolio-in-svg" target="_blank" rel="noopener noreferrer">Browse the GitHub repository</a>
+          <a class="project-link project-link-primary" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer">View the portfolio</a>
+          <a class="project-link" href="https://github.com/JazilJafar/portfolio-in-svg" target="_blank" rel="noopener noreferrer">Browse its code</a>
         </div>
       </section>
 
       <section class="card idea-callout">
         <div class="idea-copy">
-          <h2>Another cool idea: make a star-collecting game</h2>
-          <p>Draw a character and stars in your SVG, then add your own interactions, score counter, and obstacles to turn it into a game.</p>
+          <h2>Make the page feel like you</h2>
+          <p>Add a favorite color, a project you’re proud of, or a small drawing. Keep the text short and make sure each link goes somewhere useful.</p>
         </div>
         <img class="callout-art" src="./art/dinos/party.png" alt="" width="659" height="503" decoding="async">
       </section>
@@ -162,10 +172,10 @@
         </div>
         <ul>
           <li>File opens in browser</li>
-          <li>Title and about visible</li>
-          <li>At least 2 project cards</li>
-          <li>Contact link works</li>
-          <li>Looks good on your screen</li>
+          <li>Name and introduction are yours</li>
+          <li>Projects are easy to understand</li>
+          <li>Image and links open correctly</li>
+          <li>Portfolio opens in a browser</li>
         </ul>
       </section>
 
@@ -192,7 +202,95 @@
     <p>SVG YSWS — build stuff, get stuff.</p>
   </footer>
 
+  <template id="lesson-playground-template">
+    <div class="lesson-playground">
+      <div class="editor-toolbar">
+        <label class="editor-label">Try this code</label>
+        <div class="editor-controls">
+          <button class="editor-tab" type="button" data-mode="code" aria-pressed="true">Code</button>
+          <button class="editor-tab" type="button" data-mode="preview" aria-pressed="false">Preview</button>
+        <button class="project-link project-link-primary lesson-run" type="button">Run</button>
+        </div>
+      </div>
+      <div class="code-editor">
+        <pre class="lesson-highlight" aria-hidden="true"></pre>
+        <textarea class="lesson-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="soft"></textarea>
+      </div>
+      <div class="lesson-preview" hidden>
+        <iframe title="SVG code preview" sandbox="allow-scripts"></iframe>
+      </div>
+    </div>
+  </template>
+
   <script>
+    function highlightSvg(code) {
+      const escaped = code.replace(/[&<>"]/g, (character) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
+      })[character]);
+      return escaped.replace(/(&lt;\/?[\w:-]+)|([\w:-]+(?==))|(&quot;.*?&quot;)|\/?&gt;/g,
+        (token, tag, attribute, value) => `<span class="${tag ? 'code-tag' : attribute ? 'code-attr' : value ? 'code-value' : 'code-punctuation'}">${token}</span>`);
+    }
+
+    const playgroundTemplate = document.getElementById('lesson-playground-template');
+    document.querySelectorAll('.steps .step').forEach((step, index) => {
+      const sample = step.querySelector('pre code');
+      if (!sample || !playgroundTemplate) return;
+
+      const playground = playgroundTemplate.content.firstElementChild.cloneNode(true);
+      const code = playground.querySelector('.lesson-code');
+      const highlight = playground.querySelector('.lesson-highlight');
+      const result = playground.querySelector('.lesson-preview');
+      const codePanel = playground.querySelector('.code-editor');
+      const preview = playground.querySelector('iframe');
+      const run = playground.querySelector('.lesson-run');
+      const tabs = playground.querySelectorAll('.editor-tab');
+      const label = playground.querySelector('label');
+      let hasRun = false;
+      code.id = `lesson-code-${index + 1}`;
+      code.setAttribute('aria-label', `Step ${index + 1} SVG code`);
+      label.htmlFor = code.id;
+      code.value = sample.textContent;
+      sample.closest('pre').replaceWith(playground);
+
+      function updateHighlight() {
+        highlight.innerHTML = highlightSvg(code.value);
+      }
+
+      code.addEventListener('input', updateHighlight);
+      code.addEventListener('scroll', () => {
+        highlight.scrollTop = code.scrollTop;
+        highlight.scrollLeft = code.scrollLeft;
+      });
+      function showPreview() {
+        const source = code.value.trim();
+        const svg = source.startsWith('<svg')
+          ? source
+          : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"><rect width="900" height="600" fill="#f7f6f2"/>${source}</svg>`;
+        preview.srcdoc = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}svg{display:block;width:100%;height:auto}</style>${svg}`;
+        hasRun = true;
+        codePanel.hidden = true;
+        result.hidden = false;
+        tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.mode === 'preview')));
+      }
+
+      run.addEventListener('click', showPreview);
+      tabs.forEach((tab) => tab.addEventListener('click', () => {
+        if (tab.dataset.mode === 'preview') {
+          if (!hasRun) showPreview();
+          else {
+            codePanel.hidden = true;
+            result.hidden = false;
+            tabs.forEach((item) => item.setAttribute('aria-pressed', String(item === tab)));
+          }
+        } else {
+          codePanel.hidden = false;
+          result.hidden = true;
+          tabs.forEach((item) => item.setAttribute('aria-pressed', String(item === tab)));
+        }
+      }));
+      updateHighlight();
+    });
+
     const guideSteps = Array.from(document.querySelectorAll('.steps .step'));
     const stepNavigation = document.getElementById('step-navigation');
     const previousStep = document.getElementById('previous-step');
