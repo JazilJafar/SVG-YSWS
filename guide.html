@@ -215,9 +215,7 @@
         <pre class="lesson-highlight" aria-hidden="true"></pre>
         <textarea class="lesson-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="soft"></textarea>
       </div>
-      <div class="lesson-preview" hidden>
-        <iframe title="SVG code preview" sandbox="allow-scripts"></iframe>
-      </div>
+      <div class="lesson-preview" hidden></div>
     </div>
   </template>
 
@@ -240,7 +238,6 @@
       const highlight = playground.querySelector('.lesson-highlight');
       const result = playground.querySelector('.lesson-preview');
       const codePanel = playground.querySelector('.code-editor');
-      const preview = playground.querySelector('iframe');
       const tabs = playground.querySelectorAll('.editor-tab');
       const label = playground.querySelector('label');
       code.id = `lesson-code-${index + 1}`;
@@ -259,6 +256,9 @@
         highlight.scrollLeft = code.scrollLeft;
       });
       function showPreview() {
+        const preview = document.createElement('iframe');
+        preview.title = 'SVG code preview';
+        preview.setAttribute('sandbox', 'allow-scripts');
         const source = code.value.trim();
         const svg = source.startsWith('<svg')
           ? source
@@ -270,6 +270,7 @@
         preview.srcdoc = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}svg{display:block;width:100%;height:auto}</style>${svg}${enlargeText}`;
         codePanel.hidden = true;
         result.hidden = false;
+        result.replaceChildren(preview);
         tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.mode === 'preview')));
       }
 

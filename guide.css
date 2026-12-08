@@ -516,7 +516,7 @@ h2 {
   font-size: .88em;
 }
 
-.step pre {
+.step > pre {
   grid-column: 2;
   grid-row: 1 / span 6;
   margin: 0;
