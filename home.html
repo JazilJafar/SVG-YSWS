@@ -1501,7 +1501,7 @@
     <section class="panel" id="dashboard-welcome">
       <div>
         <h2>Made something cool</h2>
-        <p class="panel-intro">Link Hackatime to choose from your tracked projects and hours. You can skip this and link later.</p>
+        <p class="panel-intro">Link Hackatime and choose a project before submitting.</p>
         <p class="hackatime-status" id="hackatime-welcome-status" role="status" aria-live="polite">Checking Hackatime connection...</p>
         <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
       </div>
@@ -1583,9 +1583,9 @@
           <input id="project-demo" name="demoUrl" type="url" placeholder="https://...">
         </div>
         <div class="field full hackatime-field">
-          <label for="hackatime-project">Hackatime project <span>(optional)</span></label>
+          <label for="hackatime-project">Hackatime project <span>(required)</span></label>
           <div class="hackatime-controls">
-            <select id="hackatime-project" name="hackatimeProject" aria-describedby="hackatime-status" disabled>
+            <select id="hackatime-project" name="hackatimeProject" aria-describedby="hackatime-status" required disabled>
               <option value="">Connect Hackatime to load your projects</option>
             </select>
             <button class="secondary-button" id="link-hackatime-form" type="button" hidden>Link Hackatime</button>
@@ -1909,8 +1909,12 @@
             ? `Saved: ${formatHackatimeHours(selectedHackatimeSeconds)} hours tracked for ${selectedHackatimeProject}.`
             : `Saved project: ${selectedHackatimeProject}. Load projects to retrieve its tracked hours.`
           : hackatimeLinked
-            ? 'Select a Hackatime project to add its tracked hours.'
-            : 'Connect Hackatime to import your projects and tracked hours.';
+            ? availableHackatimeProjects.length
+              ? 'Select a Hackatime project before submitting.'
+              : 'No active Hackatime projects found. Start tracking one, then refresh projects.'
+            : hackatimeConfigured
+              ? 'Connect Hackatime to choose a project before submitting.'
+              : 'Hackatime linking is not configured yet. Ask the site owner to finish the setup.';
         projectScreenshot.value = '';
         updateProjectScreenshotName();
         editorHeading.textContent = draft.projectName ? 'Edit project draft' : 'New project draft';
@@ -2053,9 +2057,11 @@
           } else if (availableHackatimeProjects.length) {
             hackatimeStatus.textContent = `${availableHackatimeProjects.length} projects loaded. Choose one to see tracked hours.`;
           } else {
-            hackatimeStatus.textContent = 'No active Hackatime projects were found.';
+            hackatimeStatus.textContent = 'No active Hackatime projects found. Start tracking one, then refresh projects.';
           }
-          hackatimeWelcomeStatus.textContent = 'Hackatime is linked. Select a project while creating a draft to add its hours and language details.';
+          hackatimeWelcomeStatus.textContent = availableHackatimeProjects.length
+            ? 'Hackatime is linked. Select a project before submitting to include its hours and language details.'
+            : 'No active Hackatime projects found. Start tracking one, then refresh before submitting.';
         } catch (error) {
           console.error('Unable to load Hackatime projects:', error);
           hackatimeStatus.textContent = error instanceof Error
@@ -2087,17 +2093,17 @@
           if (!hackatimeLinked) {
             const resultCode = callbackParams.get('hackatime');
             const message = resultCode === 'denied'
-              ? 'Hackatime was not linked. You can connect it any time.'
+              ? 'Hackatime was not linked. Link it before submitting.'
               : resultCode === 'state' || resultCode === 'error'
                 ? 'Hackatime could not be linked. Please try again.'
-                : 'Link Hackatime to choose from your tracked projects. You can skip this for now.';
+                : 'Link Hackatime and choose a project before submitting.';
             setHackatimeMessage(message);
             return;
           }
 
           setHackatimeMessage(callbackParams.get('hackatime') === 'linked'
             ? 'Hackatime linked successfully. Loading your projects...'
-            : 'Hackatime is linked. Select a project while creating a draft.');
+            : 'Hackatime is linked. Select a project before submitting.');
           await loadHackatimeProjects();
         } catch (error) {
           console.error('Unable to check Hackatime connection:', error);
@@ -2136,7 +2142,7 @@
         }
         hackatimeStatus.textContent = selected
           ? hackatimeProjectSummary(selected)
-          : 'Optional: select a Hackatime project to add its tracked hours.';
+          : 'Select a Hackatime project before submitting.';
       });
       linkHackatimeButtons.forEach((button) => {
         button.addEventListener('click', connectHackatime);
@@ -2171,6 +2177,31 @@
 
       projectForm.addEventListener('submit', (event) => {
         event.preventDefault();
+        if (!hackatimeConfigured) {
+          hackatimeStatus.textContent = 'Hackatime linking is not configured yet. Ask the site owner to finish the setup.';
+          return;
+        }
+        if (!hackatimeLinked) {
+          hackatimeStatus.textContent = 'Link Hackatime and choose a project before submitting.';
+          linkHackatimeButtons.find((button) => !button.hidden)?.focus();
+          return;
+        }
+
+        const selectedProject = availableHackatimeProjects.find(
+          (project) => project.name === hackatimeProject.value
+        );
+        if (!selectedProject) {
+          hackatimeStatus.textContent = availableHackatimeProjects.length
+            ? 'Choose a Hackatime project before submitting.'
+            : 'No active Hackatime projects found. Start tracking one, then refresh projects.';
+          hackatimeProject.focus();
+          return;
+        }
+
+        selectedHackatimeProject = selectedProject.name;
+        selectedHackatimeSeconds = selectedProject.total_seconds;
+        selectedHackatimeLanguages = selectedProject.languages;
+        selectedHackatimeRepoUrl = selectedProject.repo_url || '';
         if (!saveCurrentDraft()) return;
         window.location.assign('https://forms.hackclub.com/');
       });

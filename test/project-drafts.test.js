@@ -6,6 +6,8 @@ const vm = require('node:vm');
 class Element {
   constructor() {
     this.hidden = false;
+    this.disabled = false;
+    this.required = false;
     this.value = '';
     this.textContent = '';
     this.dataset = {};
@@ -35,6 +37,10 @@ class Element {
   }
 
   focus() {}
+
+  querySelector(selector) {
+    return selector === 'h3' ? new Element() : null;
+  }
 }
 
 async function createDashboard(
@@ -55,6 +61,8 @@ async function createDashboard(
     const element = new Element();
     element.id = id;
     element.hidden = /\bhidden(?:\s|=|$)/.test(attributes);
+    element.disabled = /\bdisabled(?:\s|=|$)/.test(attributes);
+    element.required = /\brequired(?:\s|=|$)/.test(attributes);
     elements.set(id, element);
   }
 
@@ -122,6 +130,7 @@ test('project drafts can be created, reopened, edited, and kept separately', asy
   const draftList = elements.get('draft-list');
 
   create.click();
+  elements.get('start-scratch').click();
   assert.equal(form.hidden, false);
   elements.get('project-name').value = 'First project';
   elements.get('project-description').value = 'First description';
@@ -129,6 +138,7 @@ test('project drafts can be created, reopened, edited, and kept separately', asy
   assert.equal(draftList.children.length, 1);
 
   create.click();
+  elements.get('start-scratch').click();
   elements.get('project-name').value = 'Second project';
   elements.get('project-description').value = 'Second description';
   save.click();
@@ -167,6 +177,7 @@ test('draft deletion requires confirmation and updates saved drafts', async () =
     }
   );
   elements.get('create-project').click();
+  elements.get('start-scratch').click();
   elements.get('project-name').value = 'Temporary draft';
   elements.get('project-description').value = 'Draft to delete.';
   elements.get('save-draft').click();
@@ -196,6 +207,7 @@ test('image picker shows the selected filename and clears it for a new draft', a
 
   screenshot.files = [];
   elements.get('create-project').click();
+  elements.get('start-scratch').click();
   assert.equal(screenshot.value, '');
   assert.equal(screenshotName.textContent, 'No image selected');
 });
@@ -212,6 +224,7 @@ test('linked Hackatime projects show details and save with a draft', async () =>
     },
   ], true);
   elements.get('create-project').click();
+  elements.get('start-scratch').click();
   elements.get('project-description').value = 'A game made with SVG.';
 
   const projectSelect = elements.get('hackatime-project');
@@ -239,10 +252,81 @@ test('linked Hackatime projects show details and save with a draft', async () =>
   assert.match(elements.get('hackatime-status').textContent, /Saved: 2\.0 hours tracked/);
 });
 
-test('individual dashboard offers an optional Hackatime link', async () => {
+test('project submission cannot skip Hackatime linking', async () => {
+  const { elements, locations } = await createDashboard();
+  const projectForm = elements.get('project-form');
+  const hackatimeProject = elements.get('hackatime-project');
+
+  assert.equal(hackatimeProject.required, true);
+  elements.get('create-project').click();
+  elements.get('start-scratch').click();
+  projectForm.listeners.submit({ preventDefault() {} });
+
+  assert.deepEqual(locations, []);
+  assert.match(
+    elements.get('hackatime-status').textContent,
+    /Link Hackatime and choose a project before submitting/
+  );
+});
+
+test('project submission explains when no active Hackatime projects are available', async () => {
+  const { elements, locations } = await createDashboard(true, [], true);
+  const projectForm = elements.get('project-form');
+
+  elements.get('create-project').click();
+  elements.get('start-scratch').click();
+  elements.get('project-name').value = 'SVG game';
+  elements.get('project-description').value = 'A game made with SVG.';
+  projectForm.listeners.submit({ preventDefault() {} });
+
+  assert.deepEqual(locations, []);
+  assert.match(
+    elements.get('hackatime-status').textContent,
+    /No active Hackatime projects found\. Start tracking one, then refresh projects/
+  );
+});
+
+test('project submission requires an active Hackatime project', async () => {
+  const { elements, locations, stored } = await createDashboard(true, [
+    {
+      name: 'svg-game',
+      total_seconds: 7200,
+      languages: ['SVG'],
+      archived: false,
+      most_recent_heartbeat: '2026-12-01T10:00:00Z',
+      repo_url: 'https://github.com/example/svg-game',
+    },
+  ], true);
+  const projectForm = elements.get('project-form');
+  const hackatimeProject = elements.get('hackatime-project');
+
+  elements.get('create-project').click();
+  elements.get('start-scratch').click();
+  elements.get('project-name').value = 'SVG game';
+  elements.get('project-description').value = 'A game made with SVG.';
+  projectForm.listeners.submit({ preventDefault() {} });
+
+  assert.deepEqual(locations, []);
+  assert.match(
+    elements.get('hackatime-status').textContent,
+    /Choose a Hackatime project before submitting/
+  );
+
+  hackatimeProject.value = 'svg-game';
+  hackatimeProject.listeners.change();
+  projectForm.listeners.submit({ preventDefault() {} });
+
+  assert.deepEqual(locations, ['https://forms.hackclub.com/']);
+  const draft = JSON.parse(stored.get('svg-ysws-project-drafts'))[0];
+  assert.equal(draft.hackatimeProject, 'svg-game');
+  assert.equal(draft.hackatimeSeconds, 7200);
+});
+
+test('individual dashboard can link Hackatime from a draft', async () => {
   const { elements, locations, stored } = await createDashboard(true);
   assert.equal(elements.get('link-hackatime').hidden, false);
   elements.get('create-project').click();
+  elements.get('start-scratch').click();
   elements.get('project-name').value = 'My draft';
   elements.get('project-description').value = 'Draft before linking.';
   elements.get('link-hackatime-form').click();
