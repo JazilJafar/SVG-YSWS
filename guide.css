@@ -1002,36 +1002,6 @@ footer {
   .ship-dino {
     display: none;
   }
-
-  .step-navigation {
-    gap: 6px;
-  }
-
-  .step-nav-button {
-    white-space: nowrap;
-  }
-
-  #step-position {
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
-}
-
-@media (max-width: 360px) {
-  .step-navigation {
-    gap: 4px;
-    padding: 7px;
-  }
-
-  .step-nav-button {
-    gap: 3px;
-    padding: 7px 6px;
-    font-size: 10px;
-  }
-
-  #step-position {
-    font-size: 11px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
