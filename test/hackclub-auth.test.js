@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
+const fs = require('node:fs');
 const test = require('node:test');
 const {
   createSessionCookie,
@@ -12,6 +13,13 @@ const authLogin = require('../api/auth/login');
 const authCallback = require('../api/auth/callback');
 const authSession = require('../api/auth/session');
 const protectedHome = require('../api/home');
+
+test('the signed-in dashboard invites users to the SVG YSWS Slack channel', () => {
+  const dashboard = fs.readFileSync(require.resolve('../home.html'), 'utf8');
+
+  assert.match(dashboard, /https:\/\/hackclub\.enterprise\.slack\.com\/archives\/C0CL2GAQVU5/);
+  assert.match(dashboard, /Join the Slack channel/);
+});
 
 test('signed OAuth state is accepted only for its matching state value', () => {
   const secret = 'test-secret';
