@@ -839,6 +839,29 @@
         width: min(100% - 28px, 1120px);
       }
 
+      .brand {
+        flex: 0 0 auto;
+        gap: 8px;
+        white-space: nowrap;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+      }
+
+      .account-name {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 118px);
+        overflow-wrap: anywhere;
+        text-align: right;
+        text-overflow: clip;
+        white-space: normal;
+        font-size: 14px;
+        line-height: 1.35;
+      }
+
       .project-form {
         grid-template-columns: 1fr;
       }

@@ -158,12 +158,30 @@
       }
 
       header {
-        align-items: flex-start;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .brand {
+        flex: 0 0 auto;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+        margin-right: 4px;
       }
 
       .back-link {
-        padding-top: 10px;
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 118px);
+        padding-top: 0;
         text-align: right;
+        font-size: 11px;
+        white-space: nowrap;
       }
     }
     /* ---- hand-drawn art ---- */

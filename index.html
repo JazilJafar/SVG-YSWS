@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Build a game, website, or piece of art with SVG and JavaScript. A Hack Club program for learning by making.">
+  <meta name="description" content="Build an interactive website, app, game, or something of your own with SVG. A Hack Club program for learning by making.">
   <meta name="keywords" content="SVG, YSWS, Hack Club">
   <meta name="author" content="Jazil and PianoMan0">
   <title>SVG YSWS</title>
@@ -462,60 +462,13 @@
       margin-bottom: 24px;
     }
 
-    .info-heading .eyebrow {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .info-heading h2 {
-      margin: 8px 0;
-      color: var(--accent);
-      font-size: clamp(30px, 5vw, 46px);
-      letter-spacing: -.045em;
-    }
-
     .info-heading p {
       color: var(--secondary);
       line-height: 1.65;
     }
 
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .how-step,
-    .faq-item {
-      border: 1px solid rgba(89, 57, 61, .14);
-      border-radius: 16px;
-      background: rgba(255, 253, 247, .78);
-      box-shadow: 0 12px 30px rgba(23, 23, 23, .06);
-    }
-
-    .how-step {
-      overflow: hidden;
-    }
-
-    .how-step img {
-      display: block;
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      background: var(--background);
-    }
-
-    .how-step img.uploaded-illustration {
-      object-fit: contain;
-      background: #FDFAF1;
-    }
-
     .step-image {
       margin: 0;
-      background: #FDFAF1;
     }
 
     .image-credit {
@@ -531,18 +484,6 @@
       text-underline-offset: 2px;
     }
 
-    .how-step-copy {
-      padding: 18px;
-    }
-
-    .step-number {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
     .how-step h3 {
       margin: 6px 0;
       color: var(--text);
@@ -554,27 +495,6 @@
       color: var(--secondary);
       font-size: 14px;
       line-height: 1.6;
-    }
-
-    .faq-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .faq-item {
-      padding: 18px 20px;
-    }
-
-    .faq-item h3 {
-      margin-bottom: 5px;
-      color: var(--accent);
-      font-size: 17px;
-    }
-
-    @media(max-width: 900px) {
-      .steps-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
     }
 
     .handheld {
@@ -707,13 +627,6 @@
       background: var(--accent-hover);
     }
 
-    .how-step img.uploaded-illustration {
-      object-fit: contain;
-      padding: 14px 18px;
-      background: transparent;
-      mix-blend-mode: multiply;
-    }
-
     .hero-actions,
     .club-actions {
       gap: 18px;
@@ -753,13 +666,6 @@
       letter-spacing: -0.03em;
     }
 
-    .info-heading h2 {
-      font-size: clamp(26px, 3.6vw, 34px);
-      letter-spacing: -0.025em;
-    }
-
-    .how-step,
-    .faq-item,
     .shop-item,
     .individual-note,
     .description,
@@ -807,89 +713,166 @@
       padding-top: 18px;
     }
 
-    .info-section {
-      display: grid;
-      grid-template-columns: minmax(170px, .65fr) 2fr;
-      column-gap: clamp(24px, 6vw, 80px);
-      align-items: start;
-      margin-top: 52px;
+    .process-section {
+      display: block;
+      margin-top: 44px;
     }
 
-    .info-heading {
-      margin: 0;
+    .process-section .info-heading {
+      max-width: none;
+      margin-bottom: 22px;
     }
 
     .info-heading h2 {
-      margin: 0 0 10px;
+      margin: 0;
       color: var(--text);
       font-size: clamp(24px, 3vw, 34px);
       letter-spacing: -.04em;
     }
 
     .info-heading p {
-      max-width: 200px;
+      max-width: 380px;
+      color: var(--secondary);
       font-size: 14px;
+      line-height: 1.6;
     }
 
     .steps-grid {
-      display: block;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps-grid::before {
+      position: absolute;
+      top: 18px;
+      right: 12.5%;
+      left: 12.5%;
+      height: 1px;
+      background: repeating-linear-gradient(to right, var(--accent) 0 6px, transparent 6px 12px);
+      content: "";
     }
 
     .how-step {
-      display: grid;
-      grid-template-columns: 58px minmax(0, 1fr);
-      gap: 0 18px;
-      align-items: center;
-      padding: 15px 0;
-      border: 0;
-      border-top: 1px solid var(--border);
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-      overflow: visible;
+      position: relative;
+      min-width: 0;
+      padding: 52px 20px 0;
     }
 
     .step-image {
-      grid-row: span 2;
-      width: 54px;
-      height: 54px;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
       background: transparent;
     }
 
     .how-step img.uploaded-illustration {
       width: 100%;
       height: 100%;
-      padding: 3px;
+      padding: 0;
       background: transparent;
       mix-blend-mode: multiply;
+      object-fit: contain;
     }
 
     .how-step-copy {
       padding: 0;
     }
 
+    .step-number {
+      position: absolute;
+      top: 0;
+      left: calc(50% - 18px);
+      z-index: 1;
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      background: var(--background);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
     .how-step h3 {
-      margin: 1px 0 3px;
+      margin: 0 0 7px;
       font-size: 17px;
     }
 
     .how-step p {
-      max-width: 580px;
+      max-width: 30ch;
+    }
+
+    .faq-section {
+      margin-top: 56px;
+    }
+
+    .faq-section .info-heading {
+      margin: 0;
+    }
+
+    .faq-section .info-heading p {
+      margin-top: 10px;
     }
 
     .faq-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 28px;
+      display: block;
     }
 
     .faq-item {
-      display: block;
-      padding: 14px 0;
+      padding: 0;
       border: 0;
       border-top: 1px solid var(--border);
       border-radius: 0;
       background: transparent;
       box-shadow: none;
+    }
+
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      flex: 0 0 auto;
+      color: var(--accent);
+      content: "+";
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item[open] summary {
+      color: var(--accent);
+    }
+
+    .faq-item p {
+      max-width: 620px;
+      margin: 0 0 18px;
+      padding: 2px 28px 2px 14px;
+      border-left: 2px solid var(--accent);
     }
 
     .hero-actions .gallery-link {
@@ -920,16 +903,36 @@
         row-gap: 18px;
       }
 
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps-grid::before {
+        display: none;
+      }
+
+      .how-step {
+        padding: 18px 20px 18px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .step-number {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        margin-bottom: 12px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
       .info-heading {
         position: static;
       }
 
       .info-heading p {
         max-width: none;
-      }
-
-      .faq-list {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -955,6 +958,54 @@
 
       .info-section {
         margin-top: 40px;
+      }
+
+      .process-section .info-heading {
+        display: block;
+      }
+
+      .process-section .info-heading p {
+        margin-top: 10px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+        padding-left: 18px;
+      }
+
+      .steps-grid::before {
+        top: 18px;
+        right: auto;
+        bottom: 24px;
+        left: 0;
+        display: block;
+        width: 1px;
+        height: auto;
+        background: repeating-linear-gradient(to bottom, var(--accent) 0 6px, transparent 6px 12px);
+      }
+
+      .how-step {
+        padding: 0 0 24px 38px;
+        border: 0;
+      }
+
+      .step-number {
+        position: absolute;
+        top: 0;
+        left: -18px;
+        display: grid;
+        width: 36px;
+        height: 36px;
+        margin: 0;
+        border: 1px solid var(--accent);
+        border-radius: 50%;
+        background: var(--background);
+      }
+
+      .step-image {
+        width: 72px;
+        height: 72px;
+        margin: 0 0 10px;
       }
     }
 
@@ -992,7 +1043,7 @@
         <div class="content">
           <h1>Build it.<br><span>Make it yours.</span></h1>
           <p class="description">
-            Use SVG and JavaScript to build an interactive project: a website, an app, a game, or something of your own.
+            Use SVG to make a website, app, game, or something of your own.
           </p>
           <p class="auth-message" id="auth-message" role="status" hidden>
             We couldn't verify access. Try signing in again with Hack Club Auth.
@@ -1023,84 +1074,84 @@
           </div>
       </section>
 
-      <section class="info-section" aria-labelledby="how-it-works-heading">
+      <section class="info-section process-section" aria-labelledby="how-it-works-heading">
         <div class="info-heading">
-          <h2 id="how-it-works-heading">From idea to ship</h2>
-          <p>Build a project with SVG and JavaScript, then ship it.</p>
+          <h2 id="how-it-works-heading">What happens next</h2>
         </div>
-        <div class="steps-grid">
-          <article class="how-step">
+        <ol class="steps-grid">
+          <li class="how-step">
             <figure class="step-image">
               <img class="uploaded-illustration" src="./art/dinos/idea-dino.png" alt="" width="299" height="416" loading="lazy" decoding="async">
             </figure>
             <div class="how-step-copy">
-              <span class="step-number">Step 1</span>
+              <span class="step-number" aria-hidden="true">01</span>
               <h3>Find an idea</h3>
               <p>Choose a project you're excited to make: a website, an app, a game, or something else.</p>
             </div>
-          </article>
-          <article class="how-step">
+          </li>
+          <li class="how-step">
             <figure class="step-image">
               <img class="uploaded-illustration" src="./art/dinos/coding.png" alt="" width="256" height="256" loading="lazy" decoding="async">
             </figure>
             <div class="how-step-copy">
-              <span class="step-number">Step 2</span>
+              <span class="step-number" aria-hidden="true">02</span>
               <h3>Build your project</h3>
-              <p>Use SVG and JavaScript to bring your idea to life. Make it your own, experiment, and ask the community for help if you get stuck.</p>
+              <p>Use SVG to bring your idea to life. Make it your own, experiment, and ask the community for help if you get stuck.</p>
             </div>
-          </article>
-          <article class="how-step">
+          </li>
+          <li class="how-step">
             <figure class="step-image">
               <img class="uploaded-illustration" src="./art/dinos/rocket.png" alt="" width="256" height="256" loading="lazy" decoding="async">
             </figure>
             <div class="how-step-copy">
-              <span class="step-number">Step 3</span>
+              <span class="step-number" aria-hidden="true">03</span>
               <h3>Ship and submit</h3>
               <p>Publish your finished project, then submit it for review through the right Hack Club program.</p>
             </div>
-          </article>
-          <article class="how-step">
+          </li>
+          <li class="how-step">
             <figure class="step-image">
               <img class="uploaded-illustration" src="./art/dinos/winning.png" alt="" width="677" height="490" loading="lazy" decoding="async">
             </figure>
             <div class="how-step-copy">
-              <span class="step-number">Step 4</span>
+              <span class="step-number" aria-hidden="true">04</span>
               <h3>Earn rewards</h3>
               <p>Once your work is reviewed and approved, earn rewards according to whether you are participating individually or with a club.</p>
             </div>
-          </article>
-        </div>
+          </li>
+        </ol>
       </section>
 
-      <section class="info-section" aria-labelledby="faq-heading">
+      <section class="info-section faq-section" aria-labelledby="faq-heading">
         <div class="info-heading">
-          <h2 id="faq-heading">A few questions</h2>
+          <h2 id="faq-heading">Before you start</h2>
+          <p>Eligibility, projects, and rewards.</p>
         </div>
         <div class="faq-list">
-          <article class="faq-item">
-            <h3>Who can participate?</h3>
+          <details class="faq-item" open>
+            <summary>Who can participate?</summary>
             <p>Teens aged 13–18 who complete Hack Club Auth verification can participate.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Do I need experience?</h3>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need experience?</summary>
             <p>No. Beginners are welcome. Other teens in the community are happy to help on Slack, and you can learn as you build.</p>
-          </article>
-          <article class="faq-item">
-            <h3>How do rewards work?</h3>
+          </details>
+          <details class="faq-item">
+            <summary>How do rewards work?</summary>
             <p>Individual participants earn stamps, while clubs earn Club Coins. Approved rewards can be used to get items from the shop.</p>
-          </article>
-          <article class="faq-item">
-            <h3>What counts as a project?</h3>
-            <p>An interactive project made with SVG and JavaScript, such as a website, an app, or a game.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Can I use AI?</h3>
+          </details>
+          <details class="faq-item">
+            <summary>What counts as a project?</summary>
+            <p>An interactive project built with SVG, such as a website, an app, or a game.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I use AI?</summary>
             <p>AI tools may help with debugging and learning. AI-assisted work must be no more than 20% of your project; you should create at least 80% of the code and design yourself.</p>
-          </article>
-          <article class="faq-item">
-            <h3>Who runs SVG YSWS?</h3>
+          </details>
+          <details class="faq-item">
+            <summary>Who runs SVG YSWS?</summary>
             <p>The program is run by teens in Hack Club, with funding provided by Hack Club.</p>
-          </article>
+          </details>
         </div>
       </section>
     </div>
