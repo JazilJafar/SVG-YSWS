@@ -122,6 +122,14 @@
       padding: 22px 0;
     }
 
+    .account-name {
+      max-width: 60%;
+      overflow: hidden;
+      color: var(--muted);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .brand {
       display: inline-flex;
       align-items: center;
@@ -831,6 +839,29 @@
         width: min(100% - 28px, 1120px);
       }
 
+      .brand {
+        flex: 0 0 auto;
+        gap: 8px;
+        white-space: nowrap;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+      }
+
+      .account-name {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 118px);
+        overflow-wrap: anywhere;
+        text-align: right;
+        text-overflow: clip;
+        white-space: normal;
+        font-size: 14px;
+        line-height: 1.35;
+      }
+
       .project-form {
         grid-template-columns: 1fr;
       }
@@ -1426,7 +1457,7 @@
     <span class="eyebrow">Hack Club Auth</span>
     <h1>Check project access</h1>
     <p id="auth-gate-message" role="status" aria-live="polite">Checking your eligibility...</p>
-    <a class="submit-button" href="https://svg-ysws.vercel.app/api/auth/login?next=home">Sign in with HC</a>
+    <a class="submit-button" href="/api/auth/login?next=home">Sign in with HC</a>
     <a class="back-link" href="./index.html">Back</a>
     <img class="gate-dino" src="./art/dinos/confused.png" alt="" width="197" height="141">
   </main>
@@ -1437,17 +1468,14 @@
       <img src="./logo.png" alt="">
       <span>SVG YSWS</span>
     </a>
+    <span class="account-name" id="dashboard-name" hidden></span>
   </header>
 
   <main class="container">
     <section class="hero">
-      <span class="eyebrow">Make something in SVG</span>
+      <span class="eyebrow">Build a project you can share</span>
       <h1>Make Stuff Get Stuff</h1>
-      <p class="hero-greeting" id="dashboard-greeting" hidden>
-        <img src="./art/dinos/waving.png" alt="" width="614" height="835" decoding="async">
-        <span>Hey, <strong id="dashboard-name"></strong></span>
-      </p>
-      <p>Make something cool in SVG and share it with the world.</p>
+      <p>Build a website, app, game, or another project with SVG and share it with the world.</p>
       <a class="back-link" href="./index.html">Back to the main page</a>
       <img class="hero-dino" src="./art/dinos/duck.png" alt="" width="425" height="508">
     </section>
@@ -1473,7 +1501,7 @@
     <section class="panel" id="dashboard-welcome">
       <div>
         <h2>Made something cool</h2>
-        <p class="panel-intro">Link Hackatime to choose from your tracked projects and hours. You can skip this and link later.</p>
+        <p class="panel-intro">Link Hackatime and choose a project before submitting.</p>
         <p class="hackatime-status" id="hackatime-welcome-status" role="status" aria-live="polite">Checking Hackatime connection...</p>
         <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
       </div>
@@ -1555,15 +1583,15 @@
           <input id="project-demo" name="demoUrl" type="url" placeholder="https://...">
         </div>
         <div class="field full hackatime-field">
-          <label for="hackatime-project">Hackatime project <span>(optional)</span></label>
+          <label for="hackatime-project">Hackatime project <span>(required)</span></label>
           <div class="hackatime-controls">
-            <select id="hackatime-project" name="hackatimeProject" disabled>
-              <option value="">Link Hackatime to load your projects</option>
+            <select id="hackatime-project" name="hackatimeProject" aria-describedby="hackatime-status" required disabled>
+              <option value="">Connect Hackatime to load your projects</option>
             </select>
             <button class="secondary-button" id="link-hackatime-form" type="button" hidden>Link Hackatime</button>
             <button class="secondary-button" id="refresh-hackatime-projects" type="button" hidden>Refresh projects</button>
           </div>
-          <p class="hackatime-status" id="hackatime-status" role="status" aria-live="polite">Link Hackatime to import your projects and tracked hours.</p>
+          <p class="hackatime-status" id="hackatime-status" role="status" aria-live="polite">Connect Hackatime to import your projects and tracked hours.</p>
         </div>
         <div class="editor-actions">
           <button class="submit-button" id="save-draft" type="button">Save draft</button>
@@ -1646,7 +1674,7 @@
           typeof session.name === 'string' ? session.name.trim() : '';
         if (displayName) {
           document.getElementById('dashboard-name').textContent = displayName;
-          document.getElementById('dashboard-greeting').hidden = false;
+          document.getElementById('dashboard-name').hidden = false;
         }
 
         document.getElementById('auth-gate').hidden = true;
@@ -1738,7 +1766,7 @@
           ? 'Choose a Hackatime project'
           : hackatimeLinked
             ? 'No active Hackatime projects found'
-            : 'Link Hackatime to load your projects';
+            : 'Connect Hackatime to load your projects';
         hackatimeProject.append(placeholder);
 
         projects.forEach((project) => {
@@ -1881,8 +1909,12 @@
             ? `Saved: ${formatHackatimeHours(selectedHackatimeSeconds)} hours tracked for ${selectedHackatimeProject}.`
             : `Saved project: ${selectedHackatimeProject}. Load projects to retrieve its tracked hours.`
           : hackatimeLinked
-            ? 'Select a Hackatime project to add its tracked hours.'
-            : 'Link Hackatime to import your projects and tracked hours.';
+            ? availableHackatimeProjects.length
+              ? 'Select a Hackatime project before submitting.'
+              : 'No active Hackatime projects found. Start tracking one, then refresh projects.'
+            : hackatimeConfigured
+              ? 'Connect Hackatime to choose a project before submitting.'
+              : 'Hackatime linking is not configured yet. Ask the site owner to finish the setup.';
         projectScreenshot.value = '';
         updateProjectScreenshotName();
         editorHeading.textContent = draft.projectName ? 'Edit project draft' : 'New project draft';
@@ -1971,7 +2003,7 @@
 
       async function loadHackatimeProjects() {
         if (!hackatimeConfigured) {
-          setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.');
+          setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the setup.');
           return;
         }
         if (!hackatimeLinked) {
@@ -2025,9 +2057,11 @@
           } else if (availableHackatimeProjects.length) {
             hackatimeStatus.textContent = `${availableHackatimeProjects.length} projects loaded. Choose one to see tracked hours.`;
           } else {
-            hackatimeStatus.textContent = 'No active Hackatime projects were found.';
+            hackatimeStatus.textContent = 'No active Hackatime projects found. Start tracking one, then refresh projects.';
           }
-          hackatimeWelcomeStatus.textContent = 'Hackatime is linked. Select a project while creating a draft to add its hours and language details.';
+          hackatimeWelcomeStatus.textContent = availableHackatimeProjects.length
+            ? 'Hackatime is linked. Select a project before submitting to include its hours and language details.'
+            : 'No active Hackatime projects found. Start tracking one, then refresh before submitting.';
         } catch (error) {
           console.error('Unable to load Hackatime projects:', error);
           hackatimeStatus.textContent = error instanceof Error
@@ -2053,23 +2087,23 @@
           hackatimeLinked = result.linked === true;
           updateHackatimeControls();
           if (!hackatimeConfigured) {
-            setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.');
+            setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the setup.');
             return;
           }
           if (!hackatimeLinked) {
             const resultCode = callbackParams.get('hackatime');
             const message = resultCode === 'denied'
-              ? 'Hackatime was not linked. You can connect it any time.'
+              ? 'Hackatime was not linked. Link it before submitting.'
               : resultCode === 'state' || resultCode === 'error'
                 ? 'Hackatime could not be linked. Please try again.'
-                : 'Link Hackatime to choose from your tracked projects. You can skip this for now.';
+                : 'Link Hackatime and choose a project before submitting.';
             setHackatimeMessage(message);
             return;
           }
 
           setHackatimeMessage(callbackParams.get('hackatime') === 'linked'
             ? 'Hackatime linked successfully. Loading your projects...'
-            : 'Hackatime is linked. Select a project while creating a draft.');
+            : 'Hackatime is linked. Select a project before submitting.');
           await loadHackatimeProjects();
         } catch (error) {
           console.error('Unable to check Hackatime connection:', error);
@@ -2079,7 +2113,7 @@
 
       function connectHackatime() {
         if (!hackatimeConfigured) {
-          setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.');
+          setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the setup.');
           return;
         }
 
@@ -2108,7 +2142,7 @@
         }
         hackatimeStatus.textContent = selected
           ? hackatimeProjectSummary(selected)
-          : 'Optional: select a Hackatime project to add its tracked hours.';
+          : 'Select a Hackatime project before submitting.';
       });
       linkHackatimeButtons.forEach((button) => {
         button.addEventListener('click', connectHackatime);
@@ -2143,6 +2177,31 @@
 
       projectForm.addEventListener('submit', (event) => {
         event.preventDefault();
+        if (!hackatimeConfigured) {
+          hackatimeStatus.textContent = 'Hackatime linking is not configured yet. Ask the site owner to finish the setup.';
+          return;
+        }
+        if (!hackatimeLinked) {
+          hackatimeStatus.textContent = 'Link Hackatime and choose a project before submitting.';
+          linkHackatimeButtons.find((button) => !button.hidden)?.focus();
+          return;
+        }
+
+        const selectedProject = availableHackatimeProjects.find(
+          (project) => project.name === hackatimeProject.value
+        );
+        if (!selectedProject) {
+          hackatimeStatus.textContent = availableHackatimeProjects.length
+            ? 'Choose a Hackatime project before submitting.'
+            : 'No active Hackatime projects found. Start tracking one, then refresh projects.';
+          hackatimeProject.focus();
+          return;
+        }
+
+        selectedHackatimeProject = selectedProject.name;
+        selectedHackatimeSeconds = selectedProject.total_seconds;
+        selectedHackatimeLanguages = selectedProject.languages;
+        selectedHackatimeRepoUrl = selectedProject.repo_url || '';
         if (!saveCurrentDraft()) return;
         window.location.assign('https://forms.hackclub.com/');
       });
