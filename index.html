@@ -604,8 +604,23 @@
       }
     }
 
+    .hero-art {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hero-wave {
+      display: block;
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
     .handheld {
-      width: min(238px, 36vw);
+      width: min(210px, 32vw);
       flex-shrink: 0;
     }
 
@@ -656,8 +671,17 @@
       }
 
       .handheld {
-        width: 158px;
+        width: 142px;
+      }
+
+      .hero-art {
         align-self: center;
+        gap: 4px;
+      }
+
+      .hero-wave {
+        width: 82px;
+        height: 82px;
       }
 
       .note-actions {
@@ -905,6 +929,10 @@
         display: none;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-wave { display: none; }
+    }
     /* art from rawr.hackclub.com, clipped into the page background */
     .page {
       position: relative;
@@ -1007,8 +1035,11 @@
             We couldn't verify access. Try signing in again with Hack Club Auth.
           </p>
         </div>
-        <div class="handheld">
-          <img src="./logo.png" alt="SVG YSWS logo: a handheld console with the Hack Club ribbon" width="208" height="324">
+        <div class="hero-art">
+          <img class="hero-wave" src="./dinowawe.gif" alt="" aria-hidden="true" width="128" height="128">
+          <div class="handheld">
+            <img src="./logo.png" alt="SVG YSWS logo: a handheld console with the Hack Club ribbon" width="208" height="324">
+          </div>
         </div>
       </main>
 
