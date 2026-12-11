@@ -125,6 +125,26 @@
       max-width: 500px;
     }
 
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-title h1 {
+      flex: 0 0 auto;
+    }
+
+    .landing-hero .hero-wave {
+      width: 78px;
+      height: 78px;
+      flex: 0 0 auto;
+    }
+
     .landing-hero h1 {
       margin: 0 0 14px;
       font-size: clamp(52px, 9vw, 82px);
@@ -604,8 +624,23 @@
       }
     }
 
+    .hero-art {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hero-wave {
+      display: block;
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
     .handheld {
-      width: min(238px, 36vw);
+      width: min(210px, 32vw);
       flex-shrink: 0;
     }
 
@@ -651,13 +686,26 @@
         max-width: 100%;
       }
 
+      .hero-title {
+        gap: 8px;
+      }
+
+      .landing-hero .hero-wave {
+        width: 60px;
+        height: 60px;
+      }
+
       .landing-hero .description {
         margin: 0 0 20px;
       }
 
       .handheld {
-        width: 158px;
-        align-self: center;
+        width: 142px;
+      }
+
+      .hero-wave {
+        width: 64px;
+        height: 64px;
       }
 
       .note-actions {
@@ -905,6 +953,10 @@
         display: none;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-wave { display: none; }
+    }
     /* art from rawr.hackclub.com, clipped into the page background */
     .page {
       position: relative;
@@ -999,16 +1051,23 @@
     <div id="landing-content">
       <main class="landing-hero">
         <div class="content">
-          <h1>SVG<br><span>YSWS</span></h1>
-          <p class="description">
-            Make anything in an <a href="https://en.wikipedia.org/wiki/SVG" target="_blank" rel="noopener noreferrer" style="color: black;">SVG file</a> - websites, games, art, and more. Make cool stuff and learn as you go.
-          </p>
+          <div class="hero-copy">
+            <div class="hero-title">
+              <h1>SVG<br><span>YSWS</span></h1>
+              <img class="hero-wave" src="./dinowawe.gif" alt="" aria-hidden="true" width="128" height="128">
+            </div>
+            <p class="description">
+              Make anything in an <a href="https://en.wikipedia.org/wiki/SVG" target="_blank" rel="noopener noreferrer" style="color: black;">SVG file</a> - websites, games, art, and more. Make cool stuff and learn as you go.
+            </p>
+          </div>
           <p class="auth-message" id="auth-message" role="status" hidden>
             We couldn't verify access. Try signing in again with Hack Club Auth.
           </p>
         </div>
-        <div class="handheld">
-          <img src="./logo.png" alt="SVG YSWS logo: a handheld console with the Hack Club ribbon" width="208" height="324">
+        <div class="hero-art">
+          <div class="handheld">
+            <img src="./logo.png" alt="SVG YSWS logo: a handheld console with the Hack Club ribbon" width="208" height="324">
+          </div>
         </div>
       </main>
 
