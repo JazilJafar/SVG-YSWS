@@ -727,6 +727,8 @@
     }
 
     .reward-card {
+      display: flex;
+      flex-direction: column;
       min-height: 180px;
       padding: 20px;
       border: 1px solid var(--line);
@@ -771,10 +773,20 @@
     }
 
     .reward-card p {
-      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: auto 0 0;
       color: var(--accent-hover);
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 800;
+    }
+
+    .reward-card p::before {
+      content: "";
+      width: 24px;
+      height: 24px;
+      background: url("./art/stamp.svg") center / contain no-repeat;
     }
 
     .empty-gallery {
@@ -1581,32 +1593,32 @@
       <h2 id="shop-heading">The SVG shop</h2>
       <img class="shop-dino" src="./art/dinos/money.png" alt="" width="550" height="499" loading="lazy" decoding="async">
       <div class="stamp-balance" role="group" aria-label="Stamp balance">
-        <img src="./logo.png" alt="">
+        <img src="./art/stamp.svg" alt="">
         <p><strong>0</strong> stamps available</p>
       </div>
-      <p class="stamp-note">Stamp earning and redemption are not set up yet.</p>
+      <p class="stamp-note"><strong>1 approved hour = 10 stamps.</strong> You can’t earn or spend stamps yet.</p>
       <div class="reward-grid">
         <article class="reward-card">
           <div class="reward-art reward-image">
             <img src="./blahaj.jpg" alt="Illustration of gifts, coins, and a trophy" width="740" height="737">
           </div>
           <h3>Blahaj</h3>
-          <p>4 hours</p>
+          <p>40 stamps</p>
         </article>
         <article class="reward-card">
           <div class="reward-art"><img src="./smolhaj.jpg" alt="Smolhaj plush"></div>
           <h3>Smolhaj</h3>
-          <p>2 hours</p>
+          <p>20 stamps</p>
         </article>
         <article class="reward-card">
           <div class="reward-art"><img src="./hosting.jpg" alt="Hosting and domain grant"></div>
           <h3>$10 hosting/domain grant</h3>
-          <p>2 hours</p>
+          <p>20 stamps</p>
         </article>
         <article class="reward-card">
           <div class="reward-art"><img src="./stickers.webp" alt="Sticker sheet"></div>
           <h3>Sticker sheet</h3>
-          <p>1 hour</p>
+          <p>10 stamps</p>
         </article>
       </div>
     </section>
