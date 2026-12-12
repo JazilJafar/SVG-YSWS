@@ -60,6 +60,8 @@ pre {
 }
 
 button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -109,14 +111,6 @@ a:focus-visible {
   animation: stepIn .32s cubic-bezier(.2, .7, .3, 1) both;
 }
 
-.guide-art {
-  animation: bob 7s ease-in-out infinite;
-}
-
-.header-dino {
-  animation: bob 5.2s ease-in-out -2s infinite;
-}
-
 /* ---------- background dino clips ---------- */
 .page-clips {
   position: fixed;
@@ -161,7 +155,14 @@ footer {
 .guide-nav {
   display: flex;
   align-items: center;
-  margin-bottom: clamp(24px, 4vw, 44px);
+  justify-content: space-between;
+  margin-bottom: clamp(14px, 2vw, 24px);
+}
+
+.ideas-link {
+  padding: 8px 0;
+  font-weight: 600;
+  font-size: .92rem;
 }
 
 .home-button {
@@ -209,7 +210,6 @@ footer {
 }
 
 .hero h1 {
-  max-width: 20ch;
   font-size: clamp(2.1rem, 4.6vw, 3.35rem);
   letter-spacing: -.042em;
   line-height: 1.02;
@@ -217,36 +217,41 @@ footer {
 
 .hero p {
   margin-top: 14px;
-  max-width: 34ch;
+  max-width: 43ch;
   color: var(--secondary);
   font-size: clamp(.95rem, 1.2vw, 1.05rem);
 }
 
-.hero-art {
-  position: relative;
-  justify-self: end;
-  width: fit-content;
-  padding: 12px;
-  border: 1px solid var(--border);
-  background: #fff;
-  box-shadow: 6px 6px 0 rgba(23, 23, 23, .05);
+.face {
+  width: min(100%, 320px);
+  justify-self: center;
+  text-align: center;
 }
 
-.guide-art {
+.face svg {
   display: block;
-  width: min(100%, 260px);
-  height: auto;
-  mix-blend-mode: multiply;
+  width: min(100%, 250px);
+  margin: 0 auto 6px;
 }
 
-.header-dino {
-  position: absolute;
-  left: -34px;
-  bottom: -22px;
+.face code {
+  font-size: clamp(.78rem, 1.25vw, .95rem);
+}
+
+.face output {
+  display: inline-block;
+  min-width: 3ch;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.face input {
   display: block;
-  width: 96px;
-  height: auto;
-  mix-blend-mode: multiply;
+  margin: auto;
+  width: 90%;
+  min-height: 40px;
+  accent-color: var(--accent);
+  cursor: ew-resize;
 }
 
 /* ---------- layout: rail + body ---------- */
@@ -389,6 +394,12 @@ h2 {
   margin-top: 10px;
 }
 
+.ideas-link,
+.card a {
+  color: var(--accent-hover);
+  text-underline-offset: .15em;
+}
+
 .tip {
   margin-top: 14px;
   padding: 11px 14px;
@@ -508,12 +519,25 @@ h2 {
   line-height: 1.65;
 }
 
+.step details {
+  grid-column: 1;
+}
+
+.step summary {
+  padding: 8px 0;
+  color: var(--accent-hover);
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .step code {
   padding: 1px 5px;
   border-radius: 3px;
   background: #F1EEE5;
   color: var(--accent-hover);
   font-size: .88em;
+  overflow-wrap: anywhere;
 }
 
 .step > pre {
@@ -669,52 +693,6 @@ h2 {
   color: var(--text);
 }
 
-.demo-intro {
-  margin-bottom: 16px;
-}
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 42px;
-  padding: 0 16px;
-  position: relative;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  background: #fff;
-  color: var(--text);
-  font-family: var(--font-code);
-  font-size: 12.5px;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 3px 3px 0 rgba(23, 23, 23, .06);
-  transition: transform .18s, background .18s, box-shadow .18s;
-}
-
-.project-link:hover {
-  transform: translateY(-2px);
-  background: var(--paper);
-  box-shadow: 4px 5px 0 rgba(23, 23, 23, .08);
-}
-
-.project-link-primary {
-  border-color: transparent;
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 3px 3px 0 rgba(var(--accent-rgb), .32);
-}
-
-.project-link-primary:hover {
-  background: var(--accent-hover);
-}
-
 /* ---------- idea callout ---------- */
 .idea-callout {
   display: grid;
@@ -726,6 +704,10 @@ h2 {
 
 .idea-callout h2 {
   margin-bottom: 10px;
+}
+
+.idea-copy p + p {
+  margin-top: 14px;
 }
 
 .callout-art {
@@ -740,39 +722,21 @@ h2 {
   transform: rotate(-3deg) scale(1.03);
 }
 
-/* ---------- checklist ---------- */
-.checklist ul {
+.guide-notes ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
   list-style: none;
 }
 
-.checklist li {
-  position: relative;
-  padding: 10px 12px 10px 40px;
-  border: 1px solid var(--border);
-  background: var(--paper);
+.guide-notes li {
+  padding-left: 14px;
+  border-left: 2px solid var(--border);
+  color: var(--secondary);
+  line-height: 1.65;
+}
+
+.guide-notes strong {
   color: var(--text);
-  font-size: .93rem;
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
-}
-
-.checklist li:hover {
-  border-color: rgba(var(--accent-rgb), .45);
-  background: #fff;
-  transform: translateX(3px);
-}
-
-.checklist li::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 14px;
-  width: 17px;
-  height: 17px;
-  transform: translateY(-50%);
-  background: url("art/checkbox.svg") center / 100% 100% no-repeat;
 }
 
 /* ---------- closing quote ---------- */
@@ -821,14 +785,8 @@ h2 {
   max-width: 48ch;
 }
 
-.ship-eyebrow {
-  margin-bottom: 10px;
+.ship-copy p a {
   color: #FF9EB0;
-  font-family: var(--font-code);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
 }
 
 .ship-copy h2 {
@@ -839,7 +797,7 @@ h2 {
   letter-spacing: -.03em;
 }
 
-.ship-copy > p:not(.ship-eyebrow) {
+.ship-copy > p {
   margin-bottom: 24px;
   color: #C9C6BE;
   font-size: .95rem;
@@ -922,26 +880,6 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .hero-art {
-    justify-self: start;
-  }
-
-  .guide-art {
-    width: 200px;
-  }
-
-  .header-dino {
-    left: auto;
-    right: -18px;
-    bottom: -16px;
-    width: 78px;
-  }
-
   .step {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -973,17 +911,27 @@ footer {
 }
 
 @media (max-width: 620px) {
-  .checklist ul {
+  .page-clips {
+    display: none;
+  }
+
+  .hero {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-links {
-    flex-direction: column;
-    align-items: stretch;
+  .step-navigation {
+    gap: 4px;
+    padding: 6px;
   }
 
-  .project-link {
-    width: 100%;
+  .step-nav-button {
+    min-height: 40px;
+    padding: 8px 6px;
+  }
+
+  #step-position {
+    margin: 0;
+    text-align: center;
   }
 
   .step pre code {
@@ -1000,6 +948,12 @@ footer {
   }
 
   .ship-dino {
+    display: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .step-nav-button span {
     display: none;
   }
 }

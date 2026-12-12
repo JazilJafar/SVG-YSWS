@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Make a Portfolio in SVG — Step-by-Step Guide</title>
+  <title>SVG guide | SVG YSWS</title>
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,17 +18,31 @@
 
   <nav class="guide-nav" aria-label="Page navigation">
     <a class="home-button" href="./index.html">Back to home</a>
+    <a class="ideas-link" href="#project-ideas">Project ideas</a>
   </nav>
 
   <header class="hero">
     <div class="hero-copy">
-      <h1>Make a Portfolio in SVG</h1>
-      <p>Build a one-page portfolio from shapes and text. Change the code, then open Preview to see your page take shape.</p>
+      <h1>SVG guide</h1>
+      <p>Can you get this face to stop smiling?</p>
+      <p>Move the slider until the mouth goes flat. Remember the number that changed. You’ll use it in Step 3.</p>
     </div>
-    <div class="hero-art">
-      <img class="guide-art" src="./art/dinos/waving.png" alt="" width="614" height="835">
-      <img class="header-dino" src="./art/dinos/dinosaur_with_too_much_coffee.png" alt="" width="178" height="183">
-    </div>
+    <figure class="face">
+      <svg viewBox="0 0 300 200" role="img" aria-label="A face whose mouth bends as you move the slider" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+        <path fill="white" d="M53 75C43 27 95 12 145 16C207 8 252 34 247 83C276 68 279 119 248 118C244 173 205 187 149 185C93 189 60 162 54 122C25 127 20 73 53 75Z"/>
+        <path d="M53 75l3 18m191-10-3 14M133 16l-8-13m20 12 2-12m10 11 12-10"/>
+        <g transform="translate(150 65)" fill="currentColor" stroke="none">
+          <circle cx="-35" cy="0" r="12"/>
+          <circle cx="35" cy="0" r="12"/>
+        </g>
+        <path stroke="var(--accent)" stroke-width="3" d="M84 79l-5 9m14-7-4 9m123-10-4 9m14-8-4 8"/>
+        <path id="mouth" d="M 90 110 Q 150 190 210 110" stroke-width="8"/>
+      </svg>
+      <figcaption>
+        <code>M 90 110 Q 150 <output for="bend" id="bend-value">190</output> 210 110</code>
+        <input type="range" id="bend" aria-label="Bend the mouth" min="30" max="190" step="5" value="190">
+      </figcaption>
+    </figure>
   </header>
 
   <main class="guide-layout">
@@ -41,16 +55,17 @@
     <div class="guide-body">
       <section class="card intro">
         <div class="section-head">
-          <h2>What is SVG?</h2>
+          <h2>Start with a face</h2>
           <img class="chip-dino" src="./art/dinos/shapes.png" alt="" width="502" height="378" decoding="async">
         </div>
-        <p>SVG means Scalable Vector Graphics. It describes a picture with shapes and text, so the browser can redraw it sharply at different sizes. Think of the tags as instructions: <code>&lt;rect&gt;</code> draws a rectangle, and <code>&lt;text&gt;</code> writes words. That’s how this portfolio page is built.</p>
-        <p class="tip">The <code>viewBox</code> is the page’s measuring grid. You can edit an SVG in a text editor like a recipe, then open it in a browser to see the result. <a href="https://en.wikipedia.org/wiki/SVG" target="_blank" rel="noopener noreferrer">Read more about SVG</a>.</p>
+        <p>An SVG is a picture made from shapes and lines. Open one in your browser to see it. Open the same file in a text editor to change it. SVG pictures stay sharp when you zoom in.</p>
+        <p>In the first four steps, you’ll draw a face and move it as one piece. After that, try cropping a picture, adding a label and making a shape react to a click. Use <strong>Code</strong> to edit an example and <strong>Preview</strong> to see what changed.</p>
+        <p class="tip">These editors are for trying things out. They reset when you reload, and they don’t track hours. Save your face in a file called <code>face.svg</code>. Track the time you spend building with <a href="https://hackatime.hackclub.com" target="_blank" rel="noopener noreferrer">Hackatime</a> in <a href="https://hackatime.hackclub.com/docs/getting-started/quick-start" target="_blank" rel="noopener noreferrer">your editor</a>.</p>
       </section>
 
       <section class="card steps" id="guide-steps" aria-label="Step-by-step guide">
         <div class="section-head">
-          <h2>Build your portfolio step by step</h2>
+          <h2>Make a face</h2>
           <img class="chip-dino" src="./art/dinos/coding.png" alt="" width="256" height="256" decoding="async">
         </div>
 
@@ -65,118 +80,143 @@
         </nav>
 
         <article class="step">
-          <h3>1. Start with a page</h3>
-          <p>An SVG file has an opening and closing <code>&lt;svg&gt;</code> tag. The <code>viewBox</code> gives your page a coordinate space, here 900 units wide and 600 tall.</p>
-          <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"&gt;
-  &lt;rect width="900" height="600" fill="#f7f6f2"/&gt;
+          <h3>1. Draw the head</h3>
+          <p>Create <code>face.svg</code> in your editor. Put this in it, save, then open the file in a browser. You should see a pale circle on a white page.</p>
+          <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 300 200"&gt;
+  &lt;circle cx="150" cy="100" r="70"
+          fill="#fff1cc" stroke="#171717"
+          stroke-width="4"/&gt;
 &lt;/svg&gt;</code></pre>
-          <p>Replace the starter code in the editor with this, then click Preview. The rectangle is your page background.</p>
+          <p>The <code>viewBox</code> gives the drawing a space 300 units wide and 200 tall. <code>cx</code> and <code>cy</code> place the circle’s center. <code>r</code> sets its radius. Change the fill or make the head a little wider.</p>
+          <details>
+            <summary>Why is my circle cut off?</summary>
+            <p>The center is at <code>cx="150"</code>. If the radius is bigger than 150, the circle extends past the edge of the viewBox.</p>
+          </details>
         </article>
 
         <article class="step">
-          <h3>2. Add your name</h3>
-          <p>Put these lines after the background rectangle and before <code>&lt;/svg&gt;</code>. Text uses an <code>x</code> and <code>y</code> position; the y value marks the text baseline.</p>
-          <pre><code>&lt;text x="48" y="100" font-size="48"&gt;Your Name&lt;/text&gt;
-&lt;text x="48" y="145" font-size="22" fill="#5f5f59"&gt;Student · Artist · Maker&lt;/text&gt;</code></pre>
-          <p>Change the words to describe yourself, then click Preview to see the edits.</p>
+          <h3>2. Add eyes</h3>
+          <p>Put these two circles into <code>face.svg</code>, just before <code>&lt;/svg&gt;</code>. Save and refresh the browser. Now the head has eyes.</p>
+          <pre><code>&lt;circle cx="105" cy="80" r="9"
+        fill="#171717"/&gt;
+&lt;circle cx="195" cy="80" r="9"
+        fill="#171717"/&gt;</code></pre>
+          <p>Both eyes use <code>cy="80"</code>, so they’re level. Change one <code>cx</code> to move it sideways. Make one eye bigger if you like.</p>
+          <details>
+            <summary>What do the numbers in cx and cy mean?</summary>
+            <p>They’re coordinates. The top-left corner is (0, 0). X goes across the page and Y goes down.</p>
+          </details>
         </article>
 
         <article class="step">
-          <h3>3. Write an introduction</h3>
-          <p>A rounded rectangle makes a simple section card. Add the rectangle, heading, and sentence as separate SVG elements.</p>
-          <pre><code>&lt;rect x="48" y="190" width="804" height="150" rx="12" fill="white" stroke="#ddddd7"/&gt;
-&lt;text x="72" y="232" font-size="24"&gt;About me&lt;/text&gt;
-&lt;text x="72" y="275" font-size="18" fill="#5f5f59"&gt;I like making small games and drawing.&lt;/text&gt;</code></pre>
-          <p>Change the card’s size with <code>width</code> and <code>height</code>. The <code>rx</code> value rounds its corners.</p>
+          <h3>3. Give it a smile</h3>
+          <p>Add this line below the eyes in <code>face.svg</code>. The curve should bend down like a smile. Save and refresh to see it.</p>
+          <pre><code>&lt;path d="M 90 110 Q 150 190 210 110"
+      fill="none" stroke="#171717"
+      stroke-width="8"
+      stroke-linecap="round"/&gt;</code></pre>
+          <p><code>M</code> starts the line at (90, 110). <code>Q</code> bends it through a control point at (150, 190) and ends at (210, 110). Change 190 and watch the smile turn into a frown.</p>
+          <p>The slider above changes that same number. Set it to 110 and all three points line up.</p>
+          <details>
+            <summary>How does Q make a curve?</summary>
+            <p>The first pair after <code>Q</code> pulls the line toward it. Move that point to change the bend. The last pair is where the line ends.</p>
+          </details>
         </article>
 
         <article class="step">
-          <h3>4. Show your projects</h3>
-          <p>Group related shapes with <code>&lt;g&gt;</code>. The group’s <code>transform</code> moves the whole card, so the second one can sit beside the first.</p>
-          <pre><code>&lt;g transform="translate(48 380)"&gt;
-  &lt;rect width="380" height="150" rx="8" fill="white" stroke="#ddddd7"/&gt;
-  &lt;text x="20" y="42" font-size="22"&gt;Pixel Garden&lt;/text&gt;
-  &lt;text x="20" y="78" font-size="16" fill="#5f5f59"&gt;A game about growing tiny plants.&lt;/text&gt;
+          <h3>4. Move the face</h3>
+          <p>Put the head, eyes and smile inside one <code>&lt;g&gt;</code> tag. Now they move as one. This is what the middle of your file should look like.</p>
+          <pre><code>&lt;g transform="translate(0 0)"&gt;
+  &lt;circle cx="150" cy="100" r="70"
+          fill="#fff1cc" stroke="#171717"
+          stroke-width="4"/&gt;
+  &lt;circle cx="105" cy="80" r="9"/&gt;
+  &lt;circle cx="195" cy="80" r="9"/&gt;
+  &lt;path d="M 90 110 Q 150 190 210 110"
+        fill="none" stroke="#171717"
+        stroke-width="8"
+        stroke-linecap="round"/&gt;
 &lt;/g&gt;</code></pre>
-          <p>Add a second <code>&lt;g&gt;</code> and change its position and project details.</p>
+          <p>Keep the outer <code>&lt;svg&gt;</code> tags from Step 1. Change <code>translate(0 0)</code> to <code>translate(10 0)</code>. The whole face slides right. Try <code>translate(-10 0)</code> next.</p>
+          <p>You have a face. Change the colors, make one eye sleepy, draw hair or add a hat. Save the version you like.</p>
         </article>
 
         <article class="step">
-          <h3>5. Add a picture</h3>
-          <p>Add a circle clip in <code>&lt;defs&gt;</code>, then point an <code>&lt;image&gt;</code> at the picture. This example uses an image already in the project.</p>
+          <h3>5. Crop the dino</h3>
+          <p>Find the red dot in the dino’s sunglasses. Change the radius to <code>12</code>, then move the circle until the red spot sits in the middle of the crop.</p>
           <pre><code>&lt;defs&gt;
-  &lt;clipPath id="portrait"&gt;&lt;circle cx="760" cy="110" r="58"/&gt;&lt;/clipPath&gt;
+  &lt;clipPath id="window"&gt;
+    &lt;circle cx="150" cy="100" r="75"/&gt;
+  &lt;/clipPath&gt;
 &lt;/defs&gt;
-&lt;image href="./art/dinos/future-dino.png" x="702" y="52" width="116" height="116"
-  preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait)"/&gt;</code></pre>
-          <p>In your own portfolio, replace the image path with your file’s name. Keep that picture beside your SVG or update the path.</p>
+&lt;image href="./art/dinos/future-dino.png"
+       x="50" y="0" width="200" height="200"
+       clip-path="url(#window)"/&gt;</code></pre>
+          <p>Move the circle with <code>cx</code> and <code>cy</code>. The picture stays still. The <code>&lt;clipPath&gt;</code> is a window cut to the shape of the circle. The image uses <code>url(#window)</code> to look up that window by its ID.</p>
+          <details>
+            <summary>Can I use my own photo?</summary>
+            <p>Yes. Save the photo in the same folder as your SVG and change <code>href</code> to its filename. Open the SVG in your browser to see it. The editor here can’t read photos on your device.</p>
+          </details>
         </article>
 
         <article class="step">
-          <h3>6. Add color and spacing</h3>
-          <p>Put a <code>&lt;style&gt;</code> block inside the SVG, near the top. A class lets you style several text elements the same way.</p>
-          <pre><code>&lt;style&gt;
-  text { font-family: Arial, sans-serif; fill: #171717; }
-  .muted { fill: #5f5f59; }
-  .card { fill: white; stroke: #ddddd7; }
-&lt;/style&gt;
-&lt;text class="muted" x="48" y="100"&gt;This text uses the muted style.&lt;/text&gt;</code></pre>
-          <p>Add <code>class="muted"</code> to text that should be softer. Try changing the accent color to one you like.</p>
+          <h3>6. Mark a meeting spot</h3>
+          <p>Where do you meet your friends after school? Replace “By the big tree” with the name of that spot. Try a short name, then a longer one.</p>
+          <pre><code>&lt;circle cx="150" cy="80" r="9"
+        fill="#d2042d"/&gt;
+&lt;text x="150" y="125" font-size="22"
+      text-anchor="middle"&gt;By the big tree&lt;/text&gt;</code></pre>
+          <p>The dot and the text both use <code>150</code> for their horizontal position. Delete <code>text-anchor="middle"</code> and look again. Now the first letter starts under the dot.</p>
+          <p>Put it back, then add a second meeting spot. You can move a dot and its label together the same way you moved both eyes.</p>
         </article>
 
         <article class="step">
-          <h3>7. Make your links work</h3>
-          <p>Wrap text in an SVG <code>&lt;a&gt;</code> element to make it clickable. Use a real URL or your email address.</p>
-          <pre><code>&lt;a href="https://github.com/your-name"&gt;
-  &lt;text x="48" y="570" font-size="18" fill="#d2042d"&gt;GitHub&lt;/text&gt;
-&lt;/a&gt;
-&lt;a href="mailto:you@example.com"&gt;
-  &lt;text x="150" y="570" font-size="18" fill="#d2042d"&gt;Email me&lt;/text&gt;
-&lt;/a&gt;</code></pre>
-          <p>Change both example addresses to your own. Click the links in your browser to check them.</p>
+          <h3>7. Tap the circle</h3>
+          <p>In Preview, tap the teal circle. It turns gold for a second. Now make it stay gold long enough to count to five.</p>
+          <pre><code>&lt;circle cx="150" cy="100" r="40"
+        fill="teal" cursor="pointer"&gt;
+  &lt;set attributeName="fill" to="gold"
+       begin="click" dur="1s"/&gt;
+&lt;/circle&gt;</code></pre>
+          <p>On a click, <code>&lt;set&gt;</code> changes the circle’s fill to gold for one second. Change <code>dur="1s"</code> to <code>dur="5s"</code> and check Preview.</p>
+          <p>Now make the circle grow when you tap it.</p>
+          <details>
+            <summary>Give me a hint</summary>
+            <p>Change <code>attributeName="fill"</code> to <code>attributeName="r"</code>. A radius needs a number, so replace <code>gold</code> with a value bigger than 40.</p>
+          </details>
         </article>
 
         <article class="step">
-          <h3>8. Finish and share</h3>
-          <p>Change the sample name, about text, project cards, colors, and links. Click Preview after editing. When you’re happy, save the code as <code>portfolio.svg</code>.</p>
-          <p>Open the saved file in a browser. To share it online, publish it with GitHub Pages or another host, then send someone the link.</p>
-          <p>Track the time you spend building with <a href="https://hackatime.hackclub.com" target="_blank" rel="noopener noreferrer">Hackatime</a>.</p>
-          <pre><code>&lt;text x="48" y="550" font-size="18" fill="#d2042d"&gt;Thanks for visiting!&lt;/text&gt;</code></pre>
+          <h3>8. Make the face wink</h3>
+          <p>Copy the whole face from Step 4, from <code>&lt;g&gt;</code> to <code>&lt;/g&gt;</code>. Paste it before <code>&lt;/svg&gt;</code> here. Pick an eye and make it disappear when you tap it.</p>
+          <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 300 200"&gt;
+
+&lt;/svg&gt;</code></pre>
+          <details>
+            <summary>Where does the &lt;set&gt; go?</summary>
+            <p>Find the circle for that eye. Replace its <code>/&gt;</code> with <code>&gt;</code> and add a closing <code>&lt;/circle&gt;</code>. Put the <code>&lt;set&gt;</code> from Step 7 between them.</p>
+          </details>
+          <details>
+            <summary>My eye just turns gold</summary>
+            <p>Set the radius <code>r</code> to <code>0</code> for <code>0.5s</code>. The eye will pop back to its original size on its own.</p>
+          </details>
+          <p>Save your file and open it in a browser. Now give the other eye a different reaction. Save and refresh to try it.</p>
+          <p>Want to draw something else? Keep the techniques you found useful and change the subject. There are a few ideas below if you need a place to start.</p>
         </article>
 
       </section>
 
-      <section class="card demo">
+      <section class="card guide-notes" aria-labelledby="guide-notes-heading">
         <div class="section-head">
-          <h2>See a finished portfolio</h2>
-          <img class="chip-dino" src="./art/dinos/winning.png" alt="" width="677" height="490" decoding="async">
-        </div>
-        <p class="demo-intro">Open Jazil’s example to see a complete portfolio in SVG. Look for its sections, links, and image, then borrow an idea for your own.</p>
-        <div class="project-links">
-          <a class="project-link project-link-primary" href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer">View the portfolio</a>
-          <a class="project-link" href="https://github.com/JazilJafar/portfolio-in-svg" target="_blank" rel="noopener noreferrer">Browse its code</a>
-        </div>
-      </section>
-
-      <section class="card idea-callout">
-        <div class="idea-copy">
-          <h2>Make the page feel like you</h2>
-          <p>Add a favorite color, a project you’re proud of, or a small drawing. Keep the text short and make sure each link goes somewhere useful.</p>
-        </div>
-        <img class="callout-art" src="./art/dinos/party.png" alt="" width="659" height="503" decoding="async">
-      </section>
-
-      <section class="card checklist">
-        <div class="section-head">
-          <h2>Done checklist</h2>
-          <img class="chip-dino" src="./art/dinos/duck.png" alt="" width="425" height="508" decoding="async">
+          <h2 id="guide-notes-heading">Where did my shape go?</h2>
         </div>
         <ul>
-          <li>File opens in browser</li>
-          <li>Name and introduction are yours</li>
-          <li>Projects are easy to understand</li>
-          <li>Image and links open correctly</li>
-          <li>Portfolio opens in a browser</li>
+          <li><strong>Something disappeared.</strong> Move its tag just above <code>&lt;/svg&gt;</code>. If it comes back, another shape was covering it.</li>
+          <li><strong>Only part of it shows.</strong> In these examples the right edge is at 300. A circle at <code>cx="290"</code> with a radius of 20 sticks out by 10. Move it left or make it smaller.</li>
+          <li><strong>The browser shows an error.</strong> Check the line it points to for a missing quote or closing tag. In text, write an ampersand as <code>&amp;amp;</code>.</li>
+          <li><strong>Still stuck?</strong> Post the few lines that are giving you trouble in <a href="https://hackclub.slack.com/archives/C0CLN5U0TR7" target="_blank" rel="noopener noreferrer">#svg-help</a> and say what you expected to see.</li>
         </ul>
       </section>
 
@@ -185,13 +225,26 @@
         <img class="closing-dino" src="./art/dinos/teaching.png" alt="" width="951" height="626" decoding="async">
       </section>
 
+      <section class="card idea-callout" id="project-ideas">
+        <div class="idea-copy">
+          <h2>Project ideas</h2>
+          <p>Pick one, then change the subject or add a rule of your own.</p>
+          <p><strong>Draw a maze game.</strong> Make a start, a finish and a few dead ends. Give it a theme: a garden, a spaceship, or the route through your school.</p>
+          <p><strong>Make a guessing game.</strong> Hide most of a fruit or snack behind a small crop. Let someone guess before a tap shows the full picture.</p>
+          <p><strong>Make a sticker sheet.</strong> Draw a character from separate shapes. Group the parts, then make a few versions with different faces or clothes.</p>
+          <p><strong>Map a familiar place.</strong> Mark a route and a few landmarks around your school or neighborhood. Add labels so a friend can follow it.</p>
+          <p><strong>Illustrate a recipe.</strong> Draw the ingredients and show the steps in order. Use the recipe you actually make at home.</p>
+          <p><strong>Tell a story in three frames.</strong> Draw a beginning, a problem and an ending. Change the last frame to make the ending yours.</p>
+        </div>
+        <img class="callout-art" src="./art/dinos/party.png" alt="" width="659" height="503" decoding="async">
+      </section>
+
       <section class="ship-callout" aria-labelledby="ship-heading">
         <div class="ship-copy">
-          <p class="ship-eyebrow">Ready for your next step?</p>
-          <h2 id="ship-heading">Would you like to make something like this?</h2>
-          <p>Make it your own, then share what you built with SVG YSWS.</p>
+          <h2 id="ship-heading">Start your project</h2>
+          <p>Make a website, game or something else with SVG in it. The <a href="./index.html#faq-heading">FAQ</a> explains what you can submit and how much help you can get from AI.</p>
           <a class="ship-button" href="https://svg-ysws.vercel.app/api/auth/login?next=projects">
-            Ship your project <span aria-hidden="true">&rarr;</span>
+            Open your projects <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
         <img class="ship-dino" src="./art/dinos/rocket.png" alt="" width="256" height="256" decoding="async">
@@ -200,7 +253,7 @@
   </main>
 
   <footer>
-    <p>SVG YSWS — build stuff, get stuff.</p>
+    <p>SVG YSWS by Hack Club</p>
   </footer>
 
   <template id="lesson-playground-template">
@@ -220,6 +273,24 @@
     </div>
   </template>
 
+  <script>
+    const bend = document.getElementById('bend');
+    const mouth = document.getElementById('mouth');
+    const bendValue = document.getElementById('bend-value');
+
+    function drawMouth() {
+      const y = bend.valueAsNumber;
+      mouth.setAttribute('d', `M 90 110 Q 150 ${y} 210 110`);
+      bendValue.value = y;
+      let expression = 'straight';
+      if (y < 110) expression = 'frowning';
+      if (y > 110) expression = 'smiling';
+      bend.setAttribute('aria-valuetext', `${y}, ${expression}`);
+    }
+
+    bend.addEventListener('input', drawMouth);
+    drawMouth();
+  </script>
   <script>
     function highlightSvg(code) {
       const escaped = code.replace(/[&<>"]/g, (character) => ({
@@ -263,12 +334,11 @@
         const source = code.value.trim();
         const svg = source.startsWith('<svg')
           ? source
-          : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"><rect width="900" height="600" fill="#f7f6f2"/>${source}</svg>`;
-        const enlargeText = '<scr' + 'ipt>' +
-          'const sizes=[...document.querySelectorAll("svg text,svg tspan")].map(node=>[node,parseFloat(getComputedStyle(node).fontSize)]);' +
-          'sizes.forEach(([node,size])=>{if(size)node.style.fontSize=(size*1.2)+"px"});' +
-          '</scr' + 'ipt>';
-        preview.srcdoc = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}svg{display:block;width:100%;height:auto}</style>${svg}${enlargeText}`;
+          : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">${source}</svg>`;
+        preview.srcdoc = `<!doctype html><style>
+          body { margin: 0; height: 100vh; display: grid; place-items: center; background: #f7f6f2; }
+          body > svg { width: min(100%, 150vh); max-height: 100vh; background: white; }
+        </style>${svg}`;
         codePanel.hidden = true;
         result.hidden = false;
         result.replaceChildren(preview);
