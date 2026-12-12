@@ -56,7 +56,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 28px clamp(20px, 6vw, 72px);
+      padding: 0 clamp(20px, 6vw, 72px) 28px;
     }
 
     header {
@@ -67,6 +67,20 @@
 
     .flag {
       width: 125px;
+      transform-origin: 18% 88%;
+    }
+
+    .flag-link:hover .flag,
+    .flag-link:active .flag,
+    .flag-link:focus-visible .flag {
+      animation: flag-wave 500ms ease-in-out;
+    }
+
+    @keyframes flag-wave {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-6deg); }
+      55% { transform: rotate(5deg); }
+      80% { transform: rotate(-2deg); }
     }
 
     .tag {
@@ -660,7 +674,7 @@
 
     @media(max-width: 650px) {
       .page {
-        padding: 22px;
+        padding: 0 22px 22px;
       }
 
       main {
@@ -956,6 +970,9 @@
 
     @media (prefers-reduced-motion: reduce) {
       .hero-wave { display: none; }
+      .flag-link:hover .flag,
+      .flag-link:active .flag,
+      .flag-link:focus-visible .flag { animation: none; }
     }
     /* art from rawr.hackclub.com, clipped into the page background */
     .page {
@@ -1026,7 +1043,7 @@
   <div class="page">
 
     <header>
-      <a href="https://hackclub.com/" target="_blank" rel="noopener noreferrer">
+      <a class="flag-link" href="https://hackclub.com/" target="_blank" rel="noopener noreferrer">
         <img class="flag"
           src="https://assets.hackclub.com/flag-orpheus-top.svg"
           alt="Hack Club">
