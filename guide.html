@@ -21,7 +21,7 @@
     <a class="ideas-link" href="#project-ideas">Project ideas</a>
   </nav>
 
-  <header class="hero">
+  <header class="hero" id="face-hero">
     <div class="hero-copy">
       <h1>SVG guide</h1>
       <p>Can you get this face to stop smiling?</p>
@@ -45,7 +45,18 @@
     </figure>
   </header>
 
-  <main class="guide-layout">
+  <header class="portfolio-hero" id="portfolio-hero" hidden>
+    <h1>SVG portfolio</h1>
+    <p>Put your name, a project you’ve made, and a link to it on one SVG page.</p>
+  </header>
+
+  <div class="guide-switcher" id="guide-switcher" role="tablist" aria-label="Choose a guide" data-active-guide="face">
+    <button class="guide-tab" id="face-guide-tab" type="button" role="tab" aria-selected="true" aria-controls="face-guide-panel" tabindex="0">Face guide</button>
+    <button class="guide-tab" id="portfolio-guide-tab" type="button" role="tab" aria-selected="false" aria-controls="portfolio-guide-panel" tabindex="-1" disabled>Portfolio guide</button>
+  </div>
+  <p class="guide-switch-hint" id="guide-switch-hint" aria-live="polite">Finish the face guide to unlock the portfolio guide.</p>
+
+  <main class="guide-layout" id="guide-layout" data-active-guide="face">
     <aside class="rail">
       <p class="rail-count" id="rail-count">1 / 8</p>
       <ol class="rail-list" id="rail-list"></ol>
@@ -53,6 +64,7 @@
     </aside>
 
     <div class="guide-body">
+      <div class="guide-panel" id="face-guide-panel" role="tabpanel" aria-labelledby="face-guide-tab" tabindex="0">
       <section class="card intro">
         <div class="section-head">
           <h2>Start with a face</h2>
@@ -203,7 +215,14 @@
             <p>Set the radius <code>r</code> to <code>0</code> for <code>0.5s</code>. The eye will pop back to its original size on its own.</p>
           </details>
           <p>Save your file and open it in a browser. Now give the other eye a different reaction. Save and refresh to try it.</p>
-          <p>Want to draw something else? Keep the techniques you found useful and change the subject. There are a few ideas below if you need a place to start.</p>
+          <div class="guide-completion">
+            <label for="basic-guide-complete">
+              <input type="checkbox" id="basic-guide-complete">
+              I saved <code>face.svg</code> and changed something of my own.
+            </label>
+            <button class="step-nav-button" id="unlock-portfolio" type="button" disabled>Unlock the portfolio guide</button>
+            <p id="portfolio-unlock-feedback" aria-live="polite" hidden></p>
+          </div>
         </article>
 
       </section>
@@ -221,7 +240,7 @@
       </section>
 
       <section class="closing">
-        <p>"I think this guide helped you to make a project in an svg file, but do not stop here! Try googling and reasearching to add more content and make a wonderful .svg! I am very interested to see it :)" - Jazil</p>
+        <p>This is a starting point. Change something you drew, then add one thing the guide didn’t show.</p>
         <img class="closing-dino" src="./art/dinos/teaching.png" alt="" width="951" height="626" decoding="async">
       </section>
 
@@ -248,6 +267,79 @@
           </a>
         </div>
         <img class="ship-dino" src="./art/dinos/rocket.png" alt="" width="256" height="256" decoding="async">
+      </section>
+      </div>
+
+      <section class="card portfolio-guide guide-panel" id="portfolio-guide-panel" role="tabpanel" aria-labelledby="portfolio-guide-tab" tabindex="0" hidden>
+        <div class="section-head">
+          <div>
+            <h2 id="portfolio-heading">Build the page</h2>
+            <p>Make a page with your name, a short intro and a project you want to show. Start with the blank SVG below.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-reference" aria-label="Portfolio example links">
+          <a href="https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg" target="_blank" rel="noopener noreferrer">View the example</a>
+          <a href="https://github.com/JazilJafar/portfolio-in-svg/blob/main/portfolio.svg" target="_blank" rel="noopener noreferrer">Read the SVG source</a>
+        </div>
+
+        <ol class="portfolio-lessons">
+          <li>
+            <h3>Make the canvas</h3>
+            <p>Create <code>portfolio.svg</code> and paste in these lines. The <code>viewBox</code> gives you a 1000 by 1400 canvas.</p>
+            <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400"&gt;
+  &lt;rect width="1000" height="1400" fill="#add197"/&gt;
+&lt;/svg&gt;</code></pre>
+            <p>Open the file in your browser. Change <code>#add197</code>, save, and refresh to see the new background.</p>
+          </li>
+          <li>
+            <h3>Add your name</h3>
+            <p>Put these lines just above <code>&lt;/svg&gt;</code> and replace the words. Change <code>x</code> to move the text sideways or <code>y</code> to move it up and down.</p>
+            <pre><code>&lt;text x="60" y="120" font-size="48" fill="#fff" font-weight="bold"&gt;Your name&lt;/text&gt;
+&lt;text x="60" y="170" font-size="22" fill="#fff"&gt;What you like to make&lt;/text&gt;</code></pre>
+            <p>SVG text stays on one line. If the second line runs out of room, shorten it or add another <code>&lt;text&gt;</code> line.</p>
+          </li>
+          <li>
+            <h3>Add a short intro</h3>
+            <p>Replace the blank with one sentence about what you like making. If it reaches the edge, split it into another <code>&lt;text&gt;</code> line.</p>
+            <pre><code>&lt;rect x="60" y="240" width="880" height="200" rx="16" fill="#1e293b"/&gt;
+&lt;text x="90" y="290" font-size="26" fill="#fff" font-weight="bold"&gt;About&lt;/text&gt;
+&lt;text x="90" y="330" font-size="18" fill="#cbd5e1"&gt;I like making ______.&lt;/text&gt;</code></pre>
+            <p>Try a different panel color. If the words feel cramped, move them or make the panel taller.</p>
+          </li>
+          <li>
+            <h3>Link one project</h3>
+            <p>Replace the title, description and sample address with a project of yours. The <code>&lt;g&gt;</code> keeps the tile together; <code>translate</code> moves it on the page.</p>
+            <pre><code>&lt;a href="https://github.com/your-name/your-project"&gt;
+  &lt;g transform="translate(60 500)"&gt;
+    &lt;rect width="420" height="220" rx="16" fill="#8c6d98"/&gt;
+    &lt;text x="24" y="48" font-size="22" fill="#fff" font-weight="bold"&gt;Project name&lt;/text&gt;
+    &lt;text x="24" y="84" font-size="16" fill="#fff"&gt;What it does&lt;/text&gt;
+  &lt;/g&gt;
+&lt;/a&gt;</code></pre>
+            <p>Swap in a real project link before you share the page.</p>
+          </li>
+          <li>
+            <h3>Add contact details if you want</h3>
+            <p>Use an email address you’re comfortable sharing, or leave this part out. The <code>mailto:</code> prefix opens an email app.</p>
+            <pre><code>&lt;a href="mailto:you@example.com"&gt;
+  &lt;text x="60" y="900" font-size="32" fill="#fff"&gt;Email me&lt;/text&gt;
+&lt;/a&gt;</code></pre>
+            <details>
+              <summary>Want to add a round photo?</summary>
+              <p>Put <code>image.jpg</code> beside <code>portfolio.svg</code>. The clip circle and the image need to use the same position and size.</p>
+              <pre><code>&lt;defs&gt;
+  &lt;clipPath id="circle"&gt;
+    &lt;circle cx="100" cy="100" r="40"/&gt;
+  &lt;/clipPath&gt;
+&lt;/defs&gt;
+&lt;image href="image.jpg" x="60" y="60" width="80" height="80"
+       preserveAspectRatio="xMidYMid slice" clip-path="url(#circle)"/&gt;</code></pre>
+              <p>If it does not show, check the filename. A photo is optional; you can draw a small avatar with SVG shapes instead.</p>
+            </details>
+            <p>For a second project, copy the whole linked group and change <code>translate(60 500)</code> to <code>translate(520 500)</code>. Open the file again and click both links to check them.</p>
+          </li>
+        </ol>
       </section>
     </div>
   </main>
@@ -432,6 +524,8 @@
       nextStep.addEventListener('click', () => showStep(currentStep + 1, true));
       document.addEventListener('keydown', (event) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        const layout = document.getElementById('guide-layout');
+        if (layout && layout.dataset.activeGuide === 'portfolio') return;
 
         const target = event.target;
         if (
@@ -465,6 +559,124 @@
 
         document.querySelectorAll('.card, .closing, .ship-callout').forEach((element) => {
           observer.observe(element);
+        });
+      }
+    }
+
+    const guideSwitcher = document.getElementById('guide-switcher');
+    const guideLayout = document.getElementById('guide-layout');
+    const faceGuideHero = document.getElementById('face-hero');
+    const portfolioGuideHero = document.getElementById('portfolio-hero');
+    const faceGuideTab = document.getElementById('face-guide-tab');
+    const portfolioGuideTab = document.getElementById('portfolio-guide-tab');
+    const faceGuidePanel = document.getElementById('face-guide-panel');
+    const portfolioGuidePanel = document.getElementById('portfolio-guide-panel');
+    const guideSwitchHint = document.getElementById('guide-switch-hint');
+    const basicGuideComplete = document.getElementById('basic-guide-complete');
+    const unlockPortfolioButton = document.getElementById('unlock-portfolio');
+    const portfolioUnlockFeedback = document.getElementById('portfolio-unlock-feedback');
+    const portfolioUnlockKey = 'svg-ysws:portfolio-guide-unlocked';
+
+    if (
+      guideSwitcher && guideLayout && faceGuideHero && portfolioGuideHero && faceGuideTab && portfolioGuideTab &&
+      faceGuidePanel && portfolioGuidePanel && basicGuideComplete && unlockPortfolioButton
+    ) {
+      const guideTabs = [faceGuideTab, portfolioGuideTab];
+      const reduceGuideMotion = typeof window === 'undefined'
+        || typeof window.matchMedia !== 'function'
+        || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function showGuide(name, focusHeading = false) {
+        const showPortfolio = name === 'portfolio';
+        if (showPortfolio && portfolioGuideTab.disabled) return;
+
+        guideSwitcher.dataset.activeGuide = name;
+        guideLayout.dataset.activeGuide = name;
+        faceGuideHero.hidden = showPortfolio;
+        portfolioGuideHero.hidden = !showPortfolio;
+        faceGuidePanel.hidden = showPortfolio;
+        portfolioGuidePanel.hidden = !showPortfolio;
+        faceGuideTab.setAttribute('aria-selected', String(!showPortfolio));
+        portfolioGuideTab.setAttribute('aria-selected', String(showPortfolio));
+        faceGuideTab.tabIndex = showPortfolio ? -1 : 0;
+        portfolioGuideTab.tabIndex = showPortfolio ? 0 : -1;
+
+        const activePanel = showPortfolio ? portfolioGuidePanel : faceGuidePanel;
+        if (!reduceGuideMotion) {
+          activePanel.classList.remove('guide-panel-enter');
+          void activePanel.offsetWidth;
+          activePanel.classList.add('guide-panel-enter');
+        }
+
+        if (focusHeading) {
+          const heading = activePanel.querySelector('h2');
+          if (heading) {
+            heading.tabIndex = -1;
+            heading.focus();
+          }
+        }
+      }
+
+      faceGuideTab.addEventListener('click', () => showGuide('face'));
+      portfolioGuideTab.addEventListener('click', () => showGuide('portfolio'));
+      guideSwitcher.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        const availableTabs = guideTabs.filter((tab) => !tab.disabled);
+        const currentIndex = availableTabs.indexOf(document.activeElement);
+        let nextIndex = currentIndex;
+        if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = availableTabs.length - 1;
+        else if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % availableTabs.length;
+        else nextIndex = (currentIndex - 1 + availableTabs.length) % availableTabs.length;
+        if (nextIndex === currentIndex) return;
+
+        event.preventDefault();
+        const nextTab = availableTabs[nextIndex];
+        nextTab.focus();
+        showGuide(nextTab === portfolioGuideTab ? 'portfolio' : 'face');
+      });
+
+      let wasUnlocked = false;
+      try {
+        wasUnlocked = localStorage.getItem(portfolioUnlockKey) === 'true';
+      } catch {
+        // Keep the face guide usable when browser storage is unavailable.
+      }
+
+      function unlockPortfolioGuide() {
+        portfolioGuideTab.disabled = false;
+        unlockPortfolioButton.disabled = true;
+        unlockPortfolioButton.textContent = 'Portfolio guide unlocked';
+        if (guideSwitchHint) guideSwitchHint.textContent = 'Both guides are ready. Choose a tab to switch between them.';
+        if (portfolioUnlockFeedback) {
+          portfolioUnlockFeedback.hidden = false;
+          portfolioUnlockFeedback.textContent = 'The portfolio guide is open. Use the tabs above to switch guides.';
+        }
+      }
+
+      if (wasUnlocked) {
+        basicGuideComplete.checked = true;
+        unlockPortfolioGuide();
+      } else {
+        basicGuideComplete.addEventListener('change', () => {
+          unlockPortfolioButton.disabled = !basicGuideComplete.checked;
+        });
+
+        unlockPortfolioButton.addEventListener('click', () => {
+          if (!basicGuideComplete.checked) return;
+
+          try {
+            localStorage.setItem(portfolioUnlockKey, 'true');
+          } catch {
+            if (portfolioUnlockFeedback) {
+              portfolioUnlockFeedback.hidden = false;
+              portfolioUnlockFeedback.textContent = 'Browser storage is blocked, so the unlock could not be saved. Allow site storage and try again.';
+            }
+            return;
+          }
+
+          unlockPortfolioGuide();
+          showGuide('portfolio', true);
         });
       }
     }
