@@ -19,7 +19,7 @@ Choose **Get started**, then **Clubs**. The club page links to [Hack Club Clubs]
 ## Pages and examples
 
 - [index.html](index.html) introduces SVG YSWS, explains the main steps, answers common questions, and links to the club and individual paths.
-- [guide.html](guide.html) has two guides you can switch between: an SVG face, then a portfolio made in SVG. The portfolio guide unlocks after Step 8 is marked complete in the same browser.
+- [guide.html](guide.html) walks through an SVG portfolio in eight steps. Each step has editable code and a preview. The guide links to a finished [portfolio demo](https://jaziljafar.github.io/portfolio-in-svg/portfolio.svg) and its [source](https://github.com/JazilJafar/portfolio-in-svg).
 - [games.svg](games.svg) contains a playable Pong game and links to [examples/pixel-dodge.svg](examples/pixel-dodge.svg).
 - [gallery.html](gallery.html) is the public gallery page. It currently shows an empty state.
 - [home.html](home.html) is the project dashboard. Vercel rewrites this path to [api/home.js](api/home.js), which checks the Hack Club Auth session before serving it.
