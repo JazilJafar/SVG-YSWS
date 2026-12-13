@@ -1164,22 +1164,71 @@
       }
     }
 
-    #dashboard-welcome {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 120px;
+    #dashboard-welcome h2 {
+      margin: 0 0 8px;
+    }
+
+    #dashboard-welcome .welcome-intro {
+      max-width: 60ch;
+      margin: 0 0 18px;
+      line-height: 1.55;
+    }
+
+    .welcome-connect {
+      display: flex;
       align-items: center;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 18px;
     }
 
-    #dashboard-welcome > div {
-      min-width: 0;
+    .welcome-status {
+      display: flex;
+      flex: 0 1 auto;
+      align-items: center;
+      max-width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-left: 4px solid var(--accent);
+      border-radius: 2px;
+      background: rgba(var(--accent-rgb), .06);
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.45;
     }
 
-    .welcome-dino {
-      display: block;
-      width: 100%;
-      height: auto;
-      mix-blend-mode: multiply;
+    #link-hackatime {
+      min-height: 44px;
+      white-space: nowrap;
+    }
+
+    .welcome-community {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    .welcome-community p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .welcome-community a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 30px;
+      color: var(--accent-hover);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
     }
 
     /* the guide preview fills its frame instead of sitting in a letterbox */
@@ -1205,10 +1254,6 @@
     @media (max-width: 900px) {
       .hero-dino {
         display: none;
-      }
-
-      #dashboard-welcome {
-        grid-template-columns: minmax(0, 1fr) 84px;
       }
     }
 
@@ -1248,14 +1293,6 @@
       .village .dashboard-card:hover,
       .village .dashboard-card[aria-pressed="true"] {
         transform: none;
-      }
-
-      #dashboard-welcome {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .welcome-dino {
-        display: none;
       }
     }
 
@@ -1484,14 +1521,17 @@
 
     <section class="panel" id="dashboard-welcome">
       <div>
-        <h2>Made something cool</h2>
-        <p class="panel-intro">Link Hackatime to choose from your tracked projects and hours. You can skip this and link later.</p>
-        <p class="hackatime-status" id="hackatime-welcome-status" role="status" aria-live="polite">Checking Hackatime connection...</p>
-        <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
-        <p class="panel-intro">Signed in with Hack Club? Join the SVG YSWS Slack channel to connect with the community.</p>
-        <a class="submit-button" href="https://hackclub.enterprise.slack.com/archives/C0CL2GAQVU5" target="_blank" rel="noopener noreferrer">Join the Slack channel</a>
+        <h2>Bring your hours along</h2>
+        <p class="panel-intro welcome-intro">Connect Hackatime to choose a project and include its tracked hours in a draft. You can do this later.</p>
+        <div class="welcome-connect">
+          <p class="hackatime-status welcome-status" id="hackatime-welcome-status" role="status" aria-live="polite">Checking Hackatime...</p>
+          <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
+        </div>
+        <div class="welcome-community">
+          <p>Need a hand with SVG?</p>
+          <a href="https://hackclub.enterprise.slack.com/archives/C0CL2GAQVU5" target="_blank" rel="noopener noreferrer">Join #svg-ysws on Slack <span aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
-      <img class="welcome-dino" src="./art/dinos/idea-dino.png" alt="" width="299" height="416">
     </section>
 
     <section class="panel" id="projects-view" aria-labelledby="projects-heading" hidden>
@@ -1724,8 +1764,8 @@
           : 'No image selected';
       }
 
-      function setHackatimeMessage(message) {
-        hackatimeWelcomeStatus.textContent = message;
+      function setHackatimeMessage(message, welcomeMessage = message) {
+        hackatimeWelcomeStatus.textContent = welcomeMessage;
         hackatimeStatus.textContent = message;
       }
 
@@ -1985,11 +2025,17 @@
 
       async function loadHackatimeProjects() {
         if (!hackatimeConfigured) {
-          setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.');
+          setHackatimeMessage(
+            'Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.',
+            'Hackatime linking is not set up on this site yet.'
+          );
           return;
         }
         if (!hackatimeLinked) {
-          setHackatimeMessage('Link your Hackatime account first to choose a project.');
+          setHackatimeMessage(
+            'Link your Hackatime account first to choose a project.',
+            'Not connected yet.'
+          );
           return;
         }
 
@@ -2006,7 +2052,10 @@
             availableHackatimeProjects = [];
             updateHackatimeControls();
             renderHackatimeOptions([]);
-            setHackatimeMessage('Your Hackatime link expired. Link the account again to load projects.');
+            setHackatimeMessage(
+              'Your Hackatime link expired. Link the account again to load projects.',
+              'Your Hackatime link expired. Connect it again when you are ready.'
+            );
             return;
           }
           if (!response.ok) {
@@ -2067,7 +2116,10 @@
           hackatimeLinked = result.linked === true;
           updateHackatimeControls();
           if (!hackatimeConfigured) {
-            setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.');
+            setHackatimeMessage(
+              'Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.',
+              'Hackatime linking is not set up on this site yet.'
+            );
             return;
           }
           if (!hackatimeLinked) {
@@ -2077,23 +2129,35 @@
               : resultCode === 'state' || resultCode === 'error'
                 ? 'Hackatime could not be linked. Please try again.'
                 : 'Link Hackatime to choose from your tracked projects. You can skip this for now.';
-            setHackatimeMessage(message);
+            const welcomeMessage = resultCode === 'denied'
+              ? 'Not connected. You can link it later.'
+              : resultCode === 'state' || resultCode === 'error'
+                ? 'Could not connect Hackatime. Try again.'
+                : 'Not connected yet.';
+            setHackatimeMessage(message, welcomeMessage);
             return;
           }
 
-          setHackatimeMessage(callbackParams.get('hackatime') === 'linked'
+          const linkedMessage = callbackParams.get('hackatime') === 'linked'
             ? 'Hackatime linked successfully. Loading your projects...'
-            : 'Hackatime is linked. Select a project while creating a draft.');
+            : 'Hackatime is linked. Select a project while creating a draft.';
+          setHackatimeMessage(linkedMessage, 'Connected. Choose a project when you make a draft.');
           await loadHackatimeProjects();
         } catch (error) {
           console.error('Unable to check Hackatime connection:', error);
-          setHackatimeMessage('Hackatime connection could not be checked. Try again later.');
+          setHackatimeMessage(
+            'Hackatime connection could not be checked. Try again later.',
+            'Could not check Hackatime. Try again later.'
+          );
         }
       }
 
       function connectHackatime() {
         if (!hackatimeConfigured) {
-          setHackatimeMessage('Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.');
+          setHackatimeMessage(
+            'Hackatime linking is not configured yet. Ask the site owner to finish the Vercel setup.',
+            'Hackatime linking is not set up on this site yet.'
+          );
           return;
         }
 
