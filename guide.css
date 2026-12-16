@@ -202,8 +202,8 @@ h2 {
 
 .tip {
   padding: 12px 16px;
+  border: 2px dashed var(--soft-line);
   border-radius: 12px;
-  background: #FFF3C4;
 }
 
 code {
