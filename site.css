@@ -3,14 +3,14 @@
    no tilts, no gradients. */
 
 :root {
-  --paper: #FBF8F1;
-  --paper-dark: #F2EDE1;
+  --paper: #FFFFFF;
+  --paper-dark: #F3F3F1;
   --ink: #1F1C17;
   --muted: #625D52;
   --accent: #D2042D;
   --accent-hover: #A90024;
   --line: #1F1C17;
-  --soft-line: #D9D2C3;
+  --soft-line: #DCDCD8;
   --font-heading: "Shantell Sans", "Comic Sans MS", cursive;
   --font-body: "Shantell Sans", "Comic Sans MS", cursive;
   --font-code: "IBM Plex Mono", ui-monospace, monospace;
