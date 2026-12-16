@@ -23,13 +23,53 @@
       display: none !important;
     }
 
-    .scroll-scene {
-      position: fixed;
+    body {
+      position: relative;
+    }
+
+    /* Dino drawings down both sides, like stickers on a trail. They drift
+       at their own speed as you scroll (see the script at the bottom). */
+    .side-art {
+      position: absolute;
       inset: 0;
       z-index: 0;
-      width: 100vw;
-      height: 100vh;
+      overflow: hidden;
       pointer-events: none;
+    }
+
+    .side-dino {
+      --margin: calc((100vw - 920px) / 2);
+      --size: clamp(110px, calc(var(--margin) * 0.72), 170px);
+      position: absolute;
+      top: var(--top);
+      width: var(--size);
+      height: auto;
+      opacity: 0;
+      mix-blend-mode: multiply;
+      translate: var(--slide) 0;
+      transition: opacity 700ms ease, translate 700ms ease;
+      will-change: transform;
+    }
+
+    .side-dino.left {
+      --slide: -60px;
+      left: calc(var(--margin) / 2 - var(--size) / 2);
+    }
+
+    .side-dino.right {
+      --slide: 60px;
+      right: calc(var(--margin) / 2 - var(--size) / 2);
+    }
+
+    .side-dino.in {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @media (max-width: 1140px) {
+      .side-art {
+        display: none;
+      }
     }
 
     .page {
@@ -465,7 +505,14 @@
 </head>
 
 <body>
-  <canvas class="scroll-scene" id="scroll-scene" aria-hidden="true" hidden></canvas>
+  <div class="side-art" aria-hidden="true">
+    <img class="side-dino left" style="--top: 5%" src="./art/dinos/future-dino.png" alt="" width="711" height="557" data-speed="0.18" data-turn="-1">
+    <img class="side-dino right" style="--top: 17%" src="./art/dinos/dinosaur_with_too_much_coffee.png" alt="" width="178" height="183" data-speed="0.3" data-turn="1">
+    <img class="side-dino left" style="--top: 33%" src="./art/dinos/party.png" alt="" width="659" height="503" data-speed="0.25" data-turn="1">
+    <img class="side-dino right" style="--top: 48%" src="./art/dinos/duck.png" alt="" width="425" height="508" data-speed="0.15" data-turn="-1">
+    <img class="side-dino left" style="--top: 64%" src="./art/dinos/sleepy.png" alt="" width="165" height="162" data-speed="0.3" data-turn="-1">
+    <img class="side-dino right" style="--top: 78%" src="./art/dinos/teaching.png" alt="" width="951" height="626" data-speed="0.22" data-turn="1">
+  </div>
   <div class="page-clips" aria-hidden="true">
     <img src="./art/dinos/waving.png" alt="" width="614" height="835" loading="lazy" decoding="async">
     <img src="./art/dinos/party.png" alt="" width="659" height="503" loading="lazy" decoding="async">
@@ -700,6 +747,60 @@
     </script>
 
   </div>
-  <script type="module" src="./scroll-scene.js"></script>
+  <script>
+    // Side dinos: slide in when they come into view, then drift and tilt
+    // a little as you scroll, each at its own speed (parallax).
+    (() => {
+      const dinos = Array.from(document.querySelectorAll('.side-dino'));
+      if (!dinos.length) return;
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (still || typeof IntersectionObserver !== 'function') {
+        dinos.forEach((dino) => dino.classList.add('in'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      dinos.forEach((dino) => observer.observe(dino));
+
+      let centers = [];
+      function measure() {
+        centers = dinos.map((dino) => dino.offsetTop + dino.offsetHeight / 2);
+      }
+
+      let queued = false;
+      function update() {
+        queued = false;
+        const middle = window.scrollY + window.innerHeight / 2;
+        dinos.forEach((dino, index) => {
+          const distance = centers[index] - middle;
+          const speed = Number(dino.dataset.speed);
+          const turn = Number(dino.dataset.turn);
+          const sway = Math.sin(distance / 260) * 10 * turn;
+          dino.style.transform =
+            `translate(${sway.toFixed(1)}px, ${(distance * speed).toFixed(1)}px) rotate(${(distance * 0.012 * turn).toFixed(2)}deg)`;
+        });
+      }
+
+      function queue() {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      measure();
+      update();
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', () => { measure(); queue(); });
+      window.addEventListener('load', () => { measure(); queue(); });
+    })();
+  </script>
 </body>
 </html>
