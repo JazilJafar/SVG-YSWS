@@ -1,0 +1,142 @@
+/* SVG YSWS shared look: paper, ink, one red, hand-drawn dinos.
+   Loaded after each page's own styles. Flat on purpose: no shadows,
+   no tilts, no gradients. */
+
+:root {
+  --paper: #FBF8F1;
+  --paper-dark: #F2EDE1;
+  --ink: #1F1C17;
+  --muted: #625D52;
+  --accent: #D2042D;
+  --accent-hover: #A90024;
+  --line: #1F1C17;
+  --soft-line: #D9D2C3;
+  --font-heading: "Shantell Sans", "Comic Sans MS", cursive;
+  --font-body: "Shantell Sans", "Comic Sans MS", cursive;
+  --font-code: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* old names the pages still read */
+  --background: var(--paper);
+  --text: var(--ink);
+  --secondary: var(--muted);
+  --border: var(--soft-line);
+  --plum: var(--ink);
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper) !important;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-variation-settings: "INFM" 20;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-variation-settings: "INFM" 70;
+  letter-spacing: 0 !important;
+  line-height: 1.15;
+}
+
+code,
+pre,
+kbd,
+textarea.code,
+.code-editor,
+.code-block {
+  font-family: var(--font-code);
+  font-variation-settings: normal;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+::selection {
+  background: #FFD84D;
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* No more 3D: kill shadows, lifts and sketch frames everywhere. */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.page-clips {
+  display: none !important;
+}
+
+/* Small dinos, like stickers in a notebook. */
+.dino {
+  display: block;
+  width: auto;
+  mix-blend-mode: multiply;
+}
+
+/* Buttons: flat ink outline, red when it matters. */
+.btn,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.btn:hover {
+  background: var(--paper-dark);
+  color: var(--ink);
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #FFF;
+}
+
+.btn-primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: #FFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
