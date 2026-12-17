@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="./logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shantell+Sans:wght,INFM@300..800,0..100&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;600;800&family=Shantell+Sans:wght,INFM@300..800,0..100&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./site.css">
   <style>
     * {
@@ -834,12 +834,379 @@
       }
     }
   </style>
+  <style>
+    /* ---------- the dashboard lives inside a blue-and-red handheld ----------
+       Same look as the "individual" handheld on the home page. site.css turns
+       off box-shadow everywhere, so depth comes from thick bottom borders. */
+    .rig {
+      position: relative;
+      width: min(1220px, calc(100% - 24px));
+      margin: 96px auto 20px;
+      isolation: isolate;
+    }
+
+    .rig-orpheus {
+      position: absolute;
+      z-index: -1;
+      top: -84px;
+      right: 18%;
+      width: 104px;
+      height: auto;
+      transform-origin: 50% 100%;
+      animation: rig-peek 6s ease-in-out infinite;
+    }
+
+    @keyframes rig-peek {
+      0%, 8%    { transform: translateY(56px); }
+      18%, 70%  { transform: translateY(0); }
+      74%       { transform: rotate(-4deg); }
+      78%       { transform: rotate(3deg); }
+      82%       { transform: translateY(0); }
+      92%, 100% { transform: translateY(56px); }
+    }
+
+    .rig-orpheus.hop { animation: rig-hop .35s ease-out; }
+    @keyframes rig-hop { 50% { transform: translateY(-16px); } }
+
+    .device {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 112px;
+    }
+
+    .grip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      padding: 24px 0;
+    }
+
+    .grip-l {
+      border-radius: 64px 8px 8px 64px;
+      border-bottom: 8px solid #0090b8;
+      background: #00b2e3;
+    }
+
+    .grip-r {
+      border-radius: 8px 64px 64px 8px;
+      border-bottom: 8px solid #d63a48;
+      background: #ff4f5e;
+    }
+
+    .device-screen {
+      padding: 16px;
+      border-radius: 8px;
+      border-bottom: 8px solid #000;
+      background: #222;
+    }
+
+    .lcd {
+      --paper: #fbf2d5;
+      --paper-dark: #f1e6c2;
+      --soft-line: #e2d6b0;
+      height: min(76vh, 780px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-radius: 4px;
+      background: var(--paper);
+      scrollbar-color: #c9bb8f transparent;
+    }
+
+    .lcd .auth-gate { margin: min(10vh, 80px) auto; background: #fff8e1; }
+
+    /* the buttons */
+    .hh-dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 26px);
+      grid-template-rows: repeat(3, 26px);
+      gap: 2px;
+    }
+
+    .hh-dpad [data-hh="up"]    { grid-area: 1 / 2; }
+    .hh-dpad [data-hh="left"]  { grid-area: 2 / 1; }
+    .hh-dpad [data-hh="right"] { grid-area: 2 / 3; }
+    .hh-dpad [data-hh="down"]  { grid-area: 3 / 2; }
+
+    .hh-btn {
+      padding: 0;
+      border: 0;
+      border-bottom: 3px solid #000;
+      border-radius: 50%;
+      background: #1d1d1d;
+      color: #fff;
+      font: 800 12px/1 "Shantell Sans", system-ui, sans-serif;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .hh-btn.down { border-bottom-width: 0; transform: translateY(3px); background: #444; }
+
+    .hh-open { width: 64px; height: 64px; font-size: 14px; }
+    .hh-back { width: 48px; height: 48px; font-size: 11px; }
+
+    .grip small {
+      color: #ffffffcc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* where the arrows are pointing */
+    .lcd .hh-on {
+      outline: 3px dashed var(--accent) !important;
+      outline-offset: 3px;
+    }
+
+    .rig-hint {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* phones: the two grips sit under the screen */
+    @media (max-width: 760px) {
+      .rig { margin-top: 84px; }
+      .device {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "screen screen" "l r";
+      }
+      .device-screen { grid-area: screen; padding: 10px; border-radius: 8px 8px 0 0; border-bottom: 0; }
+      .grip { flex-direction: row; padding: 16px 0; }
+      .grip-l { grid-area: l; border-radius: 0 0 0 48px; }
+      .grip-r { grid-area: r; border-radius: 0 0 48px 0; }
+      .grip small { display: none; }
+      .lcd { height: 68vh; }
+      .rig-orpheus { right: 12%; width: 86px; top: -70px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rig-orpheus { animation: none; }
+    }
+
+    /* ---------- plain screen: a text menu like the home page handheld ----------
+       No cards, no boxes, no doodles. Grey-mauve text, the thing you are on
+       turns dark and gets a little arrow. */
+    .lcd {
+      --font-heading: "Outfit", system-ui, sans-serif;
+      --font-body: "Outfit", system-ui, sans-serif;
+      --soft: #9b8c8a;
+      --ink: #2e2a24;
+      --muted: #8a7d7b;
+      --accent: #2e2a24;
+      color: var(--ink);
+      font-family: "Outfit", system-ui, sans-serif;
+      font-variation-settings: normal;
+    }
+
+    .lcd h1, .lcd h2, .lcd h3 { font-variation-settings: normal; }
+
+    .lcd .topbar,
+    .lcd .hero-dino,
+    .lcd .welcome-dino,
+    .lcd .shop-dino,
+    .lcd .place-art,
+    .lcd .gate-dino,
+    .lcd .empty-gallery-art,
+    .lcd .starter-preview,
+    .lcd .eyebrow { display: none !important; }
+
+    .lcd .container { width: auto; margin: 0; padding: 28px 40px 48px; }
+
+    .lcd .hero { margin: 0 0 10px; padding: 0; text-align: center; }
+    .lcd .hero h1 { margin: 0 0 4px; color: var(--soft); font-size: 40px; font-weight: 800; }
+    .lcd .hero p { color: var(--soft); font-size: 16px; }
+    .lcd .hero .hero-greeting { padding: 0; border: 0; color: var(--ink); }
+    .lcd .hero-greeting img { display: none; }
+    .lcd .hero .back-link { display: inline-block; margin-top: 6px; font-size: 15px; }
+    .lcd h1:focus, .lcd h2:focus, .lcd h3:focus { outline: none; }
+
+    /* every box becomes plain */
+    .lcd .panel,
+    .lcd .auth-gate,
+    .lcd .start-choice,
+    .lcd .start-option,
+    .lcd .draft-card,
+    .lcd .draft-empty,
+    .lcd .reward-card,
+    .lcd .hackatime-field,
+    .lcd .hackatime-status,
+    .lcd .stamp-balance {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .lcd .panel { margin-top: 18px; }
+    .lcd .auth-gate { max-width: 460px; margin: 60px auto; text-align: center; }
+    .lcd .panel h2, .lcd .auth-gate h1 { margin: 0 0 6px; color: var(--soft); font-size: 26px; font-weight: 800; }
+    .lcd h3 { color: var(--soft); font-weight: 800; }
+    .lcd p, .lcd .panel-intro, .lcd .hackatime-status { color: var(--muted); font-family: inherit; font-size: 15px; }
+
+    /* menu items: tabs, buttons, links */
+    .lcd .dashboard-grid { display: block; margin: 0 auto 6px; max-width: 420px; }
+
+    .lcd .dashboard-card,
+    .lcd .start-option,
+    .lcd .draft-card-open,
+    .lcd .submit-button,
+    .lcd .gallery-submit,
+    .lcd .create-button,
+    .lcd .starter-link,
+    .lcd .secondary-button,
+    .lcd .file-picker-button,
+    .lcd .draft-delete-button,
+    .lcd .start-cancel,
+    .lcd .back-link {
+      position: relative;
+      display: block;
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 4px 0 4px 24px;
+      border: 0;
+      border-radius: 0;
+      background: transparent !important;
+      color: var(--soft) !important;
+      font: 600 18px/1.3 "Outfit", system-ui, sans-serif;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .lcd .dashboard-card strong { font-size: 22px; font-weight: 600; }
+    .lcd .dashboard-card span,
+    .lcd .start-option span,
+    .lcd .draft-card-open span { font-size: 14px; font-weight: 400; color: var(--muted); }
+
+    .lcd .starter-actions,
+    .lcd .editor-actions,
+    .lcd .start-options { display: block; margin-top: 8px; }
+
+    .lcd .draft-card { display: flex; align-items: baseline; }
+    .lcd .draft-delete-button { font-size: 14px; }
+
+    /* the one you're on, and the open tab */
+    .lcd .hh-on,
+    .lcd .dashboard-card[aria-pressed="true"],
+    .lcd a:hover, .lcd button:hover { color: var(--ink) !important; }
+
+    .lcd .hh-on::before,
+    .lcd .dashboard-card[aria-pressed="true"]::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: .55em;
+      border: 6px solid transparent;
+      border-left: 9px solid var(--ink);
+      border-right: 0;
+    }
+
+    .lcd .hh-on { outline: none !important; }
+
+    /* fields: just a line to write on */
+    .lcd .field label { color: var(--soft); font-weight: 600; }
+    .lcd .field input,
+    .lcd .field textarea,
+    .lcd .field select {
+      padding: 6px 2px;
+      border: 0;
+      border-bottom: 2px solid #c9bb8f;
+      border-radius: 0;
+      background-color: transparent;
+      font-family: inherit;
+    }
+    .lcd .field input.hh-on,
+    .lcd .field textarea.hh-on,
+    .lcd .field select.hh-on,
+    .lcd .field input:focus,
+    .lcd .field textarea:focus { border-bottom-color: var(--ink); outline: none; }
+    .lcd .field select.hh-on::before { content: none; }
+
+    /* shop: photos stay, boxes go */
+    .lcd .reward-art { border-radius: 6px; }
+    .lcd .reward-card h3 { color: var(--ink); font-weight: 600; }
+    .lcd .reward-card p { color: var(--muted); font-weight: 600; }
+    .lcd .stamp-balance img { display: none; }
+
+    /* Orpheus' tour: a text box at the bottom of the screen, like in a game */
+    .device-screen { position: relative; }
+
+    .tour {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      padding: 14px 18px;
+      border: 3px solid #2e2a24;
+      border-radius: 6px;
+      background: #fffaf0;
+      color: #2e2a24;
+      font-family: "Outfit", system-ui, sans-serif;
+    }
+
+    .tour img { flex: none; width: 86px; height: auto; }
+    .tour-talk { flex: 1; min-width: 0; }
+    .tour p { min-height: 2.8em; margin: 0 0 8px; font-size: 18px; line-height: 1.4; }
+
+    .tour-it {
+      position: relative;
+      display: inline-block;
+      margin: 0 18px 0 0;
+      padding: 2px 0 2px 20px;
+      border: 0;
+      background: none;
+      color: #9b8c8a;
+      font: 600 17px/1.3 "Outfit", system-ui, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tour-it.hh-on, .tour-it:hover { color: #2e2a24; outline: none; }
+
+    .tour-it.hh-on::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: .45em;
+      border: 6px solid transparent;
+      border-left: 9px solid #2e2a24;
+      border-right: 0;
+    }
+
+    @media (max-width: 760px) {
+      .tour { left: 18px; right: 18px; bottom: 18px; gap: 10px; padding: 10px 12px; }
+      .tour img { width: 56px; }
+      .tour p { font-size: 15px; }
+      .tour-it { font-size: 15px; }
+      .lcd .container { padding: 20px 18px 40px; }
+      .lcd .hero h1 { font-size: 30px; }
+    }
+  </style>
 </head>
 <body>
   <div class="page-clips" aria-hidden="true">
     <img src="./art/dinos/party.png" alt="" width="659" height="503" loading="lazy" decoding="async">
     <img src="./art/dinos/teaching.png" alt="" width="951" height="626" loading="lazy" decoding="async">
   </div>
+  <div class="rig">
+    <img class="rig-orpheus" id="rig-orpheus" src="./art/dinos/orpheus.png" alt="" width="157" height="148">
+    <div class="device">
+      <div class="grip grip-l">
+        <div class="hh-dpad">
+          <button class="hh-btn" type="button" data-hh="up" aria-label="Up"></button>
+          <button class="hh-btn" type="button" data-hh="left" aria-label="Previous tab"></button>
+          <button class="hh-btn" type="button" data-hh="right" aria-label="Next tab"></button>
+          <button class="hh-btn" type="button" data-hh="down" aria-label="Down"></button>
+        </div>
+      </div>
+      <div class="device-screen">
+        <div class="lcd" id="lcd">
   <main class="auth-gate" id="auth-gate">
     <span class="eyebrow">Hack Club Auth</span>
     <h1>Check project access</h1>
@@ -859,12 +1226,11 @@
 
   <main class="container">
     <section class="hero">
-      <h1>Make Stuff Get Stuff</h1>
+      <h1>make something in SVG</h1>
       <p class="hero-greeting" id="dashboard-greeting" hidden>
         <img src="./art/dinos/waving.png" alt="" width="614" height="835" decoding="async">
         <span>Hey, <strong id="dashboard-name"></strong></span>
       </p>
-      <p>Make something cool in SVG</p>
       <a class="back-link" href="./index.html">Back to the main page</a>
       <img class="hero-dino" src="./art/dinos/duck.png" alt="" width="425" height="508">
     </section>
@@ -889,12 +1255,12 @@
 
     <section class="panel" id="dashboard-welcome">
       <div>
-        <h2>Made something cool</h2>
-        <p class="panel-intro">Link Hackatime to choose from your tracked projects and hours. You can skip this and link later.</p>
+        <p class="panel-intro"><strong>Hackatime</strong> is a free plugin for your code editor. It just counts how long you code. Your approved hours turn into stamps (1 hour = 10 stamps), so hit <strong>Link Hackatime</strong>: Hackatime opens for a sec so you can say yes, then you come right back with your projects and hours. You can skip this and link later.</p>
         <p class="hackatime-status" id="hackatime-welcome-status" role="status" aria-live="polite">Checking Hackatime connection...</p>
         <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
-        <p class="panel-intro">Signed in with Hack Club? Join the SVG YSWS Slack channel to connect with the community.</p>
+        <p class="panel-intro">Come hang out in the SVG YSWS channel on Slack. Ask stuff, show stuff, see what everyone else is making.</p>
         <a class="submit-button" href="https://hackclub.enterprise.slack.com/archives/C0CL2GAQVU5" target="_blank" rel="noopener noreferrer">Join the Slack channel</a>
+        <button class="secondary-button" id="tour-again" type="button">Show me around again</button>
       </div>
       <img class="welcome-dino" src="./art/dinos/idea-dino.png" alt="" width="299" height="416">
     </section>
@@ -1038,6 +1404,367 @@
     </section>
   </main>
   </div>
+        </div>
+        <div class="tour" id="tour" role="dialog" aria-label="Orpheus shows you around" hidden>
+          <img id="tour-face" src="./art/dinos/orpheus-hi.png" alt="" width="149" height="163">
+          <div class="tour-talk">
+            <p id="tour-text" aria-live="polite"></p>
+            <div class="tour-choices" id="tour-choices"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grip grip-r">
+        <button class="hh-btn hh-open" type="button" data-hh="open">OPEN</button>
+        <button class="hh-btn hh-back" type="button" data-hh="back">BACK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Handheld controls for the dashboard. Kept in its own script, before the
+       dashboard script, and it only clicks and focuses what is already on the
+       page, so the dashboard code itself is unchanged. */
+    (() => {
+      const lcd = document.getElementById('lcd');
+      const orpheus = document.getElementById('rig-orpheus');
+      const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])';
+      const typing = 'input:not([type="file"]):not([type="checkbox"]):not([type="radio"]), textarea, select';
+      let on = null;
+
+      const visible = (el) => el && el.getClientRects().length > 0 && !el.closest('[hidden]');
+      const tourBox = document.getElementById('tour');
+      const root = () => (tourBox.hidden ? lcd : tourBox);
+      const list = () => [...root().querySelectorAll(focusable)].filter(visible);
+
+      function point(el) {
+        if (on) on.classList.remove('hh-on');
+        on = el || null;
+        if (!on) return;
+        on.classList.add('hh-on');
+        on.focus({ preventScroll: true });
+        on.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+
+      function move(d) {
+        const items = list();
+        if (!items.length) return;
+        const ref = on && visible(on) ? on : document.activeElement;
+        const at = items.indexOf(ref);
+        let next;
+        if (at !== -1) {
+          next = (at + d + items.length) % items.length;
+        } else if (ref && root().contains(ref) && ref !== root()) {
+          // focus is on something that is not a control (like a heading):
+          // go to the nearest control after it, or before it for "up"
+          const after = items.findIndex((el) => ref.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+          next = d > 0 ? (after === -1 ? 0 : after) : (after === -1 ? items.length - 1 : (after - 1 + items.length) % items.length);
+        } else {
+          next = d > 0 ? 0 : items.length - 1;
+        }
+        point(items[next]);
+      }
+
+      function hop() {
+        orpheus.classList.remove('hop');
+        void orpheus.offsetWidth;
+        orpheus.classList.add('hop');
+      }
+
+      orpheus.addEventListener('animationend', (e) => {
+        if (e.animationName === 'rig-hop') orpheus.classList.remove('hop');
+      });
+
+      function tab(d) {
+        const tabs = [...document.querySelectorAll('[data-view]')].filter(visible);
+        if (!tabs.length) { move(d); return; }
+        const at = tabs.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
+        const next = at === -1 ? (d > 0 ? 0 : tabs.length - 1) : (at + d + tabs.length) % tabs.length;
+        tabs[next].click();
+        point(tabs[next]);
+      }
+
+      function open() {
+        if (!tourBox.hidden && tour.typing()) { tour.finish(); return; }
+        const el = on && visible(on) ? on : null;
+        if (!el) { move(1); return; }
+        hop();
+        if (el.matches(typing)) el.focus();
+        else el.click();
+      }
+
+      function back() {
+        if (!tourBox.hidden) { tour.back(); return; }
+        const startChoice = document.getElementById('start-choice');
+        const form = document.getElementById('project-form');
+        const welcome = document.getElementById('dashboard-welcome');
+        const views = ['projects-view', 'shop-view', 'gallery-view'].map((id) => document.getElementById(id));
+
+        if (visible(startChoice)) {
+          document.getElementById('start-cancel').click();
+          point(document.getElementById('create-project'));
+        } else if (visible(form)) {
+          // never throw away edits by surprise: point at "Back to drafts", OPEN confirms
+          point(document.getElementById('cancel-edit'));
+        } else if (views.some(visible)) {
+          views.forEach((v) => { v.hidden = true; });
+          welcome.hidden = false;
+          document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          point(document.querySelector('[data-view]'));
+        } else {
+          const home = [...lcd.querySelectorAll('.back-link')].find(visible);
+          if (home) point(home);
+        }
+      }
+
+      const actions = {
+        up: () => move(-1),
+        down: () => move(1),
+        left: () => (tourBox.hidden ? tab(-1) : move(-1)),
+        right: () => (tourBox.hidden ? tab(1) : move(1)),
+        open,
+        back,
+      };
+
+      document.querySelectorAll('[data-hh]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.classList.add('down');
+          setTimeout(() => btn.classList.remove('down'), 120);
+          actions[btn.dataset.hh]();
+        });
+      });
+
+      // clicking or tabbing to something inside the screen moves the pointer there too
+      [lcd, tourBox].forEach((box) => box.addEventListener('focusin', (e) => {
+        if (e.target === on) return;
+        if (on) on.classList.remove('hh-on');
+        on = e.target.matches(focusable) ? e.target : null;
+        if (on) on.classList.add('hh-on');
+      }));
+
+      /* ---------- Orpheus shows you around ----------
+         Runs once, the first time the dashboard opens. Remembers where it was
+         (so linking Hackatime, which leaves the page, picks up after). */
+      const tour = (() => {
+        const text = document.getElementById('tour-text');
+        const face = document.getElementById('tour-face');
+        const choices = document.getElementById('tour-choices');
+        const saveKey = 'svg-ysws-tour';
+        const slack = 'https://hackclub.enterprise.slack.com/archives/C0CL2GAQVU5';
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let step = 0;
+        let timer = null;
+        let full = '';
+
+        const tabTo = (name) => {
+          const b = document.querySelector(`[data-view="${name}"]`);
+          if (b) b.click();
+        };
+        const home = () => {
+          ['projects-view', 'shop-view', 'gallery-view'].forEach((id) => { document.getElementById(id).hidden = true; });
+          document.getElementById('dashboard-welcome').hidden = false;
+          document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        };
+        const statusEl = document.getElementById('hackatime-welcome-status');
+        const hackatimeState = () => {
+          const status = statusEl.textContent;
+          if (/checking hackatime/i.test(status)) return 'checking';
+          if (/is linked|linked successfully/i.test(status)) return 'linked';
+          if (/not configured/i.test(status)) return 'off';
+          return 'can-link';
+        };
+
+        // the dashboard checks Hackatime in the background; when it answers,
+        // redraw the Hackatime step if we are sitting on it
+        new MutationObserver(() => {
+          if (!tourBox.hidden && steps[step].hackatime && !typing()) render();
+        }).observe(statusEl, { childList: true, characterData: true, subtree: true });
+
+        function linkHackatime() {
+          localStorage.setItem(saveKey, String(step + 1)); // pick up on the next step after coming back
+          const btn = document.getElementById('link-hackatime');
+          // same as the dashboard's own Link Hackatime button: our OAuth route,
+          // which sends you to Hackatime to say yes and then back here
+          if (btn && !btn.hidden) btn.click();
+          else window.location.assign('/api/hackatime/connect');
+        }
+
+        // each step: what orpheus says, and the choices under it
+        const steps = [
+          {
+            say: () => "hey! i'm orpheus, the hack club dino. this is your dashboard. want a quick tour? it takes like 30 seconds.",
+            options: () => [['sure, show me', next], ['nah, i\'m good', close]],
+          },
+          {
+            say: () => "ok so first: hackatime. it's a free plugin for your code editor and it just counts how long you code. that's it.",
+            options: () => [['ok, and?', next]],
+          },
+          {
+            say: () => "your coding hours turn into stamps. 1 approved hour = 10 stamps, and stamps get you stuff from the shop. so yeah, you want those hours counted.",
+            options: () => [['makes sense', next]],
+          },
+          {
+            hackatime: true,
+            say: () => {
+              const state = hackatimeState();
+              if (state === 'checking') return 'one sec, checking if your hackatime is linked...';
+              if (state === 'linked') return 'nice, your hackatime is already linked! i can see your projects and hours.';
+              if (state === 'off') return "hackatime linking isn't switched on for this site yet, so skip it for now. you can still make drafts.";
+              return "let's link it! hackatime opens for a sec so you can say yes, then you're right back here with your projects and hours.";
+            },
+            options: () => {
+              const state = hackatimeState();
+              if (state === 'checking') return [["skip, i'll do it later", next]];
+              if (state === 'linked' || state === 'off') return [['cool, next', next]];
+              return [['link my hackatime', linkHackatime], ["i'll do it later", next]];
+            },
+          },
+          {
+            say: () => "next up: slack! the svg ysws channel is where people ask questions, share what they made and help each other out. come say hi.",
+            options: () => [['join the channel \u2197', slack, next], ['maybe later', next]],
+          },
+          {
+            go: () => tabTo('projects'),
+            say: () => "this is projects. start a draft here, save it whenever, and submit it when it's done.",
+            options: () => [['next', next]],
+          },
+          {
+            go: () => tabTo('shop'),
+            say: () => 'and the shop! this is where your stamps go. a blahaj is 40 stamps. just saying.',
+            options: () => [['next', next]],
+          },
+          {
+            go: () => tabTo('gallery'),
+            say: () => "the gallery shows off everyone's finished projects. yours could be the first one, no pressure.",
+            options: () => [['next', next]],
+          },
+          {
+            face: 'happy',
+            go: home,
+            say: () => "that's everything! go make something cool. if you get lost, hit \"show me around again\" and i'll come back.",
+            options: () => [["let's go", close]],
+          },
+        ];
+
+        function typing() { return timer !== null; }
+
+        function showChoices() {
+          choices.replaceChildren();
+          steps[step].options().forEach(([label, action, after]) => {
+            let el;
+            if (typeof action === 'string') {
+              el = document.createElement('a');
+              el.href = action;
+              el.target = '_blank';
+              el.rel = 'noopener noreferrer';
+              if (after) el.addEventListener('click', () => setTimeout(after, 0));
+            } else {
+              el = document.createElement('button');
+              el.type = 'button';
+              el.addEventListener('click', action);
+            }
+            el.className = 'tour-it';
+            el.textContent = label;
+            choices.append(el);
+          });
+          point(choices.querySelector('.tour-it'));
+        }
+
+        function finish() {
+          clearInterval(timer);
+          timer = null;
+          text.textContent = full;
+          showChoices();
+        }
+
+        function render() {
+          const s = steps[step];
+          if (s.go) s.go();
+          face.src = s.face === 'happy' ? './art/dinos/orpheus-happy.png' : './art/dinos/orpheus-hi.png';
+          full = s.say();
+          choices.replaceChildren();
+          localStorage.setItem(saveKey, String(step));
+          clearInterval(timer);
+          if (calm.matches) { timer = null; finish(); return; }
+          let i = 0;
+          text.textContent = '';
+          timer = setInterval(() => {
+            i += 2;
+            text.textContent = full.slice(0, i);
+            if (i >= full.length) finish();
+          }, 22);
+        }
+
+        function next() {
+          if (step < steps.length - 1) { step += 1; hop(); render(); } else close();
+        }
+
+        function back() {
+          if (step === 0) { close(); return; }
+          step -= 1;
+          render();
+        }
+
+        function close() {
+          clearInterval(timer);
+          timer = null;
+          tourBox.hidden = true;
+          localStorage.setItem(saveKey, 'done');
+          home();
+          point(document.getElementById('tour-again'));
+        }
+
+        function start(at = 0) {
+          step = Math.min(Math.max(at, 0), steps.length - 1);
+          tourBox.hidden = false;
+          render();
+        }
+
+        return { start, finish, typing, back };
+      })();
+
+      document.getElementById('tour-again').addEventListener('click', () => tour.start(0));
+
+      // start once the dashboard is on screen (it opens after the sign-in check)
+      const app = document.getElementById('dashboard-app');
+      function maybeStart() {
+        if (app.hidden) return false;
+        const saved = localStorage.getItem('svg-ysws-tour');
+        if (saved === 'done') return true;
+        // after the Hackatime trip the status takes a moment to load, so wait a little
+        setTimeout(() => tour.start(saved === null ? 0 : Number(saved) || 0), 600);
+        return true;
+      }
+      setTimeout(() => {
+        if (maybeStart()) return;
+        const watch = new MutationObserver(() => { if (maybeStart()) watch.disconnect(); });
+        watch.observe(app, { attributes: true, attributeFilter: ['hidden'] });
+      }, 0);
+
+      const keys = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'open', Escape: 'back' };
+
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const key = keys[e.key];
+        if (!key) return;
+        const active = document.activeElement;
+        if (active && active.matches(typing)) {
+          // typing in a field: only Esc does something, it steps out of the field
+          if (key !== 'back') return;
+          e.preventDefault();
+          active.blur();
+          point(active);
+          return;
+        }
+        // Enter on a focused button or link already clicks it
+        if (key === 'open' && active && active !== document.body && active.matches('a[href], button')) return;
+        e.preventDefault();
+        const btn = document.querySelector(`[data-hh="${key}"]`);
+        btn.classList.add('down');
+        setTimeout(() => btn.classList.remove('down'), 120);
+        actions[key]();
+      });
+    })();
+  </script>
 
   <script>
     async function checkDashboardAccess() {
