@@ -1132,6 +1132,68 @@
     .lcd .reward-card p { color: var(--muted); font-weight: 600; }
     .lcd .stamp-balance img { display: none; }
 
+    /* status bar along the top of the screen, like a real handheld */
+    .hh-bar {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 16px;
+      border-bottom: 2px solid #e2d6b0;
+      background: #f1e6c2;
+      color: #8a7d7b;
+      font: 600 13px/1 "Outfit", system-ui, sans-serif;
+    }
+
+    .hh-bar-right { display: flex; align-items: center; gap: 14px; }
+
+    .hh-bar .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 5px;
+      border-radius: 50%;
+      background: #c9bb8f;
+      vertical-align: 1px;
+    }
+
+    .hh-bar .dot.on { background: #2fa36b; }
+
+    .hh-bar .batt {
+      position: relative;
+      display: inline-block;
+      width: 22px;
+      height: 11px;
+      border: 2px solid currentColor;
+      border-radius: 2px;
+    }
+
+    .hh-bar .batt::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: -4px;
+      width: 2px;
+      height: 3px;
+      background: currentColor;
+    }
+
+    .hh-bar .batt i {
+      position: absolute;
+      inset: 1px 5px 1px 1px;
+      background: currentColor;
+    }
+
+    /* your hackatime numbers, once it's linked */
+    .ht-stats { margin: 4px 0 18px; }
+    .lcd .ht-stats p { margin: 0 0 4px; }
+    .lcd .ht-big { color: var(--soft); font-size: 18px; font-weight: 600; }
+    .lcd .ht-big strong { color: var(--ink); font-size: 46px; font-weight: 800; line-height: 1; margin-right: 6px; }
+    .lcd #ht-more { color: var(--ink); font-size: 16px; }
+    .lcd .ht-tip { font-size: 14px; }
+
     /* Orpheus' tour: a text box at the bottom of the screen, like in a game */
     .device-screen { position: relative; }
 
@@ -1208,6 +1270,14 @@
       </div>
       <div class="device-screen">
         <div class="lcd" id="lcd">
+          <div class="hh-bar" aria-hidden="true">
+            <span id="bar-name">svg ysws</span>
+            <span class="hh-bar-right">
+              <span><i class="dot" id="bar-dot"></i>hackatime</span>
+              <span id="bar-clock"></span>
+              <i class="batt"><i></i></i>
+            </span>
+          </div>
   <main class="auth-gate" id="auth-gate" hidden>
     <span class="eyebrow">Hack Club Auth</span>
     <h1>Check project access</h1>
@@ -1240,7 +1310,7 @@
       <button class="dashboard-card" type="button" data-view="projects" aria-controls="projects-view" aria-pressed="false">
         <img class="place-art" src="./art/dinos/coding.png" alt="" width="256" height="256" loading="lazy" decoding="async">
         <strong>Projects</strong>
-        <span>Create and edit project </span>
+        <span id="projects-meta">Create and edit project </span>
       </button>
       <button class="dashboard-card" type="button" data-view="shop" aria-controls="shop-view" aria-pressed="false">
         <img class="place-art" src="./art/dinos/money.png" alt="" width="550" height="499" loading="lazy" decoding="async">
@@ -1256,7 +1326,12 @@
 
     <section class="panel" id="dashboard-welcome">
       <div>
-        <p class="panel-intro"><strong>Hackatime</strong> is a free plugin for your code editor. It just counts how long you code. Your approved hours turn into stamps (1 hour = 10 stamps), so hit <strong>Link Hackatime</strong>: Hackatime opens for a sec so you can say yes, then you come right back with your projects and hours. You can skip this and link later.</p>
+        <div class="ht-stats" id="ht-stats" hidden>
+          <p class="ht-big"><strong id="ht-hours">0</strong> hours on hackatime</p>
+          <p id="ht-more"></p>
+          <p class="ht-tip">pick one of these projects when you make a draft and its hours come with it.</p>
+        </div>
+        <p class="panel-intro" id="hackatime-explainer"><strong>Hackatime</strong> is a free plugin for your code editor. It just counts how long you code. Your approved hours turn into stamps (1 hour = 10 stamps), so hit <strong>Link Hackatime</strong>: Hackatime opens for a sec so you can say yes, then you come right back with your projects and hours. You can skip this and link later.</p>
         <p class="hackatime-status" id="hackatime-welcome-status" role="status" aria-live="polite">Checking Hackatime connection...</p>
         <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
         <p class="panel-intro">Come hang out in the SVG YSWS channel on Slack. Ask stuff, show stuff, see what everyone else is making.</p>
@@ -1724,6 +1799,81 @@
       })();
 
       document.getElementById('tour-again').addEventListener('click', () => tour.start(0));
+
+      /* ---------- small live bits: status bar, hackatime numbers, draft count ---------- */
+      const statusLine = document.getElementById('hackatime-welcome-status');
+      const explainer = document.getElementById('hackatime-explainer');
+      const stats = document.getElementById('ht-stats');
+      const dot = document.getElementById('bar-dot');
+      let statsLoaded = false;
+
+      const hours = (sec) => {
+        const h = sec / 3600;
+        return h >= 10 ? Math.round(h).toString() : h.toFixed(1);
+      };
+
+      async function loadStats() {
+        statsLoaded = true;
+        try {
+          const res = await fetch('/api/hackatime/projects', { cache: 'no-store', credentials: 'same-origin' });
+          if (!res.ok) throw new Error(String(res.status));
+          const { projects } = await res.json();
+          const list = (projects || []).filter((p) => p && Number.isFinite(p.total_seconds) && p.total_seconds > 0);
+          const total = list.reduce((sum, p) => sum + p.total_seconds, 0);
+          document.getElementById('ht-hours').textContent = hours(total);
+          const more = document.getElementById('ht-more');
+          if (!list.length) {
+            more.textContent = 'no tracked projects yet. open your editor and start something!';
+          } else {
+            const top = list.reduce((a, b) => (b.total_seconds > a.total_seconds ? b : a));
+            const langs = {};
+            list.forEach((p) => (p.languages || []).forEach((l, i) => { langs[l] = (langs[l] || 0) + (3 - Math.min(i, 2)); }));
+            const topLangs = Object.keys(langs).sort((a, b) => langs[b] - langs[a]).slice(0, 3);
+            more.textContent =
+              `across ${list.length} project${list.length === 1 ? '' : 's'}. most of it on ${top.name} (${hours(top.total_seconds)} hrs).` +
+              (topLangs.length ? ` mostly ${topLangs.join(', ')}.` : '');
+          }
+          stats.hidden = false;
+        } catch (err) {
+          // no numbers this time; the normal status line stays on screen
+        }
+      }
+
+      function syncHackatime() {
+        const linked = /is linked|linked successfully/i.test(statusLine.textContent);
+        dot.classList.toggle('on', linked);
+        // once linked, the "what is hackatime" text is not needed any more
+        explainer.hidden = linked;
+        // the numbers say it better than the status line, so swap them in when they load
+        statusLine.hidden = linked && !stats.hidden;
+        if (linked && !statsLoaded) loadStats().then(syncHackatime); // fetched once per visit
+      }
+
+      new MutationObserver(syncHackatime).observe(statusLine, { childList: true, characterData: true, subtree: true });
+      syncHackatime();
+
+      // name in the status bar once the sign-in check fills it in
+      const nameEl = document.getElementById('dashboard-name');
+      const barName = document.getElementById('bar-name');
+      const syncName = () => { barName.textContent = nameEl.textContent.trim() ? `hey, ${nameEl.textContent.trim()}` : 'svg ysws'; };
+      new MutationObserver(syncName).observe(nameEl, { childList: true, characterData: true, subtree: true });
+      syncName();
+
+      // clock
+      const clock = document.getElementById('bar-clock');
+      const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+      tick();
+      setInterval(tick, 30000);
+
+      // "Projects" shows how many drafts you have
+      const draftList = document.getElementById('draft-list');
+      const projectsMeta = document.getElementById('projects-meta');
+      const syncDrafts = () => {
+        const n = draftList.children.length;
+        projectsMeta.textContent = n ? `${n} draft${n === 1 ? '' : 's'}` : 'start your first one';
+      };
+      new MutationObserver(syncDrafts).observe(draftList, { childList: true });
+      syncDrafts();
 
       // start once the dashboard is on screen (it opens after the sign-in check)
       const app = document.getElementById('dashboard-app');
