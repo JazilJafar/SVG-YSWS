@@ -108,4 +108,5 @@ test('guide call to action routes sign-in to the project section', () => {
     'https://svg-ysws.vercel.app/api/auth/login?next=projects'
   );
   assert.match(html, /Would you like to make something like this\?/);
+  assert.match(html, /Track the time you spend building with <a href="https:\/\/hackatime\.hackclub\.com"/);
 });
