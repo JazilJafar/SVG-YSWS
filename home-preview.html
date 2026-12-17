@@ -841,7 +841,7 @@
        off box-shadow everywhere, so depth comes from thick bottom borders. */
     .rig {
       position: relative;
-      width: min(1220px, calc(100% - 24px));
+      width: min(1080px, calc(100% - 160px)); /* leave room at the sides for the 3D shapes */
       margin: 96px auto 20px;
       isolation: isolate;
     }
@@ -969,7 +969,7 @@
 
     /* phones: the two grips sit under the screen */
     @media (max-width: 760px) {
-      .rig { margin-top: 84px; }
+      .rig { width: calc(100% - 24px); margin-top: 84px; }
       .device {
         grid-template-columns: 1fr 1fr;
         grid-template-areas: "screen screen" "l r";
@@ -1147,43 +1147,44 @@
       font: 600 13px/1 "Outfit", system-ui, sans-serif;
     }
 
-    .hh-bar-right { display: flex; align-items: center; gap: 14px; }
-
-    .hh-bar .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      margin-right: 5px;
-      border-radius: 50%;
-      background: #c9bb8f;
-      vertical-align: 1px;
-    }
-
-    .hh-bar .dot.on { background: #2fa36b; }
-
-    .hh-bar .batt {
-      position: relative;
-      display: inline-block;
-      width: 22px;
-      height: 11px;
-      border: 2px solid currentColor;
-      border-radius: 2px;
-    }
-
-    .hh-bar .batt::after {
-      content: "";
+    /* Hack Club flag and the waving dino sticker, like the home page */
+    .flag {
       position: absolute;
-      top: 2px;
-      right: -4px;
-      width: 2px;
-      height: 3px;
-      background: currentColor;
+      top: 12px;
+      left: 24px;
+      z-index: 2;
+      width: 104px;
+      transform: rotate(-6deg);
     }
 
-    .hh-bar .batt i {
+    .flag img { display: block; width: 100%; }
+
+    .rig-sticker {
       position: absolute;
-      inset: 1px 5px 1px 1px;
-      background: currentColor;
+      right: -26px;
+      bottom: -40px;
+      width: 92px;
+      height: auto;
+      transform: rotate(10deg);
+      filter:
+        drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+        drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
+      pointer-events: none;
+    }
+
+    /* three.js shapes floating behind everything */
+    #bg3d {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @media (max-width: 760px) {
+      .flag { width: 80px; left: 12px; }
+      .rig-sticker { right: -6px; bottom: -48px; width: 64px; }
     }
 
     /* Orpheus' tour: a text box at the bottom of the screen, like in a game */
@@ -1249,6 +1250,10 @@
     <img src="./art/dinos/party.png" alt="" width="659" height="503" loading="lazy" decoding="async">
     <img src="./art/dinos/teaching.png" alt="" width="951" height="626" loading="lazy" decoding="async">
   </div>
+  <a class="flag" href="https://hackclub.com/" target="_blank" rel="noopener noreferrer">
+    <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club">
+  </a>
+
   <div class="rig">
     <img class="rig-orpheus" id="rig-orpheus" src="./art/dinos/orpheus.png" alt="" width="157" height="148">
     <div class="device">
@@ -1264,11 +1269,6 @@
         <div class="lcd" id="lcd">
           <div class="hh-bar" aria-hidden="true">
             <span id="bar-name">svg ysws</span>
-            <span class="hh-bar-right">
-              <span><i class="dot" id="bar-dot"></i>hackatime</span>
-              <span id="bar-clock"></span>
-              <i class="batt"><i></i></i>
-            </span>
           </div>
   <main class="auth-gate" id="auth-gate" hidden>
     <span class="eyebrow">Hack Club Auth</span>
@@ -1480,6 +1480,7 @@
         <button class="hh-btn hh-back" type="button" data-hh="back">BACK</button>
       </div>
     </div>
+    <img class="rig-sticker" src="./art/dinos/waving.png" alt="" width="614" height="835">
   </div>
 
   <script>
@@ -1550,6 +1551,7 @@
         const el = on && visible(on) ? on : null;
         if (!el) { move(1); return; }
         hop();
+        window.dispatchEvent(new Event('svgysws:open'));
         if (el.matches(typing)) el.focus();
         else el.click();
       }
@@ -1786,14 +1788,11 @@
 
       document.getElementById('tour-again').addEventListener('click', () => tour.start(0));
 
-      /* ---------- small live bits: status bar, hackatime light, draft count ---------- */
+      /* ---------- small live bits: name in the status bar, draft count ---------- */
       const statusLine = document.getElementById('hackatime-welcome-status');
       const explainer = document.getElementById('hackatime-explainer');
-      const dot = document.getElementById('bar-dot');
-
       function syncHackatime() {
         const linked = /is linked|linked successfully/i.test(statusLine.textContent);
-        dot.classList.toggle('on', linked);
         // once linked, the explanation and the status line are not needed any more
         explainer.hidden = linked;
         statusLine.hidden = linked;
@@ -1808,12 +1807,6 @@
       const syncName = () => { barName.textContent = nameEl.textContent.trim() ? `hey, ${nameEl.textContent.trim()}` : 'svg ysws'; };
       new MutationObserver(syncName).observe(nameEl, { childList: true, characterData: true, subtree: true });
       syncName();
-
-      // clock
-      const clock = document.getElementById('bar-clock');
-      const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
-      tick();
-      setInterval(tick, 30000);
 
       // "Projects" shows how many drafts you have
       const draftList = document.getElementById('draft-list');
@@ -2414,6 +2407,138 @@
 
 
     openPreviewDashboard();
+  </script>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module">
+    /* SVG paths, extruded into 3D with three.js, floating behind the handheld */
+    import * as THREE from 'three';
+    import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+
+    function start() {
+      const canvas = document.getElementById('bg3d');
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      } catch (err) {
+        canvas.remove(); // no WebGL: the page still works without it
+        return;
+      }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0xffffff, 24, 44);
+      const camera = new THREE.PerspectiveCamera(40, 1, 1, 100);
+      camera.position.z = 30;
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d0b8, 2.2));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+      sun.position.set(6, 10, 12);
+      scene.add(sun);
+
+      // shapes drawn on a 100 x 100 SVG canvas
+      const paths = {
+        star: 'M50 5 L61 38 L96 38 L68 59 L79 93 L50 72 L21 93 L32 59 L4 38 L39 38 Z',
+        heart: 'M50 88 C20 65 5 48 5 30 C5 15 17 5 30 5 C40 5 47 11 50 18 C53 11 60 5 70 5 C83 5 95 15 95 30 C95 48 80 65 50 88 Z',
+        triangle: 'M50 8 L95 90 L5 90 Z',
+        lt: 'M70 10 L85 25 L50 50 L85 75 L70 90 L20 50 Z',
+        gt: 'M30 10 L80 50 L30 90 L15 75 L50 50 L15 25 Z',
+        slash: 'M62 5 L82 5 L38 95 L18 95 Z',
+        square: 'M22 5 H78 Q95 5 95 22 V78 Q95 95 78 95 H22 Q5 95 5 78 V22 Q5 5 22 5 Z',
+      };
+
+      const loader = new SVGLoader();
+      const geometries = Object.values(paths).map((d) => {
+        const data = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>`);
+        const geo = new THREE.ExtrudeGeometry(SVGLoader.createShapes(data.paths[0]), {
+          depth: 16, bevelEnabled: true, bevelThickness: 4, bevelSize: 3, bevelSegments: 3, curveSegments: 10,
+        });
+        geo.center();
+        geo.scale(0.026, -0.026, 0.026); // SVG y points down, three.js y points up
+        return geo;
+      });
+      geometries.push(new THREE.TorusGeometry(1.1, 0.42, 16, 40)); // an SVG <circle> with a stroke
+
+      const colors = [0xec3750, 0xffb13b, 0xae9e6c, 0x338eda, 0x33d6a6, 0xfbf2d5];
+      const materials = colors.map((color) => new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.05 }));
+
+      let viewW = 40;
+      let viewH = 22;
+      const shapes = [];
+      for (let i = 0; i < 18; i++) {
+        const mesh = new THREE.Mesh(geometries[i % geometries.length], materials[i % materials.length]);
+        mesh.userData = {
+          spin: new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(0.9),
+          rise: 0.4 + Math.random() * 0.7,
+        };
+        mesh.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+        mesh.scale.setScalar(0.8 + Math.random() * 0.7);
+        shapes.push(mesh);
+        scene.add(mesh);
+      }
+
+      function place(mesh, anywhere) {
+        mesh.position.set(
+          (Math.random() - 0.5) * viewW * 1.1,
+          anywhere ? (Math.random() - 0.5) * viewH * 1.2 : -viewH / 2 - 3,
+          -12 + Math.random() * 14,
+        );
+      }
+
+      function resize() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        viewH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        viewW = viewH * camera.aspect;
+      }
+
+      resize();
+      shapes.forEach((m) => place(m, true));
+
+      const pointer = { x: 0, y: 0 };
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX / window.innerWidth - 0.5;
+        pointer.y = e.clientY / window.innerHeight - 0.5;
+      });
+
+      // pressing OPEN on the handheld makes everything spin for a moment
+      let boost = 0;
+      window.addEventListener('svgysws:open', () => { boost = 6; });
+
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clock = new THREE.Clock();
+
+      function frame() {
+        const dt = Math.min(clock.getDelta(), 0.05);
+        boost *= 0.94;
+        for (const m of shapes) {
+          const k = dt * (1 + boost);
+          m.rotation.x += m.userData.spin.x * k;
+          m.rotation.y += m.userData.spin.y * k;
+          m.rotation.z += m.userData.spin.z * k;
+          m.position.y += m.userData.rise * dt;
+          if (m.position.y > viewH / 2 + 3) place(m, false);
+        }
+        camera.position.x += (pointer.x * 3 - camera.position.x) * 0.04;
+        camera.position.y += (-pointer.y * 2 - camera.position.y) * 0.04;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+        if (!still) requestAnimationFrame(frame);
+      }
+
+      window.addEventListener('resize', () => { resize(); if (still) frame(); });
+      frame();
+    }
+
+    start();
   </script>
 </body>
 </html>
