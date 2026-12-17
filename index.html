@@ -391,9 +391,130 @@
       transform: translateY(0.5cqw);
     }
 
+    .backbtn { display: none; }
+
     .controls button:focus-visible {
       outline: 3px solid var(--ink);
       outline-offset: 3px;
+    }
+
+    /* ---------- the wide handheld (individual screen) ----------
+       Blue grip with the arrows, black screen in the middle, red grip with
+       OPEN and BACK. Same buttons as the khaki one, just moved around. */
+    .stage.wide { width: min(440px, 66vw); }
+
+    .stage.wide .handheld {
+      display: grid;
+      grid-template-columns: 22cqw 1fr 22cqw;
+      margin: 0 -22cqw;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      filter: drop-shadow(0 2cqw 3cqw #00000022);
+    }
+
+    .stage.wide .handheld::before,
+    .stage.wide .handheld::after {
+      content: "";
+      grid-row: 1;
+    }
+
+    .stage.wide .handheld::before {
+      grid-column: 1;
+      border-radius: 14cqw 1.5cqw 1.5cqw 14cqw;
+      background: #00b2e3;
+      box-shadow: inset 0 -1.2cqw 0 #0090b8;
+    }
+
+    .stage.wide .handheld::after {
+      grid-column: 3;
+      border-radius: 1.5cqw 14cqw 14cqw 1.5cqw;
+      background: #ff4f5e;
+      box-shadow: inset 0 -1.2cqw 0 #d63a48;
+    }
+
+    .stage.wide .screen {
+      grid-column: 2;
+      grid-row: 1;
+      height: 76cqw;
+      border: 3.4cqw solid #222;
+      border-radius: 1.5cqw;
+      box-sizing: border-box;
+    }
+
+    .stage.wide .controls { display: contents; }
+    .stage.wide h2 { margin-bottom: 1.5cqw; }
+
+    .stage.wide .dpad {
+      grid-column: 1;
+      grid-row: 1;
+      z-index: 1;
+      align-self: center;
+      justify-self: center;
+      transform: scale(.8);
+    }
+
+    .stage.wide .dpad::before,
+    .stage.wide .dpad::after,
+    .stage.wide .dpad span { display: none; }
+
+    .stage.wide .dpad button {
+      margin: .5cqw;
+      border-radius: 50%;
+      background: #1d1d1d;
+    }
+
+    .stage.wide .dpad button.down { background: #555; }
+
+    .stage.wide .btns {
+      grid-column: 3;
+      grid-row: 1;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: center;
+      justify-self: center;
+      gap: 3cqw;
+    }
+
+    .stage.wide .open {
+      width: 14cqw;
+      height: 14cqw;
+      background: #1d1d1d;
+      box-shadow: inset 0 -.8cqw 0 #000;
+      color: #fff;
+      font-size: 3.4cqw;
+    }
+
+    .stage.wide .backbtn {
+      display: block;
+      width: 11cqw;
+      height: 11cqw;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #1d1d1d;
+      box-shadow: inset 0 -.8cqw 0 #000;
+      color: #fff;
+      font: 800 2.6cqw/1 "Outfit", system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .stage.wide .backbtn.down { transform: translateY(.5cqw); box-shadow: none; }
+
+    .stage.wide .sticker { right: -34cqw; bottom: -14cqw; }
+
+    /* the morph between the two handhelds */
+    .handheld { view-transition-name: device; }
+    .screen { view-transition-name: screen; }
+    .dpad { view-transition-name: dpad; }
+    .open { view-transition-name: openbtn; }
+
+    ::view-transition-group(*) {
+      animation-duration: .5s;
+      animation-timing-function: cubic-bezier(.2, .8, .2, 1);
     }
 
     /* sticker dino, bottom right, like the mockup */
@@ -428,6 +549,7 @@
     @media (max-width: 600px) {
       .flag { position: absolute; width: 90px; left: 16px; }
       .sticker { right: -10px; bottom: -64px; width: 70px; }
+      .stage.wide .sticker { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -668,7 +790,10 @@
           <button type="button" data-key="down" aria-label="Down"></button>
           <span aria-hidden="true">ARROWS</span>
         </div>
-        <button class="open" type="button" data-key="open">OPEN</button>
+        <div class="btns">
+          <button class="open" type="button" data-key="open">OPEN</button>
+          <button class="backbtn" type="button" data-key="back" aria-label="Back">BACK</button>
+        </div>
       </div>
     </div>
 
@@ -723,14 +848,24 @@
         }
       }
 
+      const stage = document.querySelector('.stage');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
       function show(name, at = 0) {
-        current.hidden = true;
-        current = screens[name];
-        current.hidden = false;
-        current.scrollTop = 0;
-        cursor = at;
-        if (isPager()) { pageIdx = 0; renderPages(); }
-        paint();
+        const update = () => {
+          current.hidden = true;
+          current = screens[name];
+          current.hidden = false;
+          current.scrollTop = 0;
+          cursor = at;
+          if (isPager()) { pageIdx = 0; renderPages(); }
+          // the individual screen lives on the wide blue-and-red handheld
+          stage.classList.toggle('wide', name === 'solo');
+          paint();
+        };
+        const morph = (name === 'solo') !== stage.classList.contains('wide');
+        if (morph && document.startViewTransition && !calm.matches) document.startViewTransition(update);
+        else update();
       }
 
       function go(name) {
@@ -835,7 +970,7 @@
         if (e.key === 'Enter' && document.activeElement.closest('.controls, .flag, footer')) return;
         e.preventDefault();
         if (e.repeat && (key === 'open' || key === 'back')) return;
-        flash(key === 'back' ? 'left' : key);
+        flash(key === 'back' && !stage.classList.contains('wide') ? 'left' : key);
         press(key);
       });
 
