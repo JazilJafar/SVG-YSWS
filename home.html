@@ -1129,7 +1129,11 @@
     .lcd .reward-art { border-radius: 6px; }
     .lcd .reward-card h3 { color: var(--ink); font-weight: 600; }
     .lcd .reward-card p { color: var(--muted); font-weight: 600; }
+    /* the 3D stamp (three.js) sits where the flat stamp picture was */
+    .lcd .stamp-balance { gap: 14px; }
     .lcd .stamp-balance img { display: none; }
+    .lcd .stamp-balance strong { font-size: 40px; font-weight: 800; }
+    #stamp3d { width: 96px; height: 96px; cursor: pointer; }
 
     /* status bar along the top of the screen, like a real handheld */
     .hh-bar {
@@ -1424,6 +1428,7 @@
       <h2 id="shop-heading">The SVG shop</h2>
       <img class="shop-dino" src="./art/dinos/money.png" alt="" width="550" height="499" loading="lazy" decoding="async">
       <div class="stamp-balance" role="group" aria-label="Stamp balance">
+        <canvas id="stamp3d" aria-hidden="true" title="spin me"></canvas>
         <img src="./art/stamp.svg" alt="">
         <p><strong>0</strong> stamps available</p>
       </div>
@@ -2525,7 +2530,114 @@
       frame();
     }
 
+    /* ---------- a 3D stamp in the shop ----------
+       The red stamp from art/stamp.svg, made 3D: perforated edges cut into
+       the shape, the cream frame and </> read from the same SVG. Spins slowly,
+       flips when you click it or press OPEN. Only draws while the shop is open. */
+    function startStamp() {
+      const canvas = document.getElementById('stamp3d');
+      if (!canvas) return;
+      const fallback = () => {
+        canvas.remove();
+        const img = document.querySelector('.stamp-balance img');
+        if (img) img.style.display = 'block';
+      };
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      } catch (err) {
+        fallback();
+        return;
+      }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(96, 96, false);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 20);
+      camera.position.z = 4.6;
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d0b8, 2.4));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+      sun.position.set(2, 3, 4);
+      scene.add(sun);
+
+      // stamp body: a 2 x 2 square with little half-circle bites along every edge
+      const body = new THREE.Shape();
+      const bites = 7;
+      const r = 0.07;
+      const step = 2 / bites;
+      body.moveTo(-1, -1);
+      for (let i = 0; i < bites; i++) { const c = -1 + step * (i + 0.5); body.lineTo(c - r, -1); body.absarc(c, -1, r, Math.PI, 0, true); }
+      body.lineTo(1, -1);
+      for (let i = 0; i < bites; i++) { const c = -1 + step * (i + 0.5); body.lineTo(1, c - r); body.absarc(1, c, r, -Math.PI / 2, Math.PI / 2, true); }
+      body.lineTo(1, 1);
+      for (let i = bites - 1; i >= 0; i--) { const c = -1 + step * (i + 0.5); body.lineTo(c + r, 1); body.absarc(c, 1, r, 0, -Math.PI, true); }
+      body.lineTo(-1, 1);
+      for (let i = bites - 1; i >= 0; i--) { const c = -1 + step * (i + 0.5); body.lineTo(-1, c + r); body.absarc(-1, c, r, Math.PI / 2, -Math.PI / 2, true); }
+      body.lineTo(-1, -1);
+
+      const depth = 0.12;
+      const bodyGeo = new THREE.ExtrudeGeometry(body, { depth, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2, curveSegments: 8 });
+      bodyGeo.translate(0, 0, -depth / 2);
+      const stamp = new THREE.Group();
+      stamp.add(new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ color: 0xd2042d, roughness: 0.55 })));
+
+      // the cream frame and </> from art/stamp.svg (48 x 48 box, the stamp is 6..42)
+      const art = new SVGLoader().parse(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#FFF9E9">' +
+        '<rect x="9" y="9" width="30" height="30" stroke-width="1.5"/>' +
+        '<path d="m19 19-5 5 5 5m10-10 5 5-5 5m-3-13-4 16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>'
+      );
+      const cream = new THREE.MeshStandardMaterial({ color: 0xfff9e9, roughness: 0.6, side: THREE.DoubleSide });
+      const face = new THREE.Group();
+      art.paths.forEach((path) => {
+        path.subPaths.forEach((sub) => {
+          const geo = SVGLoader.pointsToStroke(sub.getPoints(), path.userData.style);
+          if (geo) face.add(new THREE.Mesh(geo, cream));
+        });
+      });
+      face.scale.set(2 / 36, -2 / 36, 1); // 36 svg units = 2 units, and flip y
+      face.position.set(-24 * (2 / 36), 24 * (2 / 36), depth / 2 + 0.035);
+      stamp.add(face);
+      const back = face.clone();
+      back.rotation.y = Math.PI;
+      back.position.set(24 * (2 / 36), 24 * (2 / 36), -(depth / 2 + 0.035));
+      stamp.add(back);
+      stamp.rotation.z = THREE.MathUtils.degToRad(-8); // tilted like the original
+      const holder = new THREE.Group();
+      holder.add(stamp);
+      scene.add(holder);
+
+      let spin = 0;
+      const flip = () => { spin = 14; };
+      canvas.addEventListener('click', flip);
+      window.addEventListener('svgysws:open', () => { if (shown()) flip(); });
+
+      const shown = () => canvas.isConnected && canvas.getClientRects().length > 0 && !canvas.closest('[hidden]');
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clock = new THREE.Clock();
+      let drawn = false;
+
+      function frame() {
+        requestAnimationFrame(frame);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        if (!shown()) { drawn = false; return; }
+        if (still && drawn) return;
+        if (!still) {
+          spin *= 0.93;
+          holder.rotation.y += (0.9 + spin) * dt;
+          holder.rotation.x = Math.sin(clock.elapsedTime * 1.3) * 0.18;
+        } else {
+          holder.rotation.y = -0.5;
+        }
+        renderer.render(scene, camera);
+        drawn = true;
+      }
+      frame();
+    }
+
     start();
+    startStamp();
   </script>
 </body>
 </html>
