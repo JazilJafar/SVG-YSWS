@@ -1186,14 +1186,6 @@
       background: currentColor;
     }
 
-    /* your hackatime numbers, once it's linked */
-    .ht-stats { margin: 4px 0 18px; }
-    .lcd .ht-stats p { margin: 0 0 4px; }
-    .lcd .ht-big { color: var(--soft); font-size: 18px; font-weight: 600; }
-    .lcd .ht-big strong { color: var(--ink); font-size: 46px; font-weight: 800; line-height: 1; margin-right: 6px; }
-    .lcd #ht-more { color: var(--ink); font-size: 16px; }
-    .lcd .ht-tip { font-size: 14px; }
-
     /* Orpheus' tour: a text box at the bottom of the screen, like in a game */
     .device-screen { position: relative; }
 
@@ -1326,15 +1318,9 @@
 
     <section class="panel" id="dashboard-welcome">
       <div>
-        <div class="ht-stats" id="ht-stats" hidden>
-          <p class="ht-big"><strong id="ht-hours">0</strong> hours on hackatime</p>
-          <p id="ht-more"></p>
-          <p class="ht-tip">pick one of these projects when you make a draft and its hours come with it.</p>
-        </div>
         <p class="panel-intro" id="hackatime-explainer"><strong>Hackatime</strong> is a free plugin for your code editor. It just counts how long you code. Your approved hours turn into stamps (1 hour = 10 stamps), so hit <strong>Link Hackatime</strong>: Hackatime opens for a sec so you can say yes, then you come right back with your projects and hours. You can skip this and link later.</p>
         <p class="hackatime-status" id="hackatime-welcome-status" role="status" aria-live="polite">Checking Hackatime connection...</p>
         <button class="submit-button" id="link-hackatime" type="button" hidden>Link Hackatime</button>
-        <p class="panel-intro">Come hang out in the SVG YSWS channel on Slack. Ask stuff, show stuff, see what everyone else is making.</p>
         <a class="submit-button" href="https://hackclub.enterprise.slack.com/archives/C0CL2GAQVU5" target="_blank" rel="noopener noreferrer">Join the Slack channel</a>
         <button class="secondary-button" id="tour-again" type="button">Show me around again</button>
       </div>
@@ -1800,53 +1786,17 @@
 
       document.getElementById('tour-again').addEventListener('click', () => tour.start(0));
 
-      /* ---------- small live bits: status bar, hackatime numbers, draft count ---------- */
+      /* ---------- small live bits: status bar, hackatime light, draft count ---------- */
       const statusLine = document.getElementById('hackatime-welcome-status');
       const explainer = document.getElementById('hackatime-explainer');
-      const stats = document.getElementById('ht-stats');
       const dot = document.getElementById('bar-dot');
-      let statsLoaded = false;
-
-      const hours = (sec) => {
-        const h = sec / 3600;
-        return h >= 10 ? Math.round(h).toString() : h.toFixed(1);
-      };
-
-      async function loadStats() {
-        statsLoaded = true;
-        try {
-          const res = await fetch('/api/hackatime/projects', { cache: 'no-store', credentials: 'same-origin' });
-          if (!res.ok) throw new Error(String(res.status));
-          const { projects } = await res.json();
-          const list = (projects || []).filter((p) => p && Number.isFinite(p.total_seconds) && p.total_seconds > 0);
-          const total = list.reduce((sum, p) => sum + p.total_seconds, 0);
-          document.getElementById('ht-hours').textContent = hours(total);
-          const more = document.getElementById('ht-more');
-          if (!list.length) {
-            more.textContent = 'no tracked projects yet. open your editor and start something!';
-          } else {
-            const top = list.reduce((a, b) => (b.total_seconds > a.total_seconds ? b : a));
-            const langs = {};
-            list.forEach((p) => (p.languages || []).forEach((l, i) => { langs[l] = (langs[l] || 0) + (3 - Math.min(i, 2)); }));
-            const topLangs = Object.keys(langs).sort((a, b) => langs[b] - langs[a]).slice(0, 3);
-            more.textContent =
-              `across ${list.length} project${list.length === 1 ? '' : 's'}. most of it on ${top.name} (${hours(top.total_seconds)} hrs).` +
-              (topLangs.length ? ` mostly ${topLangs.join(', ')}.` : '');
-          }
-          stats.hidden = false;
-        } catch (err) {
-          // no numbers this time; the normal status line stays on screen
-        }
-      }
 
       function syncHackatime() {
         const linked = /is linked|linked successfully/i.test(statusLine.textContent);
         dot.classList.toggle('on', linked);
-        // once linked, the "what is hackatime" text is not needed any more
+        // once linked, the explanation and the status line are not needed any more
         explainer.hidden = linked;
-        // the numbers say it better than the status line, so swap them in when they load
-        statusLine.hidden = linked && !stats.hidden;
-        if (linked && !statsLoaded) loadStats().then(syncHackatime); // fetched once per visit
+        statusLine.hidden = linked;
       }
 
       new MutationObserver(syncHackatime).observe(statusLine, { childList: true, characterData: true, subtree: true });
